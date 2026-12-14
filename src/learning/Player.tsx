@@ -1,0 +1,787 @@
+"use client";
+
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import Link from "next/link";
+import {
+  ArrowRight,
+  Check,
+  ChevronLeft,
+  Clock3,
+  Lightbulb,
+  RotateCcw,
+  X,
+  Zap,
+} from "lucide-react";
+import { Pengyou } from "@/components/Pengyou";
+import {
+  emptyResult,
+  evaluate,
+  fresh,
+  percent,
+  resolveTask,
+  selectedItems,
+  type Exercise,
+  type ExerciseResult,
+  type Lesson,
+  type Stage,
+  type Task,
+  type Vocabulary,
+} from "./model";
+import { useLessonProgress } from "./progress";
+import { Food } from "./Food";
+import { AudioButton } from "./AudioButton";
+import { VoicePractice } from "./VoicePractice";
+import {
+  companion,
+  Guide,
+  ListenLine,
+  Mandarin,
+  Situation,
+  useAssistance,
+} from "./Situation";
+import { LessonSession, useLive } from "./Live";
+import { TutorHint, Feedback } from "./Feedback";
+import type { Reply } from "./interaction";
+import "./player.css";
+
+function Next({
+  onClick,
+  disabled,
+  children = "Continue",
+}: {
+  onClick: () => void;
+  disabled?: boolean;
+  children?: ReactNode;
+}) {
+  return (
+    <button className="lesson-primary" disabled={disabled} onClick={onClick}>
+      {children}
+      <ArrowRight size={19} strokeWidth={3} />
+    </button>
+  );
+}
+function Layout({
+  setting,
+  children,
+  action,
+  hints = true,
+}: {
+  setting: ReactNode;
+  children: ReactNode;
+  action?: ReactNode;
+  hints?: boolean;
+}) {
+  return (
+    <div className="visit-layout">
+      {setting}
+      <div className="visit-task">
+        {children}
+        {hints && <TutorHint />}
+      </div>
+      {action && <footer>{action}</footer>}
+    </div>
+  );
+}
+type StepProps = {
+  stage: Stage;
+  lesson: Lesson;
+  items: Record<string, Vocabulary>;
+  next: (value?: number) => void;
+};
+
+function Browse({
+  task,
+  previous,
+  review,
+  ...props
+}: StepProps & {
+  task: Extract<Task, { type: "explore" | "select" }>;
+  previous?: number;
+  review: boolean;
+}) {
+  const { stage, lesson, next } = props;
+  const [focus, pick] = useState(previous ?? -1);
+  const [seen, mark] = useState<number[]>([]);
+  const item = task.items[focus];
+  const explore = task.type === "explore";
+  const unlocked = review || seen.length === task.items.length;
+  const help = useAssistance(stage);
+  const wide = task.items.some((d) => d.zh.length > 4);
+  return (
+    <Layout
+      setting={<Situation {...props} assistance={help} />}
+      action={
+        <Next
+          disabled={explore ? !unlocked : !item}
+          onClick={() => next(explore ? undefined : focus)}
+        >
+          {explore ? "Continue" : task.confirm}
+        </Next>
+      }
+    >
+      <h1>{task.prompt}</h1>
+      {explore && (
+        <p className="instruction">
+          Tap each item to learn its name ·{" "}
+          {review ? task.items.length : seen.length}/{task.items.length}
+        </p>
+      )}
+      <div className={"illustrated-options" + (wide ? " horizontal" : "")}>
+        {task.items.map((food, i) => (
+          <button
+            key={food.zh}
+            aria-pressed={focus === i}
+            onClick={() => {
+              pick(i);
+              if (!seen.includes(i)) mark([...seen, i]);
+            }}
+          >
+            <Food item={food.image} />
+            {wide ? (
+              <Mandarin
+                phrase={food}
+                reading={help.reading}
+                meaning={help.meaning}
+              />
+            ) : (
+              <b lang="zh-Hans">{food.zh}</b>
+            )}
+            {explore && food.price && <small>¥{food.price}</small>}
+            {(focus === i || (explore && (review || seen.includes(i)))) && (
+              <Check size={16} />
+            )}
+          </button>
+        ))}
+      </div>
+
+      {item && (
+        <div className="discovery">
+          {wide && help.controls}
+          {!wide && <Mandarin phrase={item} />}
+          <AudioButton key={focus} phrase={item} />
+        </div>
+      )}
+      {wide && !item && help.controls}
+      {(item || stage.tip) && (
+        <Guide id={lesson.assignment.guide}>{item?.tip ?? stage.tip}</Guide>
+      )}
+      {review && !explore && focus !== previous && (
+        <small>Changing this choice restarts the rest of the visit.</small>
+      )}
+    </Layout>
+  );
+}
+function Speaking({
+  task,
+  review,
+  ...props
+}: StepProps & { task: Extract<Task, { type: "speak" }>; review: boolean }) {
+  const [done, finish] = useState(false);
+  const [busy, lock] = useState(false);
+  const help = useAssistance(props.stage);
+  const guide = props.lesson.assignment.guide;
+  return (
+    <Layout
+      setting={<Situation {...props} />}
+      action={
+        (done || review) && !busy ? <Next onClick={() => props.next()} /> : null
+      }
+    >
+      <h1>{task.prompt}</h1>
+      <div className="say-target">
+        <Mandarin
+          phrase={task.target}
+          reading={help.reading}
+          meaning={help.meaning}
+        />
+        <AudioButton
+          key={String(busy)}
+          phrase={task.target}
+          label="Listen first"
+          disabled={busy}
+        />
+      </div>
+      {help.controls}
+      {!done && (
+        <VoicePractice
+          target={task.target}
+          onDone={() => finish(true)}
+          onBusy={lock}
+        />
+      )}
+      <div role="status" className={done ? "positive" : ""}>
+        <Guide id={guide} pose={done ? "happy" : "listen"}>
+          {done ? "Latihan selesai. Lanjutkan percakapanmu." : task.tip}
+        </Guide>
+      </div>
+    </Layout>
+  );
+}
+
+function Challenge({
+  ex,
+  result,
+  record,
+  last,
+  ...props
+}: StepProps & {
+  ex: Exercise;
+  result: ExerciseResult;
+  record: (result: ExerciseResult) => void;
+  last: boolean;
+}) {
+  const { stage, lesson, next } = props;
+  const [selected, pick] = useState<number[]>([]);
+  const [wrong, miss] = useState(false);
+  const [hint, reveal] = useState(false);
+  const [heard, hear] = useState(false);
+  const [justPaired, setPaired] = useState(false);
+  const { solved, matches } = result;
+  const frozen = wrong || solved;
+  const help = useAssistance(stage);
+  const note = useRef<HTMLDivElement>(null);
+  const isMatch = ex.type === "match";
+  const answer = solved
+    ? ex.type === "arrange"
+      ? ex.order
+      : isMatch
+        ? []
+        : [ex.answer]
+    : selected;
+  function submit(ids: number[]) {
+    const score = evaluate(ex, result, ids);
+    const error = score.errors > result.errors;
+    miss(error);
+    record(score);
+    reveal(false);
+    if (isMatch) {
+      setPaired(!error);
+      if (!error) pick([]);
+    }
+  }
+  function retry() {
+    miss(false);
+    pick([]);
+    reveal(false);
+    window.scrollTo(0, 0);
+  }
+  const explanation = solved
+    ? lesson.messages.correct + " " + ex.feedback
+    : wrong
+      ? lesson.messages.retry + " " + ex.hint
+      : hint
+        ? ex.hint
+        : justPaired
+          ? lesson.messages.matched
+          : stage.tip;
+  useEffect(() => {
+    if (frozen || hint) note.current?.scrollIntoView({ block: "nearest" });
+  }, [frozen, hint]);
+  const canCheck =
+    ex.type === "arrange"
+      ? selected.length === ex.order.length
+      : selected.length === 1;
+  const action = solved ? (
+    <Next onClick={() => next()}>{last ? "See results" : "Continue"}</Next>
+  ) : wrong ? (
+    <button className="lesson-primary again" onClick={retry}>
+      <RotateCcw size={18} />
+      Try again
+    </button>
+  ) : isMatch ? (
+    <p className="match-count">
+      {matches.length} / {ex.pairs.length} pairs matched
+    </p>
+  ) : (
+    <Next disabled={!canCheck} onClick={() => submit(selected)}>
+      Check answer
+    </Next>
+  );
+  const state = wrong ? "wrong" : solved ? "solved" : undefined;
+  return (
+    <Layout
+      setting={
+        <Situation {...props} assistance={help}>
+          {ex.type === "listen" && (
+            <ListenLine
+              name={
+                companion(lesson.assignment[stage.companion ?? "coach"]).name
+              }
+              line={ex.sound}
+              onPlay={() => hear(true)}
+              show={solved}
+            />
+          )}
+        </Situation>
+      }
+      action={action}
+    >
+      <h1>{ex.prompt}</h1>
+      {ex.type === "blank" && (
+        <Mandarin
+          phrase={solved ? ex.solution : ex.sentence}
+          reading={help.reading}
+          meaning={help.meaning}
+        />
+      )}
+      {ex.type === "arrange" ? (
+        <>
+          <p lang="id" className="target">
+            {ex.solution.id}
+          </p>
+          <div className="sentence-tray" data-state={state}>
+            {solved ? (
+              <Mandarin phrase={ex.solution} />
+            ) : answer.length ? (
+              answer.map((id, i) => (
+                <button
+                  disabled={frozen}
+                  key={id}
+                  onClick={() => pick(answer.filter((_, j) => j !== i))}
+                >
+                  <Mandarin
+                    phrase={ex.pieces[id]}
+                    reading={help.reading}
+                    meaning={false}
+                  />
+                </button>
+              ))
+            ) : (
+              <span>Tap the words in order</span>
+            )}
+          </div>
+          {!solved && (
+            <div className="pieces">
+              {ex.pieces.map((piece, i) => (
+                <button
+                  key={i}
+                  disabled={frozen || answer.includes(i)}
+                  onClick={() => pick([...answer, i])}
+                >
+                  <Mandarin
+                    phrase={piece}
+                    reading={help.reading}
+                    meaning={help.meaning}
+                  />
+                </button>
+              ))}
+            </div>
+          )}
+          {solved && <AudioButton phrase={ex.solution} />}
+        </>
+      ) : ex.type === "match" ? (
+        <>
+          <p className="instruction">Tap a picture, then its Mandarin name.</p>
+          <div className="pair-grid" data-state={state}>
+            <div>
+              {ex.pairs.map((item, i) => (
+                <button
+                  key={i}
+                  aria-label={item.id}
+                  disabled={frozen || matches.includes(i)}
+                  className={matches.includes(i) ? "matched" : ""}
+                  aria-pressed={answer[0] === i}
+                  onClick={() => {
+                    setPaired(false);
+                    pick([i]);
+                  }}
+                >
+                  <Food item={item.image} />
+                  {matches.includes(i) && <Check size={16} />}
+                </button>
+              ))}
+            </div>
+            <div>
+              {ex.order.map((i) => (
+                <button
+                  key={i}
+                  className={matches.includes(i) ? "matched" : ""}
+                  disabled={frozen || matches.includes(i) || !selected.length}
+                  aria-pressed={answer[1] === i}
+                  onClick={() => {
+                    const ids = [selected[0], i];
+                    pick(ids);
+                    submit(ids);
+                  }}
+                >
+                  <Mandarin
+                    phrase={ex.pairs[i]}
+                    reading={help.reading}
+                    meaning={help.meaning || matches.includes(i)}
+                  />
+                  {matches.includes(i) && <Check size={16} />}
+                </button>
+              ))}
+            </div>
+          </div>
+        </>
+      ) : (
+        <div
+          className={ex.type === "listen" ? "illustrated-options" : "pick-set"}
+          data-state={state}
+        >
+          {ex.choices.map((choice, i) => (
+            <button
+              key={i}
+              disabled={frozen || (ex.type === "listen" && !heard)}
+              aria-pressed={answer[0] === i}
+              onClick={() => pick([i])}
+            >
+              {ex.type === "listen" && "image" in choice ? (
+                <>
+                  <Food item={choice.image} />
+                  <b lang="id">{choice.id}</b>
+                </>
+              ) : (
+                <Mandarin
+                  phrase={choice}
+                  reading={solved || help.reading}
+                  meaning={solved || help.meaning}
+                />
+              )}
+              <i>
+                {answer[0] === i &&
+                  (wrong ? <X size={16} /> : <Check size={16} />)}
+              </i>
+            </button>
+          ))}
+        </div>
+      )}
+      {solved &&
+        ex.type !== "arrange" &&
+        ex.type !== "match" &&
+        ex.type !== "listen" && (
+          <AudioButton
+            phrase={ex.type === "blank" ? ex.solution : ex.choices[ex.answer]}
+            label="Hear the reply"
+          />
+        )}
+      {!frozen && (
+        <div className="help-bar">
+          {ex.type !== "listen" && help.controls}
+          <button
+            className="ask"
+            aria-expanded={hint}
+            onClick={() => reveal(!hint)}
+          >
+            <Lightbulb size={18} />
+            {hint ? "Hide hint" : "Hint"}
+          </button>
+        </div>
+      )}
+      <div
+        role="status"
+        ref={note}
+        className={
+          solved
+            ? "response positive"
+            : wrong
+              ? "response negative"
+              : "response"
+        }
+      >
+        {explanation && (
+          <Guide
+            id={lesson.assignment.guide}
+            pose={solved ? "celebrate" : wrong ? "retry" : "thinking"}
+          >
+            {explanation}
+          </Guide>
+        )}
+      </div>
+    </Layout>
+  );
+}
+
+export function Player({ lesson }: { lesson: Lesson }) {
+  const [progress, save] = useLessonProgress(lesson);
+  const { cursor, results, selections, finished } = progress;
+  const count = lesson.activities.length;
+  const step = lesson.activities[cursor - 1];
+  const task = step && resolveTask(step, selections);
+  const items = selectedItems(lesson, progress);
+  const end = cursor > count;
+  const title = end ? "Results" : (step?.title ?? lesson.intro.title);
+  const main = useRef<HTMLElement>(null);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    main.current?.focus({ preventScroll: true });
+  }, [cursor]);
+  function next(value?: number) {
+    const slot = task?.type === "select" ? task.slot : null;
+    const change =
+      slot &&
+      value !== undefined &&
+      cursor <= finished &&
+      selections[slot] !== value;
+    const updated = { ...selections };
+    const scores = { ...results };
+    if (change) {
+      for (const later of lesson.activities.slice(cursor)) {
+        const activity = resolveTask(later, selections);
+        if ("key" in activity) delete scores[activity.key];
+        if (activity.type === "select") delete updated[activity.slot];
+      }
+    }
+    if (slot && value !== undefined) updated[slot] = value;
+    save({
+      ...progress,
+      selections: updated,
+      results: scores,
+      cursor: cursor + 1,
+      finished: change ? cursor : Math.max(cursor, finished),
+      completed: progress.completed || cursor === count,
+    });
+  }
+  const scores = Object.values(results).filter((r) => r.solved);
+  const perfect = scores.filter((r) => !r.errors).length;
+  const props = {
+    lesson,
+    stage: step,
+    items,
+    next,
+    review: finished >= cursor,
+  };
+  return (
+    <LessonSession lesson={lesson} progress={progress}>
+      {(mode, enabled) => (
+        <div className="player">
+          <header>
+            <Link href="/" aria-label="Exit to dashboard">
+              <X size={24} />
+            </Link>
+            <progress
+              aria-label="Lesson progress"
+              max={100}
+              value={percent(lesson, progress)}
+            />
+            <b>
+              {Math.min(cursor, count)} / {count}
+            </b>
+            {mode}
+          </header>
+          <main tabIndex={-1} ref={main} aria-label={title}>
+            <div className="step-bar">
+              {cursor > 0 && !end && (
+                <button
+                  aria-label="Previous activity"
+                  onClick={() => save({ ...progress, cursor: cursor - 1 })}
+                >
+                  <ChevronLeft size={20} />
+                </button>
+              )}
+              <strong>{title}</strong>
+              <small>{lesson.review}</small>
+            </div>
+            <div key={cursor + String(enabled)} className="step-frame">
+              {cursor === 0 ? (
+                <Layout
+                  setting={
+                    <Situation
+                      stage={lesson.intro}
+                      lesson={lesson}
+                      items={{}}
+                    />
+                  }
+                  action={<Next onClick={() => next()}>Enter restaurant</Next>}
+                >
+                  <h1 className="visit-title">{lesson.title}</h1>
+                  <div className="study-meta">
+                    <Clock3 size={17} /> {lesson.minutes} min{" "}
+                    <Zap size={17} fill="#ffc22b" stroke="#eb9300" />{" "}
+                    {lesson.xp} XP
+                  </div>
+                  <Guide id={lesson.assignment.guide} pose="welcome">
+                    {lesson.objective}
+                  </Guide>
+                </Layout>
+              ) : end ? (
+                <Layout
+                  setting={
+                    <div className="setting finish">
+                      <Pengyou
+                        profile={companion(lesson.assignment.celebration)}
+                        pose="celebrate"
+                        scene
+                      />
+                    </div>
+                  }
+                  action={
+                    <Link className="lesson-primary" href="/">
+                      Back to dashboard <ArrowRight size={20} />
+                    </Link>
+                  }
+                >
+                  <h1 className="visit-title">Lesson complete!</h1>
+                  <p lang="id">{lesson.messages.complete}</p>
+                  <div className="result-grid">
+                    <span>
+                      <b>
+                        {perfect}/{scores.length}
+                      </b>
+                      First try
+                    </span>
+                    <span>
+                      <b>{scores.reduce((n, r) => n + r.errors, 0)}</b>Retries
+                    </span>
+                    <span>
+                      <b>{lesson.xp}</b>Lesson XP
+                    </span>
+                  </div>
+                  <p>
+                    {scores.length} challenges solved · Pronunciation excluded
+                  </p>
+                  <button
+                    className="ask"
+                    onClick={() => save({ ...fresh, completed: true })}
+                  >
+                    <RotateCcw size={16} />
+                    Practice again
+                  </button>
+                </Layout>
+              ) : task.type === "select" || task.type === "explore" ? (
+                <Browse
+                  {...props}
+                  task={task}
+                  previous={
+                    task.type === "select" ? selections[task.slot] : undefined
+                  }
+                />
+              ) : enabled &&
+                (task.type === "speak" || task.type === "dialogue") ? (
+                <Exchange
+                  {...props}
+                  task={task}
+                  last={cursor === count}
+                  review={
+                    props.review ||
+                    (task.type === "dialogue" && !!results[task.key]?.solved)
+                  }
+                  onResult={(met) => {
+                    if (task.type !== "dialogue") return;
+                    const prior = results[task.key] ?? emptyResult;
+                    if (!prior.solved)
+                      save({
+                        ...progress,
+                        results: {
+                          ...results,
+                          [task.key]: {
+                            ...prior,
+                            solved: met,
+                            errors: prior.errors + Number(!met),
+                          },
+                        },
+                      });
+                  }}
+                />
+              ) : task.type === "speak" ? (
+                <Speaking {...props} task={task} />
+              ) : (
+                <Challenge
+                  {...props}
+                  ex={task}
+                  last={cursor === count}
+                  result={results[task.key] ?? emptyResult}
+                  record={(score) =>
+                    save({
+                      ...progress,
+                      finished: score.solved
+                        ? Math.max(cursor, finished)
+                        : finished,
+                      completed:
+                        progress.completed ||
+                        (cursor === count && score.solved),
+                      results: { ...results, [task.key]: score },
+                    })
+                  }
+                />
+              )}
+            </div>
+          </main>
+        </div>
+      )}
+    </LessonSession>
+  );
+}
+
+function Exchange({
+  task,
+  review,
+  last,
+  onResult,
+  ...props
+}: StepProps & {
+  task: Extract<Task, { type: "dialogue" | "speak" }>;
+  review: boolean;
+  last: boolean;
+  onResult: (met: boolean) => void;
+}) {
+  const live = useLive()!;
+  const [reply, show] = useState<Reply>();
+  const [busy, lock] = useState(false);
+  const [composing, compose] = useState(true);
+  const [met, complete] = useState(review);
+  const help = useAssistance(props.stage);
+  const target = task.type === "speak" ? task.target : undefined;
+  const stage = reply?.waiter
+    ? { ...props.stage, line: reply.waiter }
+    : props.stage;
+  return (
+    <Layout
+      hints={composing && !busy}
+      setting={
+        <Situation
+          {...props}
+          stage={stage}
+          assistance={reply ? undefined : help}
+          mute={busy}
+          autoPlay={!!reply && !composing}
+        />
+      }
+      action={
+        met &&
+        !busy && (
+          <Next onClick={() => props.next()}>
+            {last ? "See results" : "Continue"}
+          </Next>
+        )
+      }
+    >
+      <h1>{task.prompt}</h1>
+      {target && composing && (
+        <div className="say-target">
+          <Mandarin
+            phrase={target}
+            reading={help.reading}
+            meaning={help.meaning}
+          />
+          <AudioButton phrase={target} label="Listen first" disabled={busy} />
+        </div>
+      )}
+      {composing && (target || !reply) && help.controls}
+      {composing ? (
+        <VoicePractice
+          onBusy={lock}
+          onDone={() => compose(false)}
+          send={async (input, signal) => {
+            const response = await live.turn(input, signal);
+            show(response);
+            onResult(response.goalMet);
+            if (response.goalMet) complete(true);
+            window.scrollTo(0, 0);
+          }}
+        />
+      ) : (
+        reply && (
+          <>
+            <Feedback reply={reply} />
+            <button className="ask" onClick={() => compose(true)}>
+              <RotateCcw size={16} />
+              {reply.goalMet ? "Practice again" : "Reply again"}
+            </button>
+          </>
+        )
+      )}
+    </Layout>
+  );
+}

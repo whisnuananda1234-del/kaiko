@@ -1,0 +1,296 @@
+import { useEffect, useRef, useState } from "react";
+import { Mic, Square, RotateCcw, Keyboard, Check } from "lucide-react";
+import type { Phrase } from "./model";
+import { matchesText } from "./speech";
+
+type Phase =
+  "ready" | "request" | "recording" | "processing" | "review" | "text" | "done";
+const limit = 25;
+export function VoicePractice({
+  target,
+  onDone,
+  send,
+  onBusy,
+}: {
+  target?: Phrase;
+  send?: (input: Blob | string, signal: AbortSignal) => Promise<void>;
+  onDone: () => void;
+  onBusy: (value: boolean) => void;
+}) {
+  const [phase, set] = useState<Phase>("ready");
+  const [error, message] = useState("");
+  const [text, type] = useState("");
+  const [seconds, tick] = useState(0);
+  const [url, show] = useState("");
+  const recording = useRef<Blob | null>(null);
+  const pending = useRef<AbortController | null>(null);
+  const current = useRef<MediaRecorder | null>(null);
+  const request = useRef(0);
+  const audio = useRef<HTMLAudioElement>(null);
+  function release() {
+    request.current++;
+    pending.current?.abort();
+    pending.current = null;
+    recording.current = null;
+    const recorder = current.current;
+    current.current = null;
+    if (recorder?.state === "recording") recorder.stop();
+    recorder?.stream.getTracks().forEach((t) => t.stop());
+  }
+  useEffect(() => {
+    const pause = () => audio.current?.pause();
+    window.addEventListener("kaiko-play", pause);
+    return () => {
+      window.removeEventListener("kaiko-play", pause);
+      release();
+    };
+  }, []);
+  useEffect(
+    () => () => {
+      if (url) URL.revokeObjectURL(url);
+    },
+    [url],
+  );
+  useEffect(() => {
+    if (phase !== "recording") return;
+    const start = Date.now();
+    const timer = setInterval(() => {
+      const elapsed = Math.floor((Date.now() - start) / 1000);
+      tick(elapsed);
+      if (elapsed >= limit && current.current?.state === "recording")
+        current.current.stop();
+    }, 200);
+    return () => clearInterval(timer);
+  }, [phase]);
+  function reset(to: Phase, reason = "") {
+    release();
+    onBusy(false);
+    message(reason);
+    show("");
+    set(to);
+  }
+  async function start() {
+    window.dispatchEvent(new Event("kaiko-review"));
+    reset("request");
+    onBusy(true);
+    tick(0);
+    const id = request.current;
+    if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
+      reset("text", "Recording is unavailable here. Type your line instead.");
+      return;
+    }
+    let stream: MediaStream | undefined;
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      if (id !== request.current) {
+        stream.getTracks().forEach((t) => t.stop());
+        return;
+      }
+      const recorder = new MediaRecorder(stream);
+      current.current = recorder;
+      const chunks: Blob[] = [];
+      recorder.ondataavailable = (e) => {
+        if (e.data.size) chunks.push(e.data);
+      };
+      recorder.onerror = () => {
+        if (request.current === id)
+          reset("text", "Recording stopped unexpectedly. Try again or type.");
+      };
+      recorder.onstop = () => {
+        recorder.stream.getTracks().forEach((t) => t.stop());
+        if (request.current !== id) return;
+        current.current = null;
+        const clip = new Blob(chunks, {
+          type: recorder.mimeType || chunks[0]?.type,
+        });
+        if (!clip.size) {
+          reset("ready", "No audio recorded. Try again.");
+          return;
+        }
+        onBusy(false);
+        recording.current = clip;
+        show(URL.createObjectURL(clip));
+        set("review");
+      };
+      recorder.start();
+      set("recording");
+    } catch (e) {
+      stream?.getTracks().forEach((t) => t.stop());
+      if (request.current === id)
+        reset(
+          "text",
+          e instanceof DOMException && e.name === "NotAllowedError"
+            ? "Microphone access denied. Allow it in browser settings or type your line."
+            : "No microphone available. Try another device or type your line.",
+        );
+    }
+  }
+  async function submit() {
+    if (pending.current) return;
+    const id = request.current;
+    audio.current?.pause();
+    message("");
+    onBusy(true);
+    set("processing");
+    try {
+      if (send) {
+        const controller = new AbortController();
+        pending.current = controller;
+        try {
+          await send(
+            phase === "text" ? text : recording.current!,
+            controller.signal,
+          );
+          if (id === request.current) {
+            reset("done");
+            onDone();
+          }
+        } catch (e) {
+          if (id === request.current) {
+            pending.current = null;
+            onBusy(false);
+            set(phase);
+            message((e as Error).message);
+          }
+        }
+        return;
+      }
+      // Check that the temporary recording can be decoded locally. No upload or scoring.
+      const preview = new Audio();
+      await new Promise<void>((resolve, reject) => {
+        const timer = window.setTimeout(reject, 5000);
+        preview.onloadeddata = () => {
+          clearTimeout(timer);
+          resolve();
+        };
+        preview.onerror = () => {
+          clearTimeout(timer);
+          reject();
+        };
+        preview.src = url;
+        preview.load();
+      });
+      preview.removeAttribute("src");
+      if (id === request.current) {
+        reset("done");
+        onDone();
+      }
+    } catch {
+      if (id === request.current)
+        reset("ready", "Couldn’t read the recording. Please retry or type.");
+    }
+  }
+  return (
+    <div className="speak-lab">
+      {phase === "ready" && (
+        <>
+          <button className="mic-start" onClick={start}>
+            <Mic size={24} />
+            Record my voice
+          </button>
+          <small>
+            {send
+              ? "Live AI · Submit to share up to 25 seconds"
+              : "On this device only · No pronunciation score"}
+          </small>
+        </>
+      )}
+      {phase === "request" && (
+        <p role="status">Waiting for microphone permission…</p>
+      )}
+      {phase === "recording" && (
+        <button
+          className="mic-stop"
+          onClick={() => {
+            if (current.current?.state === "recording") current.current.stop();
+          }}
+        >
+          <Square size={19} fill="currentColor" />
+          Stop <i aria-hidden="true" />
+          0:{String(seconds).padStart(2, "0")} / 0:25
+        </button>
+      )}
+      {phase === "processing" && (
+        <p role="status">
+          {send
+            ? "Processing your reply…"
+            : "Checking playback on this device…"}
+        </p>
+      )}
+      {["request", "recording", "processing"].includes(phase) && (
+        <button onClick={() => reset("ready")}>Cancel</button>
+      )}
+      {phase === "review" && (
+        <>
+          <audio
+            onPlay={() => window.dispatchEvent(new Event("kaiko-review"))}
+            controls
+            ref={audio}
+            src={url}
+            aria-label="Your recording"
+            onError={() =>
+              reset("ready", "Playback unavailable. Record again or type.")
+            }
+          />
+          <div>
+            <button onClick={() => reset("ready")}>
+              <RotateCcw size={17} />
+              Retry
+            </button>
+            <button className="mic-start" onClick={submit}>
+              <Check size={18} />
+              Submit recording
+            </button>
+          </div>
+        </>
+      )}
+      {phase === "text" && (
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (send) {
+              void submit();
+              return;
+            }
+            if (target && matchesText(text, target)) {
+              reset("done");
+              onDone();
+            } else message("Try again. Match the words in the example above.");
+          }}
+        >
+          <label>
+            Type the line in Hanzi or pinyin
+            <input
+              autoComplete="off"
+              maxLength={120}
+              value={text}
+              onChange={(e) => {
+                type(e.target.value);
+                message("");
+              }}
+              placeholder="Tone marks optional"
+            />
+          </label>
+          <button className="mic-start" disabled={!text.trim()}>
+            {send ? "Send reply" : "Check text"}
+          </button>
+        </form>
+      )}
+      {error && <p role="alert">{error}</p>}
+      {phase === "text" ? (
+        <button onClick={() => reset("ready")}>
+          <Mic size={17} />
+          Use microphone
+        </button>
+      ) : (
+        phase !== "done" &&
+        phase !== "processing" && (
+          <button onClick={() => reset("text")}>
+            <Keyboard size={18} />
+            Type instead
+          </button>
+        )
+      )}
+    </div>
+  );
+}

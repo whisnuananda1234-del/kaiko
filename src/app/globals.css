@@ -1,0 +1,261 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #24243e;
+  --indigo: #6843ea;
+  --jade: #007e77;
+  --blue: #1577de;
+  --coral: #fc5770;
+  --tangerine: #ff7711;
+  --sun: #ffcf32;
+  --blossom: #ffd3e1;
+  --lavender: #f2efff;
+  --paper: #f6f7fb;
+  --muted: #676780;
+  --line: #dbdae6;
+  --surface: #fff;
+  --success: #006962;
+  --error: #a13527;
+  --font-ui:
+    "Nunito Variable", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC",
+    sans-serif;
+  --font-title: var(--font-ui);
+  --display: clamp(2rem, 3.5vw, 2.75rem);
+  --heading: 1.5rem;
+  --body: 1rem;
+  --label: 0.75rem;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --small: 4px;
+  --control: 12px;
+  --card: 22px;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font: 600 var(--body)/1.5 var(--font-ui);
+}
+button:not(:disabled),
+a {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid var(--jade);
+  outline-offset: 4px;
+}
+:lang(zh-Hans) {
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+}
+.wordmark {
+  color: var(--indigo);
+  font: 1000 1.75rem/1 var(--font-ui);
+  letter-spacing: -0.045em;
+}
+.kicker {
+  font-size: var(--label);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  gap: clamp(8px, 3vw, 36px);
+  font-weight: 650;
+  font-size: clamp(0.72rem, 3.1vw, 0.9rem);
+}
+nav a {
+  display: grid;
+  align-items: center;
+  min-height: 44px;
+  border-bottom: 3px solid transparent;
+}
+nav a:hover,
+nav a[aria-current] {
+  color: var(--jade);
+  border-color: currentColor;
+}
+
+.lesson {
+  isolation: isolate;
+  position: relative;
+  padding: var(--space-6);
+  border-radius: var(--card);
+  overflow: hidden;
+  color: white;
+}
+.lesson.indigo {
+  background: var(--indigo);
+}
+.lesson.jade {
+  background: var(--jade);
+}
+.lesson.blue {
+  background: var(--blue);
+}
+.lesson h3 {
+  margin-top: 14px;
+  font-size: var(--heading);
+  font-weight: 700;
+  letter-spacing: normal;
+}
+.lesson p {
+  font-size: 18px;
+  margin: var(--space-1) 0 20px;
+}
+.lesson h3,
+.lesson p {
+  max-width: 59%;
+  overflow-wrap: anywhere;
+}
+.lesson .pengyou {
+  width: min(36%, 122px);
+  position: absolute;
+  right: 3%;
+  top: 45%;
+  transform: translateY(-50%);
+  z-index: -1;
+}
+.meter {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+progress {
+  appearance: none;
+  flex: 1;
+  min-width: 0;
+  height: 6px;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--small);
+  background: color-mix(in srgb, currentColor 24%, transparent);
+  color: inherit;
+}
+progress::-webkit-progress-bar {
+  background: transparent;
+}
+progress::-webkit-progress-value {
+  background: currentColor;
+}
+progress::-moz-progress-bar {
+  background: currentColor;
+}
+
+.action,
+.option {
+  min-height: 46px;
+  border-radius: var(--control);
+  padding: 10px 18px;
+  font-weight: 600;
+  font-size: 1rem;
+}
+.primary,
+.outgoing.bubble {
+  background: var(--jade);
+  color: white;
+}
+.secondary,
+.option {
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.quiet {
+  color: var(--jade);
+}
+.action:disabled {
+  background: var(--line);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+.action:enabled:hover,
+.option:hover {
+  filter: brightness(0.93);
+}
+.option {
+  font-size: 1.22rem;
+}
+.option[aria-pressed="true"] {
+  border-color: var(--jade);
+  box-shadow: inset 0 0 0 1px var(--jade);
+  background: #e0f0e9;
+}
+.correct,
+.retry {
+  font-weight: 700;
+  color: var(--success);
+}
+.retry {
+  color: var(--error);
+}
+.vocab,
+.companion {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.vocab {
+  justify-content: flex-start;
+  gap: var(--space-4);
+  margin: 12px 0 20px;
+}
+.vocab strong {
+  font-size: 40px;
+  text-align: center;
+  min-width: 72px;
+  padding: 6px;
+  background: var(--lavender);
+  border-radius: var(--control);
+}
+.vocab b {
+  font-size: 20px;
+  color: var(--jade);
+}
+.bubble {
+  width: fit-content;
+  max-width: 85%;
+  padding: 10px 16px;
+  margin-top: 10px;
+  background: var(--surface);
+  border-radius: 16px 16px 16px 3px;
+  overflow-wrap: anywhere;
+}
+.bubble small {
+  display: block;
+}
+.outgoing {
+  margin-left: auto;
+  border-radius: 16px 16px 3px;
+}
+.companion {
+  flex: none;
+  width: 72px;
+  aspect-ratio: 1;
+}
+.companion:empty {
+  border: 1px dashed var(--muted);
+  border-radius: var(--control);
+}
+
+.pengyou {
+  object-fit: contain;
+  aspect-ratio: 1;
+  height: auto;
+  max-width: 100%;
+}
+.pengyou.compact {
+  width: 72px;
+}
+.companion:has(.pengyou) {
+  background: white;
+  border-radius: var(--control);
+}

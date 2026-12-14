@@ -1,0 +1,238 @@
+.wrap {
+  width: min(1120px, 90%);
+  margin: auto;
+}
+.guide header {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.guide header .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 8px;
+}
+.version {
+  font-weight: 700;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.guide nav {
+  order: 3;
+  width: 100%;
+}
+.intro {
+  padding-top: 40px;
+}
+.intro h1 {
+  font: 900 var(--display)/1.25 var(--font-title);
+  letter-spacing: normal;
+}
+.intro p,
+.placement p,
+.patterns p:not([role]) {
+  color: var(--muted);
+}
+.guide section {
+  position: relative;
+  margin-top: 28px;
+  scroll-margin-top: 112px;
+}
+.guide h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: 1.28rem;
+  letter-spacing: normal;
+  font-family: var(--font-title);
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+.guide h2 span {
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  font-weight: 800;
+  color: var(--jade);
+  border-right: 1px solid var(--line);
+  padding-right: 12px;
+}
+.notice {
+  font-size: var(--label);
+  color: var(--muted);
+  margin: -8px 0 12px;
+}
+.palette,
+.lessons,
+.patterns {
+  display: grid;
+  gap: 16px;
+}
+.palette {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+.palette button {
+  text-align: left;
+  font-size: clamp(0.72rem, 2.9vw, 0.9rem);
+}
+.palette i {
+  display: block;
+  height: 58px;
+  border-radius: var(--control);
+  margin-bottom: 8px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px #24234412;
+}
+
+.palette button:hover i {
+  transform: translateY(-3px);
+}
+.palette button:last-child i {
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.hex {
+  display: block;
+  color: var(--muted);
+  font-size: 0.85em;
+  margin-top: 2px;
+}
+.patterns {
+  gap: var(--space-6);
+}
+.patterns h3,
+.placement h3 {
+  font-weight: 750;
+  margin-bottom: 6px;
+}
+.practice .choices,
+.actions,
+.placement,
+.scale {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+.practice .choices button {
+  flex: 1;
+}
+.placement {
+  flex-wrap: nowrap;
+  align-items: center;
+  font-size: 0.9rem;
+  gap: 20px;
+}
+.placement,
+.guide footer {
+  padding: 24px 0;
+  border-block: 1px solid var(--line);
+}
+.sample {
+  font-family: var(--font-title);
+  font-size: 32px;
+  margin: 12px 0;
+  font-weight: 850;
+}
+.scale {
+  align-items: end;
+  gap: 5%;
+  font-size: 0.8rem;
+}
+.scale i {
+  display: block;
+  background: var(--indigo);
+  width: 16px;
+  margin-bottom: 6px;
+}
+.guide footer {
+  margin-top: 40px;
+  color: var(--jade);
+  font-weight: 700;
+}
+@media (min-width: 420px) {
+  .notice {
+    position: absolute;
+    right: 0;
+    top: 8px;
+    margin: 0;
+  }
+}
+@media (min-width: 720px) {
+  .guide header .wrap {
+    padding: 0;
+  }
+  .guide nav {
+    order: 0;
+    width: auto;
+    height: 72px;
+    margin-left: auto;
+  }
+  .version {
+    border-left: 1px solid var(--line);
+    padding-left: 24px;
+    margin-left: 32px;
+  }
+  .guide section {
+    margin-top: 36px;
+    scroll-margin-top: 96px;
+  }
+  .guide h2 {
+    font-size: var(--heading);
+    margin-bottom: 20px;
+  }
+  .palette {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .palette i {
+    height: clamp(64px, 6vw, 84px);
+  }
+  .lessons {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .patterns {
+    grid-template-columns: 1fr 1fr;
+    gap: 8%;
+  }
+}
+@media (min-width: 720px) and (max-width: 1000px) {
+  .lesson {
+    padding: 16px;
+  }
+  .lesson h3 {
+    font-size: 18px;
+  }
+  .lesson .pengyou {
+    width: 35%;
+  }
+  .palette {
+    gap: 10px;
+  }
+}
+@media (max-width: 459px) {
+  .palette {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 720px) and (max-width: 999px) {
+  .guide .palette {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+@media (max-width: 360px) {
+  .palette {
+    gap: 7px;
+  }
+  .lesson {
+    padding: 16px;
+  }
+  .lesson h3 {
+    font-size: 20px;
+  }
+}
