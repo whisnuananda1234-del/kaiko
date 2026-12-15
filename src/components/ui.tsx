@@ -59,17 +59,15 @@ export function LearningCard({
   title,
   subtitle,
   companion,
-  tone,
   ...count
 }: Count & {
   category: string;
   title: string;
   subtitle: string;
-  tone: "indigo" | "jade" | "blue";
   companion: PengyouProfile;
 }) {
   return (
-    <article className={`lesson ${tone}`}>
+    <article className="lesson">
       <div className="kicker">{category}</div>
       <h3>{title}</h3>
       <p lang="zh-Hans">{subtitle}</p>

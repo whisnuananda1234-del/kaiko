@@ -1,10 +1,12 @@
 import { profiles } from "@/pengyou/profiles";
+import { beginnerStage } from "@/theme/stages";
 
 // Fictional learner and examples for the local dashboard only.
 export const learner = {
   name: "Ayu",
   level: 3,
   stage: "Beginner",
+  stageId: beginnerStage,
   xp: 1240,
   streak: 5,
   completed: 2,

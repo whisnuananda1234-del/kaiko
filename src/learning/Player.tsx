@@ -13,6 +13,7 @@ import {
   Zap,
 } from "lucide-react";
 import { Pengyou } from "@/components/Pengyou";
+import type { StageId } from "@/theme/stages";
 import {
   emptyResult,
   evaluate,
@@ -493,7 +494,13 @@ function Challenge({
   );
 }
 
-export function Player({ lesson }: { lesson: Lesson }) {
+export function Player({
+  lesson,
+  stageId,
+}: {
+  lesson: Lesson;
+  stageId: StageId;
+}) {
   const [progress, save] = useLessonProgress(lesson);
   const { cursor, results, selections, finished } = progress;
   const count = lesson.activities.length;
@@ -545,7 +552,7 @@ export function Player({ lesson }: { lesson: Lesson }) {
   return (
     <LessonSession lesson={lesson} progress={progress}>
       {(mode, enabled) => (
-        <div className="player">
+        <div className="player" data-stage={stageId}>
           <header>
             <Link href="/" aria-label="Exit to dashboard">
               <X size={24} />
@@ -588,7 +595,7 @@ export function Player({ lesson }: { lesson: Lesson }) {
                   <h1 className="visit-title">{lesson.title}</h1>
                   <div className="study-meta">
                     <Clock3 size={17} /> {lesson.minutes} min{" "}
-                    <Zap size={17} fill="#ffc22b" stroke="#eb9300" />{" "}
+                    <Zap size={17} fill="currentColor" />{" "}
                     {lesson.xp} XP
                   </div>
                   <Guide id={lesson.assignment.guide} pose="welcome">

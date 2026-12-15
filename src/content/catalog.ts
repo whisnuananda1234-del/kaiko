@@ -1,9 +1,19 @@
-import type { Course } from "@/learning/model";
+import type { Course, Unit } from "@/learning/model";
+import { beginnerStage } from "@/theme/stages";
 import { restaurant } from "./restaurant";
+
+export const diningUnit: Unit = {
+  id: "dining",
+  title: "At the restaurant",
+  stageId: beginnerStage,
+  lessons: [restaurant],
+};
 
 export const course: Course = {
   id: "first-steps",
   title: "Mandarin for beginners",
-  units: [{ id: "dining", title: "At the restaurant", lessons: [restaurant] }],
+  units: [diningUnit],
 };
-export const catalog = course.units.flatMap((unit) => unit.lessons);
+export const catalog = course.units.flatMap(({ stageId, lessons }) =>
+  lessons.map((lesson) => ({ lesson, stageId })),
+);

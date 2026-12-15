@@ -3,7 +3,7 @@ import { catalog } from "@/content/catalog";
 import { Player } from "@/learning/Player";
 
 export function generateStaticParams() {
-  return catalog.map(({ id }) => ({ lesson: id }));
+  return catalog.map(({ lesson }) => ({ lesson: lesson.id }));
 }
 export default async function LessonPage({
   params,
@@ -11,7 +11,7 @@ export default async function LessonPage({
   params: Promise<{ lesson: string }>;
 }) {
   const { lesson } = await params;
-  const data = catalog.find((item) => item.id === lesson);
+  const data = catalog.find((item) => item.lesson.id === lesson);
   if (!data) notFound();
-  return <Player lesson={data} />;
+  return <Player lesson={data.lesson} stageId={data.stageId} />;
 }

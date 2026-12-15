@@ -1,12 +1,10 @@
 .dash {
-  --purple: var(--indigo);
   --rail: #edf0f6;
-  --copy: #656782;
-  --unit-green: #00ad87;
+  --copy: var(--muted);
   --gap: 14px;
   --curve: 24px;
   min-height: 100dvh;
-  background: #fff;
+  background: var(--surface);
   padding-bottom: calc(98px + env(safe-area-inset-bottom));
   font-weight: 700;
 }
@@ -15,7 +13,7 @@
   margin-inline: auto;
 }
 .dash :focus-visible {
-  outline: 3px solid #35239f;
+  outline: 3px solid var(--accent-text);
   outline-offset: 3px;
 }
 .dash .bar .bound,
@@ -56,6 +54,7 @@
   letter-spacing: -0.055em;
 }
 .account {
+  color: var(--accent-text);
   gap: 5px;
   font-weight: 900;
   font-size: 0.94rem;
@@ -82,7 +81,7 @@
   flex-direction: column;
   justify-content: center;
   gap: 3px;
-  color: #777a93;
+  color: var(--muted);
   font-size: 0.72rem;
   min-height: 54px;
   min-width: 68px;
@@ -92,10 +91,10 @@
 }
 .dash nav a[aria-current],
 .dash nav a:hover {
-  color: var(--purple);
+  color: var(--accent-text);
 }
 .dash nav a[aria-current] svg {
-  fill: #e3dbff;
+  fill: var(--accent-selected);
 }
 .dash h1,
 .dash h2,
@@ -119,7 +118,7 @@
 .level {
   gap: 6px;
   font-size: 0.81rem;
-  color: var(--purple);
+  color: var(--accent-text);
   font-weight: 850;
   min-height: 40px;
 }
@@ -150,7 +149,6 @@
 .drill {
   position: relative;
   isolation: isolate;
-  color: white;
   border-radius: var(--curve);
   overflow: hidden;
 }
@@ -158,13 +156,14 @@
   padding: 19px 20px;
 }
 .streak {
-  background: linear-gradient(115deg, #fa6807, #ff9211);
+  background: var(--accent-surface);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   min-height: 151px;
 }
 .streak h2 {
+  color: var(--accent-text);
   gap: 7px;
   font-size: 1.45rem;
   line-height: 1.18;
@@ -175,6 +174,7 @@
 }
 .streak p,
 .resume p {
+  color: var(--copy);
   font-size: 0.88rem;
   font-weight: 650;
   margin-top: 3px;
@@ -212,7 +212,7 @@
 }
 .dash .cover:focus-visible,
 .resume:has(.resume-action:focus-visible) {
-  outline: 3px solid #402ba5;
+  outline: 3px solid var(--accent-text);
   outline-offset: -4px;
 }
 .activity-week {
@@ -231,18 +231,18 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: #ffffff52;
+  background: var(--accent-selected);
   width: 24px;
   height: 24px;
   margin: 5px auto 0;
   position: relative;
 }
 .activity-week b:has(svg) {
-  background: white;
-  color: #ff8312;
+  background: var(--accent-primary);
+  color: white;
 }
 .activity-week li[aria-current] b {
-  outline: 2px solid #ffda91;
+  outline: 2px solid var(--accent-text);
   outline-offset: 2px;
 }
 .activity-week li + li b:before {
@@ -251,14 +251,14 @@
   width: calc(100cqi / 7 - 22px);
   right: calc(100% - 1px);
   position: absolute;
-  background: #ffffff55;
+  background: var(--accent-selected);
   top: 10px;
 }
 .activity-week {
   container-type: inline-size;
 }
 .resume {
-  background: linear-gradient(108deg, #683cea 5%, #8e56ef 80%);
+  background: var(--accent-selected);
   min-height: 198px;
   display: flex;
   align-items: center;
@@ -270,7 +270,7 @@
   font-size: 0.78rem;
   gap: 7px;
   font-weight: 800;
-  color: #f5eeff;
+  color: var(--accent-text);
 }
 .resume h2 {
   margin-top: 12px;
@@ -278,14 +278,16 @@
   line-height: 1.13;
 }
 .resume .track {
+  color: var(--accent-text);
   font-size: 0.75rem;
   gap: 8px;
   max-width: 160px;
   margin: 12px 0;
 }
 .dash progress {
-  background: #ffffff42;
-  color: white;
+  background: var(--accent-surface);
+  color: var(--accent-primary);
+  outline: 1px solid var(--accent-border);
   height: 7px;
   border-radius: 10px;
 }
@@ -295,18 +297,21 @@
 .resume-action {
   width: fit-content;
   font-weight: 950;
-  background: white;
-  color: #6034d1;
+  background: var(--accent-primary);
+  color: white;
   gap: 14px;
   justify-content: center;
   min-height: 42px;
   padding-inline: 19px;
   border-radius: 13px;
   font-size: 0.92rem;
-  box-shadow: 0 4px #4c20b84d;
+  box-shadow: 0 4px var(--accent-pressed);
 }
 .resume:hover .resume-action {
-  background: #f5edff;
+  background: var(--accent-secondary);
+}
+.resume:active .resume-action {
+  background: var(--accent-pressed);
 }
 .reception {
   width: 55%;
@@ -343,7 +348,7 @@
 .chat-view > a {
   gap: 3px;
   font-weight: 850;
-  color: var(--purple);
+  color: var(--accent-text);
   font-size: 0.9rem;
   min-height: 36px;
 }
@@ -352,6 +357,8 @@
   gap: 12px;
 }
 .drill {
+  background: var(--surface);
+  border: 1px solid var(--line);
   text-align: left;
   padding: 15px;
   display: flex;
@@ -366,6 +373,7 @@
   letter-spacing: -0.02em;
 }
 .drill span {
+  color: var(--copy);
   font-size: 0.79rem;
   margin-top: 5px;
   font-weight: 650;
@@ -376,20 +384,12 @@
   place-items: center;
   width: 30px;
   height: 30px;
-  background: #ffffff38;
+  background: var(--accent-surface);
+  color: var(--accent-text);
   border-radius: 50%;
 }
-.drill.vocabulary {
-  background: linear-gradient(120deg, #197ee6, #42abfc);
-}
-.drill.listening {
-  background: linear-gradient(120deg, #009c84, #14c7a0);
-}
-.drill.speaking {
-  background: linear-gradient(115deg, #f0446a, #ff7e86);
-}
-.drill.chat {
-  background: linear-gradient(120deg, #8045db, #ac6df8);
+.drill:hover {
+  border-color: var(--accent-border);
 }
 .tool-art,
 .panda-art {
@@ -417,8 +417,7 @@
   transform: translateY(-4px);
 }
 .drill:hover i {
-  background: white;
-  color: var(--ink);
+  background: var(--accent-selected);
 }
 .dash .unit,
 .unit-summary {
@@ -440,7 +439,7 @@
   gap: 8px;
 }
 .unit-summary svg {
-  color: var(--unit-green);
+  color: var(--accent-text);
 }
 .unit-summary span {
   margin-left: auto;
@@ -467,7 +466,7 @@
 }
 .trail li.complete:before,
 .trail li.now:before {
-  background: #85e1ca;
+  background: var(--accent-border);
 }
 .trail button {
   width: 100%;
@@ -481,8 +480,8 @@
 .trail i {
   display: grid;
   place-items: center;
-  background: var(--unit-green);
-  color: white;
+  background: var(--accent-selected);
+  color: var(--accent-text);
   width: 44px;
   height: 44px;
   flex: none;
@@ -491,19 +490,20 @@
   box-shadow: inset 0 -4px #00000011;
 }
 .trail .locked {
-  color: #85869b;
+  color: var(--muted);
 }
 .trail .locked i {
-  background: #eeeef6;
-  color: #9898af;
+  background: var(--paper);
+  color: var(--muted);
 }
 .trail .now i {
-  background: var(--purple);
-  outline: 3px solid #ddd4ff;
+  background: var(--accent-primary);
+  color: white;
+  outline: 2px solid var(--accent-border);
 }
 .trail .now,
 .trail button:enabled:hover {
-  color: var(--purple);
+  color: var(--accent-text);
 }
 .trail small {
   display: block;
@@ -568,7 +568,7 @@
     padding: 0 15px;
   }
   .dash nav a[aria-current] {
-    background: #f0ebff;
+    background: var(--accent-surface);
   }
   .account svg:last-child {
     width: 42px;
@@ -802,6 +802,10 @@ body:has(.dash dialog[open]) {
   font-size: 1.55rem;
   margin: 10px 0;
 }
+.dash dialog[data-stage] .sheet h2,
+.chat-title h1 {
+  color: var(--accent-text);
+}
 .sheet p,
 .chat-view p {
   color: var(--copy);
@@ -837,27 +841,31 @@ body:has(.dash dialog[open]) {
   justify-content: center;
   gap: 8px;
   color: white;
-  background: var(--purple);
+  background: var(--accent-primary);
   min-height: 48px;
   border-radius: 15px;
   padding: 10px 18px;
   margin: 18px auto 0;
   width: 100%;
 }
-.dash .solid:hover,
-.sound:hover,
-.record:hover {
-  filter: brightness(0.93);
+.dash .solid:hover {
+  background: var(--accent-secondary);
+}
+.dash .solid:active {
+  background: var(--accent-pressed);
 }
 .dash .sound,
 .dash .record {
-  background: var(--lavender);
-  color: var(--purple);
+  background: var(--accent-surface);
+  color: var(--accent-text);
   margin: 14px 0;
 }
-.dash .record {
-  background: #ffeaf0;
-  color: #ab2854;
+.dash :is(.sound, .record):enabled:hover:not([data-recording="true"]) {
+  background: var(--accent-selected);
+}
+.dash .record[data-recording="true"] {
+  background: var(--error-surface);
+  color: var(--error);
 }
 .sheet audio[controls] {
   width: 100%;
@@ -868,13 +876,13 @@ body:has(.dash dialog[open]) {
   align-items: center;
   margin-top: 10px;
   min-height: 40px;
-  color: var(--purple);
+  color: var(--accent-text);
   font-weight: 850;
 }
 .sheet .week-detail {
   padding: 18px 10px;
-  background: #fa780f;
-  color: white;
+  background: var(--accent-surface);
+  color: var(--accent-text);
   border-radius: 18px;
   margin: 20px 0;
 }
@@ -885,7 +893,7 @@ body:has(.dash dialog[open]) {
   font-size: 1.75rem;
 }
 .prompt p[lang] {
-  color: var(--purple);
+  color: var(--accent-text);
   font-size: 1.12rem;
 }
 .answers {
@@ -905,18 +913,18 @@ body:has(.dash dialog[open]) {
   border-radius: 14px;
 }
 .answers button:enabled:hover {
-  border-color: var(--purple);
-  background: #f7f5ff;
+  border-color: var(--accent-border);
+  background: var(--accent-surface);
 }
 .answers button.yes {
-  background: #e1f9ee;
-  color: #006950;
-  border-color: #33c395;
+  background: var(--success-surface);
+  color: var(--success);
+  border-color: var(--success-border);
 }
 .answers button.no {
-  background: #fff2ef;
-  color: #b33641;
-  border-color: #ed7168;
+  background: var(--error-surface);
+  color: var(--error);
+  border-color: var(--error-border);
 }
 .coach {
   gap: 14px;
@@ -948,13 +956,13 @@ body:has(.dash dialog[open]) {
   max-width: 85%;
   padding: 11px 18px;
   margin: 14px 0;
-  background: var(--lavender);
+  background: var(--accent-surface);
   border-radius: 18px 18px 18px 4px;
 }
 .chat-view .reply {
   margin-left: auto;
   color: white;
-  background: var(--purple);
+  background: var(--accent-primary);
   border-radius: 18px 18px 4px 18px;
 }
 .chat-view .reply small {
@@ -966,7 +974,7 @@ body:has(.dash dialog[open]) {
 }
 .chat-view .answers button {
   display: block;
-  color: #5233b4;
+  color: var(--accent-text);
 }
 .chat-view .line span,
 .chat-view .answers span {

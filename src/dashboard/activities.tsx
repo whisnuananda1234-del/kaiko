@@ -11,6 +11,7 @@ import {
   X,
 } from "lucide-react";
 import { Pengyou } from "@/components/Pengyou";
+import type { StageId } from "@/theme/stages";
 import {
   learner,
   lessons,
@@ -27,9 +28,11 @@ import {
 export function Dialog({
   children,
   close,
+  stageId,
 }: {
   children: ReactNode;
   close: () => void;
+  stageId?: StageId;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
@@ -41,6 +44,7 @@ export function Dialog({
     <dialog
       ref={ref}
       aria-labelledby="dialog-title"
+      data-stage={stageId}
       onCancel={close}
       onClick={(e) => {
         if (e.target === e.currentTarget) close();
@@ -172,7 +176,12 @@ function Recorder() {
   }
   return (
     <>
-      <button className="record" onClick={record} disabled={busy}>
+      <button
+        className="record"
+        data-recording={recording}
+        onClick={record}
+        disabled={busy}
+      >
         {recording ? <Square /> : <Mic />}
         {recording
           ? "Stop recording"
@@ -368,7 +377,7 @@ export function Chat({
     if (turns.length) end.current?.scrollIntoView({ block: "nearest" });
   }, [turns]);
   return (
-    <section className="chat-view">
+    <section className="chat-view" data-stage={learner.stageId}>
       <a href="#home">
         <ArrowLeft size={18} /> Home
       </a>

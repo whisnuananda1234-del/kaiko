@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { diningUnit } from "@/content/catalog";
 import { restaurant } from "@/content/restaurant";
 import { percent } from "@/learning/model";
 import { useLessonProgress } from "@/learning/progress";
@@ -211,7 +212,7 @@ export function Dashboard() {
                   </div>
                   <h2>{restaurant.shortTitle}</h2>
                   <p>{atResults ? "Lesson complete" : "with " + guide.name}</p>
-                  <div className="track">
+                  <div className="track" data-stage={diningUnit.stageId}>
                     <progress
                       max="100"
                       value={progressInLesson}
@@ -288,7 +289,11 @@ export function Dashboard() {
             </div>
             {page === "journey" && (
               <>
-                <Link className="unit-summary" href={href}>
+                <Link
+                  className="unit-summary"
+                  href={href}
+                  data-stage={diningUnit.stageId}
+                >
                   {sample.completed ? (
                     <Check size={20} />
                   ) : (
@@ -298,13 +303,13 @@ export function Dashboard() {
                   <span>{atResults ? "Complete" : progressInLesson + "%"}</span>
                   <ChevronRight size={18} />
                 </Link>
-                <div className="unit-summary">
+                <div className="unit-summary" data-stage={learner.stageId}>
                   <Check size={20} />
                   Unit 1 · First greetings<span>Complete</span>
                 </div>
               </>
             )}
-            <div className="unit">
+            <div className="unit" data-stage={learner.stageId}>
               <div className="unit-title">
                 <h3>Unit 2 · At the hotel</h3>
                 <span>
@@ -380,7 +385,14 @@ export function Dashboard() {
         )}
       </main>
       {panel !== null && (
-        <Dialog close={() => open(null)}>
+        <Dialog
+          close={() => open(null)}
+          stageId={
+            panel === "profile" || panel === "streak"
+              ? undefined
+              : learner.stageId
+          }
+        >
           {panel === "profile" || panel === "streak" ? (
             <Profile
               close={() => open(null)}

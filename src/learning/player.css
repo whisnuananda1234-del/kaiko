@@ -1,7 +1,5 @@
 .player {
-  --soft-green: #def8ed;
-  --soft-red: #ffefec;
-  background: white;
+  background: var(--surface);
   min-height: 100dvh;
   padding: 0 clamp(16px, 5vw, 40px);
   display: flex;
@@ -43,10 +41,12 @@
   font-variant-numeric: tabular-nums;
 }
 .player header b {
+  color: var(--accent-text);
   font-weight: 900;
 }
 .player header a,
 .step-bar button {
+  color: var(--accent-text);
   justify-content: center;
   width: 44px;
   height: 44px;
@@ -54,13 +54,13 @@
 }
 .player header a:hover,
 .step-bar button:hover {
-  color: var(--ink);
+  color: var(--accent-pressed);
 }
 .player progress {
   height: 13px;
   border-radius: 9px;
-  color: var(--indigo);
-  background: #ebe7fb;
+  color: var(--accent-primary);
+  background: var(--accent-selected);
 }
 .player progress::-webkit-progress-value {
   border-radius: 9px;
@@ -80,7 +80,7 @@
   justify-content: space-between;
   gap: 4px;
   min-height: 44px;
-  color: var(--indigo);
+  color: var(--accent-text);
   line-height: 1.25;
 }
 .step-bar strong {
@@ -110,31 +110,36 @@
 .lesson-primary {
   width: 100%;
   min-height: 54px;
-  background: var(--indigo);
+  background: var(--accent-primary);
   color: white;
-  box-shadow: 0 4px #4723c5;
+  box-shadow: 0 4px var(--accent-pressed);
   border-radius: 16px;
   font-size: 18px;
 }
 .lesson-primary.again {
-  background: #ce483b;
-  box-shadow: 0 4px #a33429;
+  background: var(--error);
+  box-shadow: 0 4px var(--error-border);
 }
 .lesson-primary:disabled {
   color: var(--muted);
   background: #eeedf4;
   box-shadow: 0 4px var(--line);
 }
-.lesson-primary:not(:disabled):hover,
-.voice:hover {
-  filter: brightness(0.96);
+.lesson-primary:not(.again):not(:disabled):hover {
+  background: var(--accent-secondary);
+}
+.lesson-primary.again:hover {
+  filter: brightness(0.92);
 }
 .lesson-primary:not(:disabled):active {
   transform: translateY(3px);
   box-shadow: none;
 }
+.lesson-primary:not(.again):not(:disabled):active {
+  background: var(--accent-pressed);
+}
 .player .ask {
-  color: var(--indigo);
+  color: var(--accent-text);
   min-height: 44px;
   font-size: 15px;
 }
@@ -142,12 +147,15 @@
   text-decoration: underline;
 }
 .voice {
-  background: var(--lavender);
-  color: #5630d1;
+  background: var(--accent-surface);
+  color: var(--accent-text);
   border-radius: 14px;
   min-width: 116px;
   min-height: 46px;
   padding: 0 18px;
+}
+.player .voice:enabled:hover {
+  background: var(--accent-selected);
 }
 .player h1 {
   font-size: clamp(21px, 5.45vw, 26px);
@@ -161,6 +169,9 @@
   color: #595877;
   font-weight: 850;
   font-size: 14px;
+}
+.study-meta svg {
+  color: var(--accent-text);
 }
 .study-meta svg + svg {
   margin-left: 14px;
@@ -176,7 +187,7 @@
   font-size: clamp(28px, 7.6vw, 38px);
 }
 .mandarin [lang="zh-Latn"] {
-  color: var(--indigo);
+  color: var(--accent-text);
   font-weight: 800;
   font-size: 20px;
 }
@@ -196,14 +207,14 @@
 .guide-note > div {
   flex: 1;
   border-radius: 17px 17px 17px 4px;
-  background: var(--paper);
+  background: var(--accent-surface);
   padding: 12px 16px;
   font-size: 15px;
   line-height: 1.35;
 }
 .guide-note b {
   display: block;
-  color: var(--indigo);
+  color: var(--accent-text);
   font-weight: 950;
   font-size: 14px;
   margin-bottom: 3px;
@@ -215,13 +226,12 @@
 .response:empty {
   display: none;
 }
-.positive .guide-note > div,
-.negative .guide-note > div {
-  background: var(--soft-green);
+.positive .guide-note > div {
+  background: var(--success-surface);
   color: var(--success);
 }
 .negative .guide-note > div {
-  background: var(--soft-red);
+  background: var(--error-surface);
   color: var(--error);
 }
 .response:is(.positive, .negative) b {
@@ -246,11 +256,11 @@
 .pieces button {
   font-weight: 850;
   font-size: 17px;
-  border: 2px solid #e1e1ee;
+  border: 2px solid var(--line);
   border-radius: 15px;
   min-height: 56px;
   padding: 8px 16px;
-  box-shadow: 0 2px #e1e1ee;
+  box-shadow: 0 2px var(--line);
   background: white;
 }
 .pick-set button {
@@ -281,19 +291,20 @@
   gap: 1px;
 }
 .player
-  :is(.pick-set, .pair-grid, .pieces, .sentence-tray)
-  button:enabled:hover {
-  border-color: #ab94ff;
+  :is(.pick-set, .pair-grid, .pieces)
+  button:enabled:hover:not([aria-pressed="true"]) {
+  border-color: var(--accent-border);
 }
-.player :is(.pick-set, .pair-grid, .illustrated-options) [aria-pressed="true"] {
-  border-color: var(--indigo);
-  box-shadow: 0 2px var(--indigo);
-  background: var(--lavender);
-  color: #4925bc;
+.player :is(.pick-set, .pair-grid, .illustrated-options) [aria-pressed="true"],
+.player .sentence-tray button {
+  border-color: var(--accent-primary);
+  box-shadow: 0 2px var(--accent-primary);
+  background: var(--accent-selected);
+  color: var(--accent-text);
 }
 .player [aria-pressed="true"] i {
   color: white;
-  background: var(--indigo);
+  background: var(--accent-primary);
   border-color: transparent;
 }
 .player
@@ -302,9 +313,9 @@
     .pick-set[data-state="solved"] [aria-pressed="true"],
     .pair-grid .matched
   ) {
-  border-color: #27af87;
-  box-shadow: 0 2px #27af87;
-  background: var(--soft-green);
+  border-color: var(--success-border);
+  box-shadow: 0 2px var(--success-border);
+  background: var(--success-surface);
   color: var(--success);
 }
 .player [data-state="solved"] i:has(svg) {
@@ -312,9 +323,9 @@
 }
 .player [data-state="wrong"] [aria-pressed="true"],
 .sentence-tray[data-state="wrong"] button {
-  border-color: #ec624b;
-  box-shadow: 0 2px #ec624b;
-  background: var(--soft-red);
+  border-color: var(--error-border);
+  box-shadow: 0 2px var(--error-border);
+  background: var(--error-surface);
   color: var(--error);
 }
 .player [data-state="wrong"] i:has(svg) {
@@ -324,7 +335,7 @@
   text-align: center;
   padding: 12px;
   font-weight: 900;
-  color: var(--jade);
+  color: var(--accent-text);
 }
 .target {
   font-weight: 800;
@@ -338,7 +349,8 @@
   width: 100%;
 }
 .sentence-tray {
-  border-block: 2px dashed var(--line);
+  border-block: 2px dashed var(--accent-border);
+  background: var(--accent-surface);
   min-height: 100px;
   color: var(--muted);
   padding: 12px 0;
@@ -361,8 +373,8 @@
 }
 .result-grid span {
   border-radius: 16px;
-  background: var(--soft-green);
-  color: var(--success);
+  background: var(--accent-surface);
+  color: var(--accent-text);
   padding: 14px 0;
   font-size: 14px;
   font-weight: 850;
@@ -371,14 +383,6 @@
   display: block;
   font-size: 26px;
   font-weight: 1000;
-}
-.result-grid span:nth-child(2) {
-  background: #e6f5ff;
-  color: #1063ba;
-}
-.result-grid span:last-child {
-  background: #fff3cb;
-  color: #975300;
 }
 
 .visit-layout,
@@ -428,6 +432,7 @@
   width: 100%;
 }
 .player .visit-title {
+  color: var(--accent-text);
   font-size: clamp(28px, 7vw, 36px);
 }
 .player .instruction {
@@ -525,15 +530,15 @@
   align-items: center;
   justify-content: space-between;
   text-align: left;
-  background: #eaf5ff;
-  color: #142e5e;
+  background: var(--accent-surface);
+  color: var(--ink);
   padding: 10px 16px;
   border-radius: 0 0 18px 18px;
 }
 .server-line b,
 .listen-line > span:first-child {
   font-size: 14px;
-  color: #115fc0;
+  color: var(--accent-text);
   font-weight: 950;
   display: flex;
   gap: 6px;
@@ -550,7 +555,7 @@
 .server-line .voice,
 .listen-line .voice {
   background: white;
-  color: #115fc0;
+  color: var(--accent-text);
 }
 .server-line .voice {
   font-size: 0;
@@ -592,7 +597,7 @@
 .illustrated-options button {
   flex: 1;
   min-width: 0;
-  border: 2px solid #e1e1ee;
+  border: 2px solid var(--line);
   border-radius: 16px;
   padding: 10px 4px;
   font-size: 16px;
@@ -602,10 +607,10 @@
   justify-content: center;
   gap: 5px;
   position: relative;
-  box-shadow: 0 3px #e1e1ee;
+  box-shadow: 0 3px var(--line);
 }
-.illustrated-options button:hover:enabled {
-  border-color: #a88cff;
+.illustrated-options button:enabled:hover:not([aria-pressed="true"]) {
+  border-color: var(--accent-border);
 }
 .illustrated-options button > b {
   font-weight: 850;
@@ -622,7 +627,7 @@
   right: 4px;
   top: 4px;
   color: white;
-  background: var(--indigo);
+  background: var(--accent-primary);
   border-radius: 50%;
   padding: 3px;
   height: 21px;
@@ -692,7 +697,7 @@
   padding: 0 6px;
 }
 .assists button[aria-pressed="true"] {
-  color: #6035d7;
+  color: var(--accent-text);
   text-decoration: underline;
   text-underline-offset: 5px;
 }
@@ -700,7 +705,7 @@
   gap: 6px;
 }
 .speak-lab button {
-  color: #5630d1;
+  color: var(--accent-text);
 }
 .speak-lab audio {
   width: 100%;
@@ -712,19 +717,25 @@
 }
 .speak-lab .mic-start,
 .speak-lab .mic-stop {
-  background: var(--indigo);
+  background: var(--accent-primary);
   color: white;
   padding: 12px 20px;
   border-radius: 16px;
   font-size: 16px;
   min-height: 52px;
 }
+.speak-lab .mic-start:enabled:hover {
+  background: var(--accent-secondary);
+}
+.speak-lab .mic-start:enabled:active {
+  background: var(--accent-pressed);
+}
 .mic-start:disabled,
 .voice:disabled {
   opacity: 0.55;
 }
 .speak-lab .mic-stop {
-  background: #c03636;
+  background: var(--error);
   font-variant-numeric: tabular-nums;
 }
 .mic-stop i {
@@ -745,7 +756,7 @@
   width: 100%;
   margin-top: 6px;
   padding: 10px 14px;
-  border: 2px solid #9594b1;
+  border: 2px solid var(--accent-border);
   border-radius: 12px;
 }
 .speak-lab [role="alert"] {
@@ -1015,7 +1026,7 @@
 .session-mode button,
 .speed {
   min-height: 42px;
-  color: var(--indigo);
+  color: var(--accent-text);
   font-weight: 900;
 }
 .session-box {
@@ -1024,7 +1035,7 @@
   top: 100%;
   width: min(100%, 345px);
   background: white;
-  border: 1px solid var(--lavender);
+  border: 1px solid var(--accent-border);
   box-shadow: 0 8px 28px #251b531a;
   border-radius: 16px;
   color: var(--ink);
@@ -1063,6 +1074,11 @@
 .audio-pair .speed {
   min-width: 42px;
   font-size: 14px;
+  border-radius: var(--control);
+}
+.audio-pair .speed[aria-pressed="true"],
+.audio-pair .speed:enabled:hover {
+  background: var(--accent-selected);
 }
 .server-line .audio-pair {
   flex-direction: column;
@@ -1071,7 +1087,7 @@
   max-width: 76px;
 }
 .server-line .speed {
-  color: #115fc0;
+  color: var(--accent-text);
 }
 .server-line > div:first-child,
 .guide-note > div {
@@ -1091,7 +1107,7 @@
   font-weight: 900;
 }
 .assessment {
-  border-top: 1px solid var(--lavender);
+  border-top: 1px solid var(--accent-border);
   padding-top: 10px;
 }
 .assessment p span {

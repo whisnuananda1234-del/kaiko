@@ -1,5 +1,5 @@
 .people {
-  background: var(--lavender);
+  background: var(--paper);
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
@@ -58,7 +58,7 @@
   font-size: clamp(1.65rem, 2.6vw, 2rem);
 }
 .chapter [lang="zh-Hans"] {
-  color: var(--jade);
+  color: var(--accent-text);
   font-weight: 500;
   font-size: 0.62em;
   letter-spacing: 0.06em;
@@ -82,10 +82,8 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .companion-index button {
-  --tab: var(--indigo);
-  --tint: #dadcf4;
-  color: var(--ink);
-  background: var(--tint);
+  color: var(--accent-text);
+  background: var(--accent-surface);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -93,28 +91,20 @@
   font-weight: 500;
   font-size: clamp(0.75rem, 3.35vw, 0.9375rem);
   min-height: 46px;
-  border-bottom: 3px solid var(--tab);
-}
-.companion-index button:nth-child(2) {
-  --tab: var(--coral);
-  --tint: var(--blossom);
-}
-.companion-index button:nth-child(3) {
-  --tab: var(--blue);
-  --tint: #cde6f6;
+  border-bottom: 3px solid var(--accent-border);
 }
 .companion-index span,
 .companion-index svg {
   display: none;
 }
 .companion-index button[aria-pressed="true"] {
-  background: var(--indigo);
+  background: var(--accent-primary);
   color: white;
   font-weight: 700;
-  border-color: var(--indigo);
+  border-color: var(--accent-pressed);
 }
 .companion-index button:hover {
-  box-shadow: inset 0 0 0 2px var(--indigo);
+  box-shadow: inset 0 0 0 2px var(--accent-primary);
 }
 .profile {
   text-align: center;
@@ -131,13 +121,13 @@
   width: 44px;
   height: 44px;
   flex: none;
-  color: var(--indigo);
+  color: var(--accent-text);
   background: white;
   border-radius: 50%;
 }
 .portrait button:hover {
   color: white;
-  background: var(--indigo);
+  background: var(--accent-primary);
 }
 .portrait button svg {
   width: 21px;
@@ -280,16 +270,12 @@
     width: 34px;
     height: 34px;
     border-radius: 10px;
-    background: color-mix(in srgb, var(--tab) 78%, var(--ink));
-    color: white;
-  }
-  .companion-index button:nth-child(2) span {
-    background: var(--coral);
-    color: #211d36;
+    background: var(--accent-selected);
+    color: var(--accent-text);
   }
   .companion-index button[aria-pressed="true"] span {
-    background: var(--sun);
-    color: var(--ink);
+    background: var(--accent-pressed);
+    color: white;
   }
   .companion-index svg {
     display: block;

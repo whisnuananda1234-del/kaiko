@@ -1,21 +1,18 @@
 @import "tailwindcss";
+@import "../theme/stages.css";
 
 :root {
   --ink: #24243e;
-  --indigo: #6843ea;
-  --jade: #007e77;
-  --blue: #1577de;
-  --coral: #fc5770;
-  --tangerine: #ff7711;
-  --sun: #ffcf32;
-  --blossom: #ffd3e1;
-  --lavender: #f2efff;
   --paper: #f6f7fb;
   --muted: #676780;
   --line: #dbdae6;
   --surface: #fff;
-  --success: #006962;
-  --error: #a13527;
+  --success: #216044;
+  --success-surface: #e8f5ec;
+  --success-border: #588368;
+  --error: #982f2a;
+  --error-surface: #fff0ef;
+  --error-border: #ba5e59;
   --font-ui:
     "Nunito Variable", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC",
     sans-serif;
@@ -46,14 +43,14 @@ a {
   cursor: pointer;
 }
 :focus-visible {
-  outline: 3px solid var(--jade);
+  outline: 3px solid var(--accent-text);
   outline-offset: 4px;
 }
 :lang(zh-Hans) {
   font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
 }
 .wordmark {
-  color: var(--indigo);
+  color: var(--accent-primary);
   font: 1000 1.75rem/1 var(--font-ui);
   letter-spacing: -0.045em;
 }
@@ -79,7 +76,7 @@ nav a {
 }
 nav a:hover,
 nav a[aria-current] {
-  color: var(--jade);
+  color: var(--accent-text);
   border-color: currentColor;
 }
 
@@ -90,15 +87,7 @@ nav a[aria-current] {
   border-radius: var(--card);
   overflow: hidden;
   color: white;
-}
-.lesson.indigo {
-  background: var(--indigo);
-}
-.lesson.jade {
-  background: var(--jade);
-}
-.lesson.blue {
-  background: var(--blue);
+  background: var(--accent-primary);
 }
 .lesson h3 {
   margin-top: 14px;
@@ -161,7 +150,7 @@ progress::-moz-progress-bar {
 }
 .primary,
 .outgoing.bubble {
-  background: var(--jade);
+  background: var(--accent-primary);
   color: white;
 }
 .secondary,
@@ -170,24 +159,32 @@ progress::-moz-progress-bar {
   background: var(--surface);
 }
 .quiet {
-  color: var(--jade);
+  color: var(--accent-text);
 }
 .action:disabled {
   background: var(--line);
   color: var(--muted);
   cursor: not-allowed;
 }
-.action:enabled:hover,
+.action.primary:enabled:hover {
+  background: var(--accent-secondary);
+}
+.action.primary:enabled:active {
+  background: var(--accent-pressed);
+}
+.action:not(.primary):enabled:hover,
 .option:hover {
-  filter: brightness(0.93);
+  border-color: var(--accent-border);
+  background: var(--accent-surface);
 }
 .option {
   font-size: 1.22rem;
 }
 .option[aria-pressed="true"] {
-  border-color: var(--jade);
-  box-shadow: inset 0 0 0 1px var(--jade);
-  background: #e0f0e9;
+  border-color: var(--accent-primary);
+  box-shadow: inset 0 0 0 1px var(--accent-primary);
+  background: var(--accent-selected);
+  color: var(--accent-text);
 }
 .correct,
 .retry {
@@ -213,12 +210,12 @@ progress::-moz-progress-bar {
   text-align: center;
   min-width: 72px;
   padding: 6px;
-  background: var(--lavender);
+  background: var(--accent-surface);
   border-radius: var(--control);
 }
 .vocab b {
   font-size: 20px;
-  color: var(--jade);
+  color: var(--accent-text);
 }
 .bubble {
   width: fit-content;

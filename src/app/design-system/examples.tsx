@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Button, ExerciseOption, Feedback, Navigation } from "@/components/ui";
+import { beginnerStage, stageColors, stageIds, type StageId } from "@/theme/stages";
 
 const sections = {
   overview: "Overview",
@@ -62,17 +63,17 @@ export function Header() {
   );
 }
 
-const colors = [
-  "Ink",
-  "Indigo",
-  "Jade",
-  "Coral",
-  "Tangerine",
-  "Sun",
-  "Blossom",
-  "Blue",
-  "Lavender",
-  "Paper",
+const colors: { name: string; token: string; stageId?: StageId }[] = [
+  ...stageIds.map((stageId) => ({
+    name: `Stage ${stageId} · ${stageColors[stageId]}`,
+    token: "--accent-primary",
+    stageId,
+  })),
+  { name: "Ink", token: "--ink" },
+  { name: "Paper", token: "--paper" },
+  { name: "Surface", token: "--surface" },
+  { name: "Correct", token: "--success" },
+  { name: "Incorrect", token: "--error" },
 ];
 export function Palette() {
   const [notice, setNotice] = useState("Select a color to copy");
@@ -82,37 +83,62 @@ export function Palette() {
         {notice}
       </p>
       <div className="palette">
-        {colors.map((name) => {
-          const token = "--" + name.toLowerCase();
-          return (
-            <button
-              key={name}
-              onClick={async () => {
-                const hex = getComputedStyle(document.documentElement)
-                  .getPropertyValue(token)
-                  .trim();
-                try {
-                  await navigator.clipboard.writeText(hex);
-                  setNotice(name + " copied");
-                } catch {
-                  setNotice("Copy manually · " + hex);
-                }
+        {colors.map(({ name, token, stageId }) => (
+          <button
+            key={name}
+            data-stage={stageId}
+            onClick={async (event) => {
+              const hex = getComputedStyle(event.currentTarget)
+                .getPropertyValue(token)
+                .trim();
+              try {
+                await navigator.clipboard.writeText(hex);
+                setNotice(name + " copied");
+              } catch {
+                setNotice("Copy manually · " + hex);
+              }
+            }}
+          >
+            <i style={{ backgroundColor: `var(${token})` }} />
+            <b>{name}</b>
+            <span
+              className="hex"
+              ref={(node) => {
+                if (node)
+                  node.textContent = getComputedStyle(node)
+                    .getPropertyValue(token)
+                    .trim();
               }}
+            />
+          </button>
+        ))}
+      </div>
+    </>
+  );
+}
+
+export function StagePreview({ children }: { children: ReactNode }) {
+  const [activeStage, selectStage] = useState<StageId>(beginnerStage);
+  return (
+    <>
+      <fieldset className="stage-picker">
+        <legend>Stage theme preview</legend>
+        <p>Preview component colors for each stage.</p>
+        <div>
+          {stageIds.map((stageId) => (
+            <Button
+              key={stageId}
+              variant="secondary"
+              aria-pressed={activeStage === stageId}
+              onClick={() => selectStage(stageId)}
             >
-              <i style={{ backgroundColor: "var(" + token + ")" }} />
-              <b>{name}</b>
-              <span
-                className="hex"
-                ref={(node) => {
-                  if (node)
-                    node.textContent = getComputedStyle(node)
-                      .getPropertyValue(token)
-                      .trim();
-                }}
-              />
-            </button>
-          );
-        })}
+              Stage {stageId} · {stageColors[stageId]}
+            </Button>
+          ))}
+        </div>
+      </fieldset>
+      <div className="stage-demo" data-stage={activeStage}>
+        {children}
       </div>
     </>
   );

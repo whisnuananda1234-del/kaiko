@@ -1,7 +1,13 @@
 import type { PengyouId } from "@/pengyou/profiles";
+import type { StageId } from "@/theme/stages";
 
 export type Course = { id: string; title: string; units: Unit[] };
-export type Unit = { id: string; title: string; lessons: Lesson[] };
+export type Unit = {
+  id: string;
+  title: string;
+  stageId: StageId;
+  lessons: Lesson[];
+};
 export type Assignment = {
   guide: PengyouId;
   coach: PengyouId;

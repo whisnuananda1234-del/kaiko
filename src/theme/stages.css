@@ -1,0 +1,48 @@
+/* The first stage shares KAIKO's purple brand palette. Each boundary also
+   resets the full set so it can be nested inside a different stage. */
+:root,
+[data-stage="1"] {
+  --accent-primary: #6546b8;
+  --accent-secondary: #56399f;
+  --accent-surface: #f6f2fc;
+  --accent-pressed: #462b85;
+  --accent-selected: #e9dff9;
+  --accent-border: #8c73bc;
+  --accent-text: #50358e;
+}
+[data-stage="2"] {
+  --accent-primary: #315fa5;
+  --accent-secondary: #284f8a;
+  --accent-surface: #eef4fc;
+  --accent-pressed: #1e3e70;
+  --accent-selected: #dbebfd;
+  --accent-border: #6787b4;
+  --accent-text: #244b82;
+}
+[data-stage="3"] {
+  --accent-primary: #9a4e24;
+  --accent-secondary: #85411b;
+  --accent-surface: #fcf4ec;
+  --accent-pressed: #6b3417;
+  --accent-selected: #f8e4d2;
+  --accent-border: #a67550;
+  --accent-text: #753912;
+}
+[data-stage="4"] {
+  --accent-primary: #226c70;
+  --accent-secondary: #1b5b60;
+  --accent-surface: #edf7f7;
+  --accent-pressed: #15494d;
+  --accent-selected: #d5eeef;
+  --accent-border: #588889;
+  --accent-text: #18555a;
+}
+[data-stage="5"] {
+  --accent-primary: #a14360;
+  --accent-secondary: #8a3651;
+  --accent-surface: #fcf1f4;
+  --accent-pressed: #702b40;
+  --accent-selected: #f8dfe7;
+  --accent-border: #b56e84;
+  --accent-text: #812f49;
+}

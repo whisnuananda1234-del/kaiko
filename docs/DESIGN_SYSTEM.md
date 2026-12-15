@@ -1,4 +1,4 @@
-# KAIKO design system · Step 7
+# KAIKO design system · Step 7A
 
 [Dashboard](http://127.0.0.1:3000/) · [Components](http://127.0.0.1:3000/design-system) · [Pengyou](http://127.0.0.1:3000/characters) · [Local setup](../README.md)
 
@@ -26,23 +26,25 @@ Set Simplified Chinese in Microsoft YaHei, PingFang SC or Noto Sans CJK SC with 
 
 ## Surfaces and colors
 
-[Global tokens](../src/app/globals.css) define shared surfaces and type. [Dashboard styles](../src/dashboard/dashboard.css) define the scene-specific colors and sizing.
+Use KAIKO purple (`#6546B8`) for the dashboard, global navigation, profile, Pengyou gallery controls and primary actions outside learning. Use white (`#FFFFFF`) for the canvas and sheets, light neutral paper (`#F6F7FB`) for supporting surfaces and ink (`#24243E`) for body text. Let the practice illustrations distinguish activities on a shared white card surface. Keep interface surfaces flat.
 
-| Role | Color | Use |
-| --- | --- | --- |
-| Surface | #FFFFFF | Base canvas and sheets |
-| Paper | #F6F7FB | Neutral secondary surface |
-| Ink | #24243E | Primary text |
-| Indigo | #6843EA | Wordmark, primary actions, active navigation |
-| Orange | #FA6807 to #FF9211 | Streak |
-| Violet | #683CEA to #8E56EF | Current lesson |
-| Blue | #197EE6 to #42ABFC | Vocabulary |
-| Teal | #009C84 to #14C7A0 | Listening |
-| Pink | #F0446A to #FF7E86 | Speaking |
-| Orchid | #8045DB to #AC6DF8 | Conversation |
-| Green | #00AD87 | Completed lessons |
+| Learning stage | Primary | Secondary | Light surface | Pressed | Selected | Border | Text |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 · Purple | `#6546B8` | `#56399F` | `#F6F2FC` | `#462B85` | `#E9DFF9` | `#8C73BC` | `#50358E` |
+| 2 · Blue | `#315FA5` | `#284F8A` | `#EEF4FC` | `#1E3E70` | `#DBEBFD` | `#6787B4` | `#244B82` |
+| 3 · Orange | `#9A4E24` | `#85411B` | `#FCF4EC` | `#6B3417` | `#F8E4D2` | `#A67550` | `#753912` |
+| 4 · Teal | `#226C70` | `#1B5B60` | `#EDF7F7` | `#15494D` | `#D5EEEF` | `#588889` | `#18555A` |
+| 5 · Coral | `#A14360` | `#8A3651` | `#FCF1F4` | `#702B40` | `#F8DFE7` | `#B56E84` | `#812F49` |
 
-Use a 4 px spacing scale, 12–14 px phone gutters between activities and 20 px desktop gaps. Use 12–15 px control corners, 20–24 px activity corners and 26 px sheets. Color groups tasks. It does not identify a Sān Yǒu value or an official character attribute.
+- Put `data-stage` on the learning interface boundary using the unit’s `stageId`. The scope stays in place across the intro, exercises, feedback and results. A curriculum stage is a group of units and lessons. The restaurant’s individual story steps all belong to Stage 1, as do the current beginner practice samples. Stage 1 shares the KAIKO brand palette.
+- Use `--accent-primary` for filled actions, progress fills and current path markers. Use `--accent-secondary` for primary hover and `--accent-pressed` for active states and button depth. Set action labels in white.
+- Use `--accent-surface` for small supporting panels, `--accent-selected` for selected options and `--accent-border` for interactive outlines and path details. Pair selection with a clear border or icon. Use `--accent-text` for headers, labels, supporting controls and keyboard focus. Keep locked items neutral and recognizable by their locks.
+- Keep semantic green and red in the shared feedback tokens. Use text and symbols for feedback alongside color. Successful path completion uses the stage palette and a checkmark. The active recording indicator uses semantic red.
+- Preserve the illustration palette, including food, environments, objects and Pengyou costumes. Stage color identifies the learning context. Character identity and Sān Yǒu keep their own meaning.
+
+Add future palettes in [stage tokens](../src/theme/stages.css), register their IDs and names in [stage configuration](../src/theme/stages.ts), and assign the ID to the unit in the [catalog](../src/content/catalog.ts). Shared controls inherit the palette through CSS custom properties. The five-theme selector in the local [design system preview](http://127.0.0.1:3000/design-system) updates the component examples in place and resets on reload. It is separate from the learner’s course and progress.
+
+Use a 4 px spacing scale, 12–14 px phone gutters between activities and 20 px desktop gaps. Use 12–15 px control corners, 20–24 px activity corners and 26 px sheets.
 
 ## Artwork and components
 
@@ -53,7 +55,7 @@ Use a 4 px spacing scale, 12–14 px phone gutters between activities and 20 px 
 
 ## Immersive lesson player
 
-Use the [player](../src/learning/Player.tsx) for one action at a time. The persistent header contains an exit, a progress bar and the current position. Keep the scene title, previous activity control and pending teacher validation label at the top. Use a single indigo primary action within thumb reach.
+Use the [player](../src/learning/Player.tsx) for one action at a time. The persistent header contains an exit, a progress bar and the current position. Keep the scene title, previous activity control and pending teacher validation label at the top. Use a single primary action in the active stage color within thumb reach.
 
 - At 390 px, place the illustration above the task with 5% side gutters. Anchor a waiter’s line directly to the scene. Place optional guidance beside the Pengyou. Allow scrolling on short screens and keep feedback clear of the footer.
 - At 820 px and above, position the scene and speaker beside the activity. Center the pair within 1020 px and align the action under the task. Keep the page white and avoid nested panel backgrounds.
@@ -69,4 +71,4 @@ All environments, restaurant objects, characters, customers and food use illustr
 
 ## Verification
 
-Check 320, 390, 535, 768, 800, 1024, 1280 and 1440 px widths. Inspect the character silhouettes, penultimate and final days of the week, lesson progress, navigation and selected task. Verify keyboard and pointer selection, incorrect answers, resume after reload, review and the next lesson unlock. Test each clip and both microphone-available and unavailable behavior. Mock progress belongs only to the local browser. The header distinguishes Mock from Live AI. In Mock, recordings stay local. In Live AI, disclose paid data transfer before activation. Keep the waiter’s response in the scene and Pengyou’s feedback beside the learner’s reply. Provide 1× and 0.75× playback, an explicit submit action and a visible fallback on failure.
+Check 320, 390, 535, 768, 800, 1024, 1280 and 1440 px widths. Inspect the character silhouettes, penultimate and final days of the week, lesson progress, navigation and selected task. Check each palette in the component preview. Target at least 4.5:1 for text and 3:1 for visible focus indicators and essential control graphics. Verify keyboard and pointer selection, incorrect answers, resume after reload, review and the next lesson unlock. Test each clip and both microphone-available and unavailable behavior. Mock progress belongs only to the local browser. The header distinguishes Mock from Live AI. In Mock, recordings stay local. In Live AI, disclose paid data transfer before activation. Keep the waiter’s response in the scene and Pengyou’s feedback beside the learner’s reply. Provide 1× and 0.75× playback, an explicit submit action and a visible fallback on failure.
