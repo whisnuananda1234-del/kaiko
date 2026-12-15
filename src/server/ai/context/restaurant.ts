@@ -1,5 +1,7 @@
 import { createHash } from "node:crypto";
 import { restaurant } from "@/content/restaurant";
+import { stages } from "@/content/catalog";
+import { loadModule } from "@/content/lessons";
 import { profiles } from "@/pengyou/profiles";
 import { resolveTask } from "@/learning/model";
 import type { Turn } from "@/learning/interaction";
@@ -18,18 +20,20 @@ export function line(v: unknown, max = 180): v is string {
 }
 export function context(data: Record<string, unknown>, limit: number) {
   const { stage, selections, history } = data;
+  const entry = requestedModule(data);
+  const { lesson } = entry;
   check(
     typeof stage === "number" &&
       Number.isInteger(stage) &&
       stage >= 1 &&
-      stage <= restaurant.activities.length,
+      stage <= lesson.activities.length,
   );
   check(object(selections) && Array.isArray(history) && history.length <= 6);
   const picks: Record<string, number> = {};
   const order: Record<string, string> = {};
   const vocab = new Set<string>();
   const patterns: string[] = [];
-  for (const s of restaurant.activities.slice(0, stage - 1)) {
+  for (const s of lesson.activities.slice(0, stage - 1)) {
     const t = resolveTask(s, picks);
     if (t.type === "select") {
       const i = selections[t.slot];
@@ -58,24 +62,33 @@ export function context(data: Record<string, unknown>, limit: number) {
     );
     return { stage: t.stage, guest: t.guest, waiter: t.waiter };
   });
-  const s = restaurant.activities[stage - 1],
+  const s = lesson.activities[stage - 1],
     task = resolveTask(s, picks);
-  const id = restaurant.assignment[s.tutor ?? s.companion ?? "guide"];
+  const id = lesson.assignment[s.tutor ?? s.companion ?? "guide"];
   const companion = profiles.find((p) => p.id === id)!;
-  const reference = task.type === "speak" ? task.target.zh : null;
+  const reference = task.type === "speak" && (task.assess ?? lesson.id === restaurant.id)
+    ? task.target.zh : null;
   const goal =
-    task.type === "dialogue" ? task.choices[task.answer].zh : reference;
+    task.type === "dialogue" ? task.choices[task.answer].zh :
+    task.type === "speak" ? task.target.zh : null;
   return {
     reference,
     goal,
     stage,
     task: task.type,
-    scenario:
+    module: { id: entry.id, number: entry.number, title: entry.title },
+    curriculumStage: stages.find((item) => item.id === entry.stageId)?.title,
+    scenario: lesson.scenario?.description ??
       "Mainland Chinese noodle restaurant. Two guests. Ming Ming orders dumplings and iced water.",
     proficiency: "absolute beginner",
-    role: "guest",
-    lesson: restaurant.objective,
+    role: lesson.scenario?.role ?? "guest",
+    partnerRole: lesson.partner,
+    lesson: lesson.objective,
     objective: task.prompt,
+    expectedOutcome: goal,
+    naturalAlternatives: task.type === "speak" ? task.alternatives?.map((phrase) => phrase.zh) : undefined,
+    vocabulary: lesson.scenario?.vocabulary.map((phrase) => phrase.zh),
+    scenarioDetail: s.detail,
     currentVocabulary:
       task.type === "explore" || task.type === "select"
         ? task.items.map((p) => p.zh)
@@ -99,25 +112,34 @@ export function context(data: Record<string, unknown>, limit: number) {
     history: limit ? turns.slice(-limit) : [],
   };
 }
-export type RestaurantContext = ReturnType<typeof context>;
+export type LessonContext = ReturnType<typeof context>;
+
+export function requestedModule(data: Record<string, unknown>) {
+  const id = Object.hasOwn(data, "module") ? data.module : restaurant.id;
+  check(typeof id === "string");
+  const entry = loadModule(id);
+  check(entry);
+  return entry;
+}
 
 // Synthesis is restricted to lesson text and short, validated server-generated phrases.
-export const fixedLines = new Set<string>();
-function collect(value: unknown) {
-  if (Array.isArray(value)) value.forEach(collect);
+function collect(value: unknown, lines: Set<string>) {
+  if (Array.isArray(value)) value.forEach((item) => collect(item, lines));
   else if (object(value)) {
     if (typeof value.zh === "string" && !value.zh.includes("_"))
-      fixedLines.add(value.zh);
-    Object.values(value).forEach(collect);
+      lines.add(value.zh);
+    Object.values(value).forEach((item) => collect(item, lines));
   }
 }
-collect(restaurant);
-const digest = (zh: string) => createHash("sha256").update(zh).digest("hex");
+const digest = (id: string, zh: string) => createHash("sha256").update(id + ":" + zh).digest("hex");
 const generated = new Map<string, number>();
-export function remember(zh: string) {
+export function remember(id: string, zh: string) {
   if (generated.size >= 128) generated.delete(generated.keys().next().value!);
-  generated.set(digest(zh), Date.now() + 600000);
+  generated.set(digest(id, zh), Date.now() + 600000);
 }
-export function canSpeak(zh: string) {
-  return fixedLines.has(zh) || (generated.get(digest(zh)) ?? 0) > Date.now();
+export function speechSource(lesson: typeof restaurant, zh: string) {
+  const lines = new Set<string>();
+  collect(lesson, lines);
+  if (lines.has(zh)) return "fixed";
+  return (generated.get(digest(lesson.id, zh)) ?? 0) > Date.now() ? "generated" : null;
 }

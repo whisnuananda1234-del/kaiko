@@ -1,6 +1,5 @@
 import type { Config } from "../config";
 import type { Meter } from "../usage/meter";
-import { fixedLines } from "../context/restaurant";
 const cache = new Map<string, Promise<Uint8Array<ArrayBuffer>>>();
 const escapeText = (text: string) =>
   text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
@@ -9,6 +8,7 @@ export async function synthesize(
   meter: Meter,
   text: string,
   role: "waiter" | "study",
+  fixed: boolean,
   signal: AbortSignal,
 ) {
   const voice = role === "waiter" ? c.waiter : c.voice;
@@ -44,7 +44,7 @@ export async function synthesize(
     if (!bytes.length || bytes.length > 1000000) throw Error("Invalid MP3");
     return bytes;
   }
-  if (!fixedLines.has(text)) return render();
+  if (!fixed) return render();
   const pending = render();
   if (cache.size >= 96) cache.delete(cache.keys().next().value!);
   cache.set(key, pending);

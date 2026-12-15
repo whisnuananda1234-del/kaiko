@@ -53,10 +53,12 @@ export function useLive() {
 export function LessonSession({
   lesson,
   progress,
+  preview,
   children,
 }: {
   lesson: Lesson;
   progress: LessonProgress;
+  preview?: boolean;
   children: (mode: ReactNode, enabled: boolean) => ReactNode;
 }) {
   const [token, setToken] = useState("");
@@ -65,13 +67,14 @@ export function LessonSession({
   const history = useRef<Turn[]>([]);
   const stage = progress.cursor;
   useEffect(() => {
+    if (preview) return;
     const controller = new AbortController();
     fetch(endpoint, { signal: controller.signal, cache: "no-store" })
       .then((r) => r.json())
       .then((info) => offer(info.available === true))
       .catch(() => {});
     return () => controller.abort();
-  }, []);
+  }, [preview]);
   useEffect(() => {
     history.current = history.current.filter((t) => t.stage <= stage);
   }, [stage]);
@@ -97,7 +100,7 @@ export function LessonSession({
                 : { action: "turn", wav: await encodeVoice(input) };
           const r = await request(
             token,
-            { ...data, stage, selections, history: history.current },
+            { ...data, module: lesson.id, stage, selections, history: history.current },
             signal,
           );
           const { reply, usage }: { reply: Reply; usage: Usage } =
@@ -114,7 +117,7 @@ export function LessonSession({
         async audio(text, role, signal) {
           const r = await request(
             token,
-            { action: "audio", text, role },
+            { action: "audio", module: lesson.id, text, role },
             signal,
           );
           const data = r.headers.get("X-Kaiko-Usage");
@@ -130,7 +133,7 @@ export function LessonSession({
           available={available}
           usage={token ? usage : undefined}
           unlock={async (value) => {
-            const r = await request(value, { action: "unlock" });
+            const r = await request(value, { action: "unlock", module: lesson.id });
             report((await r.json()).usage);
             setToken(value);
           }}

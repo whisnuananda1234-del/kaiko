@@ -1,0 +1,47 @@
+{
+  "shortTitle": "Find your way",
+  "objective": "Tanyakan letak tempat, ikuti petunjuk kiri dan kanan, lalu pastikan rute pada peta.",
+  "outcome": "Kamu sudah bisa mencari tujuan, meminta petunjuk, dan mengecek arah pada peta sederhana.",
+  "venue": "street",
+  "role": "pedestrian asking for directions",
+  "partner": "Local passerby",
+  "intro": "Find the metro",
+  "scenario": "A neighborhood map shows the library on the left, the metro entrance straight ahead and the bookshop on the right. The learner asks for directions and confirms the route.",
+  "guide": "qingqing",
+  "coach": "mingming",
+  "phrases": {
+    "library": ["图书馆", "túshūguǎn", "perpustakaan"],
+    "metro": ["地铁站", "dìtiězhàn", "stasiun metro"],
+    "store": ["书店", "shūdiàn", "toko buku"],
+    "left": ["左边", "zuǒbian", "sebelah kiri"],
+    "right": ["右边", "yòubian", "sebelah kanan"],
+    "straight": ["一直走", "yìzhí zǒu", "jalan terus"],
+    "ask": ["请问，地铁站在哪儿？", "Qǐngwèn, dìtiězhàn zài nǎr?", "Permisi, stasiun metro di mana?"],
+    "askAlt": ["请问，怎么去地铁站？", "Qǐngwèn, zěnme qù dìtiězhàn?", "Permisi, bagaimana cara ke stasiun metro?"],
+    "leftLine": ["图书馆在左边。", "Túshūguǎn zài zuǒbian.", "Perpustakaan ada di kiri."],
+    "rightLine": ["书店在右边。", "Shūdiàn zài yòubian.", "Toko buku ada di kanan."],
+    "straightLine": ["一直走就到了。", "Yìzhí zǒu jiù dào le.", "Jalan terus dan nanti sampai."],
+    "verify": ["我一直走就到了，对吗？", "Wǒ yìzhí zǒu jiù dào le, duì ma?", "Saya jalan terus sampai tujuan, benar?"],
+    "verifyAlt": ["一直走就能到地铁站吗？", "Yìzhí zǒu jiù néng dào dìtiězhàn ma?", "Apa jalan terus akan sampai ke stasiun metro?"],
+    "where": ["在哪儿", "zài nǎr", "ada di mana"],
+    "metroWhere": ["地铁站在哪儿？", "Dìtiězhàn zài nǎr?", "Stasiun metro di mana?"]
+  },
+  "cards": {
+    "library": ["library", "library", "图书馆 adalah perpustakaan."],
+    "metro": ["metro", "station", "站 muncul dalam 地铁站 dan berarti stasiun."],
+    "store": ["store", "shop", "店 berarti toko."],
+    "left": ["left", "library", "左 berarti kiri."],
+    "right": ["right", "shop", "右 berarti kanan."]
+  },
+  "activities": [
+    {"key": "places", "type": "explore", "title": "Street corner", "prompt": "Explore the landmarks on your route", "cards": ["library", "metro", "store"]},
+    {"key": "landmarks", "type": "match", "title": "Read the street signs", "prompt": "Match each picture to its Mandarin landmark", "cards": ["library", "metro", "store"], "order": [2, 0, 1], "hint": "地铁 adalah metro. 书店 berarti toko buku.", "feedback": "Kamu bisa mengenali ketiga tujuan di peta."},
+    {"key": "left-right", "type": "listen", "title": "Listen at the junction", "prompt": "Which landmark is on the right?", "listen": "rightLine", "cards": ["library", "metro", "store"], "answer": 2, "hint": "Dengarkan tempat sebelum 在 dan arah sesudahnya.", "feedback": "书店在右边 menempatkan toko buku di kanan."},
+    {"key": "map", "type": "map", "title": "Neighborhood map", "prompt": "On the map, choose the place straight ahead", "line": "straightLine", "options": ["library", "metro", "store"], "answer": 1, "hint": "Lihat persimpangan dari tanda mulai. 一直走 berarti jalan terus.", "feedback": "Stasiun metro berada lurus di depan."},
+    {"key": "library-map", "type": "map", "title": "Check another landmark", "prompt": "Find the library to the left of the intersection", "line": "leftLine", "options": ["library", "metro", "store"], "answer": 0, "hint": "左边 berarti sisi kiri pada peta.", "feedback": "Perpustakaan ada di kiri tanda mulai."},
+    {"key": "make-question", "type": "arrange", "title": "Form a question", "prompt": "Build the question asking where the metro is", "words": ["where", "metro"], "order": [1, 0], "model": "metroWhere", "hint": "Sebut tujuan sebelum 在哪儿.", "feedback": "地铁站在哪儿？ adalah cara langsung menanyakan letak."},
+    {"key": "ask-directions", "type": "speak", "title": "Ask a local", "prompt": "Politely ask how to get to the metro", "model": "askAlt", "alternatives": ["ask"], "practice": "scripted", "hint": "Gunakan 请问 sebelum menanyakan letak atau cara ke stasiun."},
+    {"key": "play-back", "type": "dialogue", "title": "Repeat the instruction", "prompt": "Check that going straight will get you there", "line": "straightLine", "options": ["leftLine", "verify", "rightLine"], "answer": 1, "support": "pinyin", "hint": "Ulangi petunjuk lalu akhiri dengan 对吗？", "feedback": "Mengulang arah dan mengeceknya membantu mencegah salah jalan."},
+    {"key": "apply", "type": "speak", "title": "Confirm before leaving", "prompt": "Confirm the straight-ahead route to the metro", "line": "straightLine", "model": "verify", "alternatives": ["verifyAlt"], "support": "optional", "hint": "Katakan kembali 一直走, lalu ubah menjadi pertanyaan."}
+  ]
+}

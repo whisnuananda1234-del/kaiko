@@ -1,4 +1,4 @@
-# KAIKO design system · Step 7A
+# KAIKO design system · Step 8
 
 [Dashboard](http://127.0.0.1:3000/) · [Components](http://127.0.0.1:3000/design-system) · [Pengyou](http://127.0.0.1:3000/characters) · [Local setup](../README.md)
 
@@ -6,7 +6,7 @@
 
 The dashboard uses a white canvas, rounded type and vivid scenes. KAIKO has its own navigation, characters and learning sequence. The current direction supersedes the earlier editorial and folded-paper treatments.
 
-Each illustration tells the learner what happens next. Qing Qing stands at the restaurant counter beside a bowl of noodles. The featured action changes from Start lesson to Continue and then Results. The hotel unit remains available in Journey. Ping Ping flies across the streak card above the seven-day tracker. Ming Ming appears beside the café conversation. Vocabulary, listening and speaking have individual flashcard, headphone and microphone drawings. Keep titles, counts, progress and actions in HTML.
+Each illustration tells the learner what happens next. The current module card shows its scenario and configured Pengyou. Qing Qing stands at the restaurant counter beside a bowl of noodles when that visit is featured. The featured action changes from Start lesson to Continue and then Results. Journey shows the five-stage path and retains the original hotel vocabulary review. Ping Ping flies across the streak card above the seven-day tracker. Ming Ming appears beside the café conversation. Vocabulary, listening and speaking have individual flashcard, headphone and microphone drawings. Keep titles, counts, progress and actions in HTML.
 
 The dashboard placements, activity names, XP and teaching examples are mock data. They establish no official class assignments, character voices or philosophical associations. Keep progress feedback concise and specific to the activity. Use learner-facing instructions without invented Pengyou quotations.
 
@@ -36,13 +36,13 @@ Use KAIKO purple (`#6546B8`) for the dashboard, global navigation, profile, Peng
 | 4 · Teal | `#226C70` | `#1B5B60` | `#EDF7F7` | `#15494D` | `#D5EEEF` | `#588889` | `#18555A` |
 | 5 · Coral | `#A14360` | `#8A3651` | `#FCF1F4` | `#702B40` | `#F8DFE7` | `#B56E84` | `#812F49` |
 
-- Put `data-stage` on the learning interface boundary using the unit’s `stageId`. The scope stays in place across the intro, exercises, feedback and results. A curriculum stage is a group of units and lessons. The restaurant’s individual story steps all belong to Stage 1, as do the current beginner practice samples. Stage 1 shares the KAIKO brand palette.
+- Put `data-stage` on the learning interface boundary using the module’s curriculum `stageId`. The scope stays in place across the intro, exercises, feedback and results. Each curriculum stage contains two modules. All restaurant story steps belong to Stage 3. Standalone quick practice uses the global brand palette. Stage 1 shares the KAIKO brand palette.
 - Use `--accent-primary` for filled actions, progress fills and current path markers. Use `--accent-secondary` for primary hover and `--accent-pressed` for active states and button depth. Set action labels in white.
 - Use `--accent-surface` for small supporting panels, `--accent-selected` for selected options and `--accent-border` for interactive outlines and path details. Pair selection with a clear border or icon. Use `--accent-text` for headers, labels, supporting controls and keyboard focus. Keep locked items neutral and recognizable by their locks.
 - Keep semantic green and red in the shared feedback tokens. Use text and symbols for feedback alongside color. Successful path completion uses the stage palette and a checkmark. The active recording indicator uses semantic red.
 - Preserve the illustration palette, including food, environments, objects and Pengyou costumes. Stage color identifies the learning context. Character identity and Sān Yǒu keep their own meaning.
 
-Add future palettes in [stage tokens](../src/theme/stages.css), register their IDs and names in [stage configuration](../src/theme/stages.ts), and assign the ID to the unit in the [catalog](../src/content/catalog.ts). Shared controls inherit the palette through CSS custom properties. The five-theme selector in the local [design system preview](http://127.0.0.1:3000/design-system) updates the component examples in place and resets on reload. It is separate from the learner’s course and progress.
+Add future palettes in [stage tokens](../src/theme/stages.css), register their IDs and names in [stage configuration](../src/theme/stages.ts), and assign the ID in the [curriculum registry](../data/curriculum/index.json). Shared controls inherit the palette through CSS custom properties. The five-theme selector in the local [design system preview](http://127.0.0.1:3000/design-system) updates the component examples in place and resets on reload. It is separate from the learner’s course and progress.
 
 Use a 4 px spacing scale, 12–14 px phone gutters between activities and 20 px desktop gaps. Use 12–15 px control corners, 20–24 px activity corners and 26 px sheets.
 
@@ -72,3 +72,7 @@ All environments, restaurant objects, characters, customers and food use illustr
 ## Verification
 
 Check 320, 390, 535, 768, 800, 1024, 1280 and 1440 px widths. Inspect the character silhouettes, penultimate and final days of the week, lesson progress, navigation and selected task. Check each palette in the component preview. Target at least 4.5:1 for text and 3:1 for visible focus indicators and essential control graphics. Verify keyboard and pointer selection, incorrect answers, resume after reload, review and the next lesson unlock. Test each clip and both microphone-available and unavailable behavior. Mock progress belongs only to the local browser. The header distinguishes Mock from Live AI. In Mock, recordings stay local. In Live AI, disclose paid data transfer before activation. Keep the waiter’s response in the scene and Pengyou’s feedback beside the learner’s reply. Provide 1× and 0.75× playback, an explicit submit action and a visible fallback on failure.
+
+## Step 8 scenario illustrations
+
+Use the shared [world scene](../src/learning/WorldScene.tsx) for contextual variations across the courtyard, park, street, stalls, hotel, café and station. The original restaurant visit retains its own scene renderer. Maps, selected objects, room slips and tickets support the current task. Keep navigable map targets and scenario details in HTML. This preserves keyboard access and lets instructions and translations wrap on mobile.

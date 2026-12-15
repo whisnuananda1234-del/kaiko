@@ -1,0 +1,48 @@
+{
+  "shortTitle": "Serve a table",
+  "objective": "Sambut tamu, pahami pesanan dan pilihan tingkat pedas, lalu konfirmasi pesanan dengan sopan.",
+  "outcome": "Kamu mengambil peran pelayan dan bisa mengulang pesanan sesuai permintaan tamu.",
+  "venue": "cafe-counter",
+  "role": "waiter taking a food order",
+  "partner": "Customer",
+  "intro": "Take a customer order",
+  "scenario": "The learner is the waiter in a small noodle shop. A customer orders one serving of dumplings and hot tea and requests no chili. Treat the customer as the partner, separate from the Pengyou tutor.",
+  "guide": "pingping",
+  "coach": "mingming",
+  "phrases": {
+    "welcome": ["欢迎光临！", "Huānyíng guānglín!", "Selamat datang!"],
+    "orderQ": ["您想吃点什么？", "Nín xiǎng chī diǎn shénme?", "Anda ingin makan apa?"],
+    "dumplings": ["一份饺子", "yí fèn jiǎozi", "satu porsi pangsit"],
+    "noodles": ["一碗牛肉面", "yì wǎn niúròumiàn", "semangkuk mi daging sapi"],
+    "tea": ["一杯热茶", "yì bēi rè chá", "secangkir teh panas"],
+    "water": ["一杯冰水", "yì bēi bīngshuǐ", "segelas air es"],
+    "order": ["来一份饺子。", "Lái yí fèn jiǎozi.", "Saya pesan satu porsi pangsit."],
+    "drink": ["再来一杯热茶。", "Zài lái yì bēi rè chá.", "Tambah secangkir teh panas."],
+    "spicy": ["您要辣吗？", "Nín yào là ma?", "Mau pedas?"],
+    "spicyAlt": ["您想要辣的吗？", "Nín xiǎng yào là de ma?", "Anda mau yang pedas?"],
+    "plain": ["不要辣，谢谢。", "Bú yào là, xièxie.", "Tanpa pedas, terima kasih."],
+    "more": ["还要别的吗？", "Hái yào bié de ma?", "Ada tambahan lain?"],
+    "done": ["就这些，谢谢。", "Jiù zhèxiē, xièxie.", "Itu saja, terima kasih."],
+    "confirm": ["一份饺子，不辣，再加一杯热茶，对吗？", "Yí fèn jiǎozi, bú là, zài jiā yì bēi rè chá, duì ma?", "Satu porsi pangsit tanpa pedas ditambah secangkir teh panas, benar?"],
+    "confirmAlt": ["您要一份不辣的饺子和一杯热茶，对吗？", "Nín yào yí fèn bú là de jiǎozi hé yì bēi rè chá, duì ma?", "Anda pesan satu porsi pangsit tanpa pedas dan secangkir teh panas, benar?"],
+    "pleaseWait": ["好的，请稍等。", "Hǎo de, qǐng shāo děng.", "Baik, mohon tunggu sebentar."]
+  },
+  "cards": {
+    "dumplings": ["dumplings", "dumplings", "Gunakan 份 untuk satu porsi."],
+    "noodles": ["noodles", "noodles", "碗 menghitung semangkuk makanan."],
+    "tea": ["tea", "tea", "杯 menghitung minuman dalam cangkir atau gelas."],
+    "water": ["water", "water", "冰水 berarti air es."],
+    "plain": ["plain", "plain", "不要辣 berarti pelanggan meminta tanpa pedas."]
+  },
+  "activities": [
+    {"key": "counter", "type": "explore", "title": "Menu counter", "prompt": "Review the portion words before serving", "cards": ["dumplings", "noodles", "tea"]},
+    {"key": "open", "type": "choice", "title": "Welcome the customer", "prompt": "Choose the waiter’s opening question", "options": ["orderQ", "order", "done"], "answer": 0, "hint": "Gunakan 您 untuk menyapa tamu dengan sopan.", "feedback": "您想吃点什么？ mengundang tamu untuk memesan."},
+    {"key": "note-food", "type": "listen", "title": "Write down the main dish", "prompt": "Tap the food the customer ordered", "listen": "order", "cards": ["noodles", "dumplings", "tea"], "answer": 1, "hint": "Dengarkan nama hidangan setelah 一份.", "feedback": "饺子 adalah pangsit. Tamu memesan satu porsi."},
+    {"key": "note-drink", "type": "listen", "title": "Add the drink", "prompt": "Tap the drink the customer added", "listen": "drink", "cards": ["tea", "water", "noodles"], "answer": 0, "hint": "热 berarti panas. 冰 berarti es.", "feedback": "再来 menyatakan pesanan tambahan. Minumannya 热茶."},
+    {"key": "ask-spice", "type": "speak", "title": "Check the spice level", "prompt": "Ask if the customer wants the dish spicy", "model": "spicy", "alternatives": ["spicyAlt"], "practice": "scripted", "hint": "辣 berarti pedas. Tambahkan 吗 untuk pertanyaan ya atau tidak."},
+    {"key": "record-spice", "type": "choice", "title": "Update the order slip", "prompt": "Identify the customer’s preference", "line": "plain", "detail": "Order slip · dumplings ×1 · hot tea ×1", "options": ["spicy", "plain", "more"], "answer": 1, "hint": "不要 menyatakan sesuatu yang tidak diinginkan.", "feedback": "Catat tanpa pedas agar pesanan sesuai."},
+    {"key": "ask-additions", "type": "choice", "title": "Check for additions", "prompt": "Ask whether the customer would like anything else", "line": "plain", "options": ["more", "orderQ", "done"], "answer": 0, "hint": "别的 berarti yang lain. 还 menandai tambahan.", "feedback": "还要别的吗？ menanyakan apakah ada pesanan tambahan."},
+    {"key": "end-order", "type": "dialogue", "title": "Before sending the order", "prompt": "Acknowledge the order politely and ask the customer to wait", "line": "done", "detail": "Order slip · dumplings (no chili) · hot tea", "options": ["orderQ", "welcome", "pleaseWait"], "answer": 2, "support": "pinyin", "hint": "请稍等 meminta tamu menunggu sebentar.", "feedback": "好的，请稍等 memberi tahu tamu bahwa pesanannya diterima."},
+    {"key": "apply", "type": "speak", "title": "Read back the order", "prompt": "Repeat the dumplings without chili and the hot tea for confirmation", "detail": "Order slip · dumplings ×1 (no chili) · hot tea ×1", "model": "confirm", "alternatives": ["confirmAlt"], "support": "optional", "hint": "Ulangi kedua item, sebut 不辣, lalu tanyakan 对吗？"}
+  ]
+}

@@ -1,10 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { diningUnit } from "@/content/catalog";
-import { restaurant } from "@/content/restaurant";
-import { percent } from "@/learning/model";
-import { useLessonProgress } from "@/learning/progress";
+import type { ModuleSummary } from "@/content/catalog";
+import { useCurriculumProgress } from "@/learning/progress";
+import { WorldScene } from "@/learning/WorldScene";
 import { profiles } from "@/pengyou/profiles";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import {
@@ -31,6 +30,7 @@ import {
   type Activity,
 } from "./demo";
 import { ActivityPanel, Chat, Dialog, Profile } from "./activities";
+import { CoursePath } from "./CoursePath";
 import "./dashboard.css";
 
 const pages = [
@@ -83,7 +83,7 @@ const baseline: ProgressState = {
   finished: [],
 };
 const storageKey = "kaiko.dashboard.demo.1";
-export function Dashboard() {
+export function Dashboard({ modules }: { modules: ModuleSummary[] }) {
   const page = useSyncExternalStore(subscribe, route, initial);
   const [panel, open] = useState<Panel | null>(null);
   const [stats, update] = useState(baseline);
@@ -130,12 +130,16 @@ export function Dashboard() {
     });
   }
   const done = stats.completed === lessons.length;
-  const [sample] = useLessonProgress(restaurant);
-  const progressInLesson = percent(restaurant, sample);
-  const guide = profiles.find((p) => p.id === restaurant.assignment.guide)!;
-  const xp = stats.xp + (sample.completed ? restaurant.xp : 0);
-  const href = "/learn/" + restaurant.id;
-  const atResults = sample.cursor > restaurant.activities.length;
+  const { records } = useCurriculumProgress(modules);
+  const activeIndex = records.findIndex((entry) => !entry.completed);
+  const courseComplete = activeIndex < 0;
+  const featuredIndex = courseComplete ? modules.length - 1 : activeIndex;
+  const featured = modules[featuredIndex];
+  const sample = records[featuredIndex];
+  const progressInLesson = courseComplete ? 100 : Math.round((100 * sample.finished) / featured.activityCount);
+  const guide = profiles.find((p) => p.id === featured.assignment.guide)!;
+  const xp = stats.xp + modules.reduce((total, module, index) => total + (records[index].completed ? module.xp : 0), 0);
+  const href = "/learn/" + featured.id;
   const progress = done ? 100 : stats.step * 20;
   const level = (
     <button className="level" onClick={() => open("profile")}>
@@ -204,15 +208,19 @@ export function Dashboard() {
                 />
               </section>
               <section className="resume" aria-label="Continue learning">
-                <Reception guide={guide} />
+                {featured.venue ? (
+                  <div className="reception course-reception">
+                    <WorldScene venue={featured.venue} guide={guide} items={{}} />
+                  </div>
+                ) : <Reception guide={guide} />}
                 <div className="resume-text">
                   <div className="eyeline">
                     <BookOpen size={18} strokeWidth={2.6} />
-                    Beginner · Lesson 1
+                    Stage {featured.stageId} · Module {String(featured.number).padStart(2, "0")}
                   </div>
-                  <h2>{restaurant.shortTitle}</h2>
-                  <p>{atResults ? "Lesson complete" : "with " + guide.name}</p>
-                  <div className="track" data-stage={diningUnit.stageId}>
+                  <h2>{featured.shortTitle}</h2>
+                  <p>{courseComplete ? "Course complete" : "with " + guide.name}</p>
+                  <div className="track" data-stage={featured.stageId}>
                     <progress
                       max="100"
                       value={progressInLesson}
@@ -221,8 +229,8 @@ export function Dashboard() {
                     {progressInLesson}%
                   </div>
                   <Link className="resume-action" href={href}>
-                    {atResults
-                      ? "Results"
+                    {courseComplete
+                      ? "Review module"
                       : sample.cursor
                         ? "Continue"
                         : "Start lesson"}
@@ -287,93 +295,78 @@ export function Dashboard() {
                 </>
               )}
             </div>
+            <CoursePath
+              modules={modules}
+              records={records}
+              activeStage={featured.stageId}
+              expanded={page === "journey"}
+            />
             {page === "journey" && (
-              <>
-                <Link
-                  className="unit-summary"
-                  href={href}
-                  data-stage={diningUnit.stageId}
-                >
-                  {sample.completed ? (
-                    <Check size={20} />
-                  ) : (
-                    <BookOpen size={20} />
-                  )}
-                  {restaurant.shortTitle}
-                  <span>{atResults ? "Complete" : progressInLesson + "%"}</span>
-                  <ChevronRight size={18} />
-                </Link>
-                <div className="unit-summary" data-stage={learner.stageId}>
-                  <Check size={20} />
-                  Unit 1 · First greetings<span>Complete</span>
-                </div>
-              </>
-            )}
-            <div className="unit" data-stage={learner.stageId}>
-              <div className="unit-title">
-                <h3>Unit 2 · At the hotel</h3>
-                <span>
-                  {stats.completed} / {lessons.length} lessons
-                </span>
-              </div>
-              <ol className={page === "home" ? "trail" : "trail expanded"}>
-                {lessons.map(({ title, hint }, i) => {
-                  const locked = i > stats.completed,
-                    complete = i < stats.completed;
-                  const Icon = locked ? LockKeyhole : complete ? Check : Play;
-                  return (
-                    <li
-                      key={title}
-                      className={
-                        locked ? "locked" : complete ? "complete" : "now"
-                      }
-                    >
-                      <button
-                        disabled={locked}
-                        onClick={() => open(i)}
-                        aria-label={
-                          title +
-                          (locked
-                            ? ", locked"
-                            : complete
-                              ? ", review"
-                              : ", continue")
-                        }
-                      >
-                        <i>
-                          <Icon
-                            size={19}
-                            strokeWidth={complete ? 3.7 : 2.6}
-                            fill={
-                              !complete && !locked ? "currentColor" : "none"
+              <details className="unit legacy-practice">
+                <summary>Hotel vocabulary review</summary>
+                <div data-stage={learner.stageId}>
+                  <div className="unit-title">
+                    <h3>Unit 2 · At the hotel</h3>
+                    <span>
+                      {stats.completed} / {lessons.length} lessons
+                    </span>
+                  </div>
+                  <ol className="trail expanded">
+                    {lessons.map(({ title, hint }, i) => {
+                      const locked = i > stats.completed,
+                        complete = i < stats.completed;
+                      const Icon = locked ? LockKeyhole : complete ? Check : Play;
+                      return (
+                        <li
+                          key={title}
+                          className={
+                            locked ? "locked" : complete ? "complete" : "now"
+                          }
+                        >
+                          <button
+                            disabled={locked}
+                            onClick={() => open(i)}
+                            aria-label={
+                              title +
+                              (locked
+                                ? ", locked"
+                                : complete
+                                  ? ", review"
+                                  : ", continue")
                             }
-                          />
-                        </i>
-                        <span>
-                          {title}
-                          {page === "journey" && <small>{hint}</small>}
-                        </span>
-                        {page === "journey" && (
-                          <b>
-                            {locked
-                              ? "Locked"
-                              : complete
-                                ? "Review"
-                                : progress + "%"}
-                          </b>
-                        )}
-                      </button>
-                    </li>
-                  );
-                })}
-              </ol>
-            </div>
-            {page === "journey" && (
-              <p className="unit-note">
-                {done
-                  ? "Unit complete. Review any lesson to keep practicing."
-                  : "Finish the current lesson to unlock the next one."}
-              </p>
+                          >
+                            <i>
+                              <Icon
+                                size={19}
+                                strokeWidth={complete ? 3.7 : 2.6}
+                                fill={
+                                  !complete && !locked ? "currentColor" : "none"
+                                }
+                              />
+                            </i>
+                            <span>
+                              {title}
+                              <small>{hint}</small>
+                            </span>
+                              <b>
+                                {locked
+                                  ? "Locked"
+                                  : complete
+                                    ? "Review"
+                                    : progress + "%"}
+                              </b>
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ol>
+                </div>
+                  <p className="unit-note">
+                    {done
+                      ? "Unit complete. Review any lesson to keep practicing."
+                      : "Finish the current lesson to unlock the next one."}
+                  </p>
+              </details>
             )}
           </section>
         )}
@@ -398,7 +391,8 @@ export function Dashboard() {
               close={() => open(null)}
               streak={panel === "streak"}
               xp={xp}
-              completed={stats.completed}
+              completed={records.filter((record) => record.completed).length}
+              total={modules.length}
               week={<Week />}
             />
           ) : (

@@ -468,7 +468,7 @@
 .trail li.now:before {
   background: var(--accent-border);
 }
-.trail button {
+.trail :is(button, a) {
   width: 100%;
   display: flex;
   align-items: center;
@@ -502,7 +502,7 @@
   outline: 2px solid var(--accent-border);
 }
 .trail .now,
-.trail button:enabled:hover {
+.trail :is(button:enabled, a):hover {
   color: var(--accent-text);
 }
 .trail small {
@@ -1160,4 +1160,40 @@ body:has(.dash dialog[open]) {
   .resume .track {
     width: 80%;
   }
+}
+
+.course-unit + .course-unit,
+.legacy-practice {
+  margin-top: 14px;
+}
+.legacy-practice > summary {
+  color: var(--accent-text);
+  font-weight: 850;
+  cursor: pointer;
+}
+.legacy-practice .unit-title {
+  margin-top: 12px;
+}
+.dash .course-reception {
+  width: 43%;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+  aspect-ratio: 5 / 4;
+  border-radius: 18px 0 0 0;
+}
+.course-reception .world-view {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.course-reception .world-view .pengyou {
+  width: 28%;
+  left: 8%;
+  bottom: 0;
+  transform: none;
+}
+.course-reception svg {
+  width: 100%;
+  height: 100%;
 }

@@ -1,0 +1,48 @@
+{
+  "shortTitle": "Make plans with a friend",
+  "objective": "Tanyakan jam luang, tawarkan kegiatan, dan sepakati waktu bertemu dengan teman.",
+  "outcome": "Kamu dapat memahami rencana teman, menyatakan kesibukan, dan mengusulkan waktu lain.",
+  "venue": "park",
+  "role": "friend making a casual plan",
+  "partner": "Friend",
+  "intro": "Make a weekend plan",
+  "scenario": "Friends meet in a neighborhood park and plan coffee. One is busy today but free tomorrow afternoon. Use informal, polite responses about availability.",
+  "guide": "mingming",
+  "coach": "qingqing",
+  "phrases": {
+    "today": ["今天", "jīntiān", "hari ini"],
+    "tomorrow": ["明天", "míngtiān", "besok"],
+    "pm": ["下午", "xiàwǔ", "sore atau setelah tengah hari"],
+    "am": ["上午", "shàngwǔ", "pagi sebelum tengah hari"],
+    "ask": ["你今天有空吗？", "Nǐ jīntiān yǒu kòng ma?", "Kamu ada waktu hari ini?"],
+    "busy": ["我今天有点儿忙。", "Wǒ jīntiān yǒudiǎnr máng.", "Hari ini aku agak sibuk."],
+    "available": ["我明天下午有空。", "Wǒ míngtiān xiàwǔ yǒu kòng.", "Besok sore aku ada waktu."],
+    "availableAlt": ["明天下午我有空。", "Míngtiān xiàwǔ wǒ yǒu kòng.", "Besok sore aku luang."],
+    "call": ["要不要一起喝咖啡？", "Yào bu yào yìqǐ hē kāfēi?", "Mau minum kopi bareng?"],
+    "accept": ["好啊，几点见？", "Hǎo a, jǐ diǎn jiàn?", "Boleh, ketemu jam berapa?"],
+    "time": ["下午三点见吧。", "Xiàwǔ sān diǎn jiàn ba.", "Ketemu jam tiga sore, ya."],
+    "timeAlt": ["我们下午三点见。", "Wǒmen xiàwǔ sān diǎn jiàn.", "Kita ketemu jam tiga sore."],
+    "see": ["明天见！", "Míngtiān jiàn!", "Sampai ketemu besok!"],
+    "free": ["有空", "yǒu kòng", "ada waktu luang"],
+    "i": ["我", "wǒ", "aku"],
+    "tomorrowPM": ["明天下午", "míngtiān xiàwǔ", "besok sore"]
+  },
+  "cards": {
+    "today": ["today", "calendar", "今天 menandai hari ini."],
+    "tomorrow": ["tomorrow", "calendar", "明天 menandai hari berikutnya."],
+    "pm": ["pm", "clock", "下午 adalah waktu setelah tengah hari."],
+    "am": ["am", "clock", "上午 adalah waktu sebelum tengah hari."],
+    "tomorrowPM": ["tomorrowPM", "calendar", "Sebut hari lebih dulu, lalu bagian hari."]
+  },
+  "activities": [
+    {"key": "when", "type": "explore", "title": "At the park", "prompt": "Explore time words for making plans", "cards": ["today", "tomorrow", "am", "pm"]},
+    {"key": "busy-today", "type": "choice", "title": "Check the calendar", "prompt": "Tell your friend you are busy today", "line": "ask", "options": ["see", "available", "busy"], "answer": 2, "hint": "有点儿 membuat 忙 terdengar lebih halus.", "feedback": "有点儿忙 adalah cara ringan untuk menjelaskan kesibukan."},
+    {"key": "listen-plan", "type": "listen", "title": "Hear the new plan", "prompt": "When is your friend free?", "listen": "available", "cards": ["today", "tomorrowPM", "am"], "answer": 1, "hint": "Dengarkan gabungan kata hari dan bagian hari.", "feedback": "明天下午 berarti besok sore."},
+    {"key": "build-plan", "type": "arrange", "title": "Make an alternative plan", "prompt": "Build the sentence saying you are free tomorrow afternoon", "words": ["free", "tomorrowPM", "i"], "order": [2, 1, 0], "model": "available", "hint": "Letakkan waktu sebelum 有空.", "feedback": "Keterangan waktu bisa ditempatkan setelah subjek."},
+    {"key": "ask-availability", "type": "choice", "title": "Ask about today", "prompt": "Ask whether your friend is free today", "options": ["ask", "available", "call"], "answer": 0, "hint": "Tambahkan 吗 setelah 有空 untuk bertanya.", "feedback": "你今天有空吗？ menanyakan waktu luang hari ini."},
+    {"key": "say-availability", "type": "speak", "title": "Speak to your friend", "prompt": "Say you are free tomorrow afternoon", "model": "available", "alternatives": ["availableAlt"], "practice": "scripted", "hint": "Keterangan waktunya 明天下午. Letakkan di depan atau setelah 我."},
+    {"key": "coffee", "type": "dialogue", "title": "Coffee invitation", "prompt": "Accept the invitation and ask what time", "line": "call", "options": ["busy", "accept", "see"], "answer": 1, "support": "pinyin", "hint": "Mulailah dengan persetujuan, lalu gunakan 几点.", "feedback": "几点见？ meminta waktu pertemuan."},
+    {"key": "confirmed-time", "type": "choice", "title": "Confirm the arrangement", "prompt": "Pick a reply after confirming a plan for tomorrow", "line": "time", "options": ["ask", "see", "busy"], "answer": 1, "support": "optional", "hint": "Sebut besok sambil menutup percakapan.", "feedback": "明天见 menutup rencana tanpa mengulang semuanya."},
+    {"key": "apply", "type": "speak", "title": "Suggest a meeting time", "prompt": "Suggest meeting at three in the afternoon", "line": "accept", "model": "time", "alternatives": ["timeAlt"], "support": "optional", "hint": "Sebut 下午三点 dan gunakan 见 untuk bertemu."}
+  ]
+}

@@ -1,19 +1,26 @@
-import type { Course, Unit } from "@/learning/model";
-import { beginnerStage } from "@/theme/stages";
-import { restaurant } from "./restaurant";
+import type { StageId } from "@/theme/stages";
+import type { Venue } from "@/learning/model";
 
-export const diningUnit: Unit = {
-  id: "dining",
-  title: "At the restaurant",
-  stageId: beginnerStage,
-  lessons: [restaurant],
-};
+export const stages: readonly { id: StageId; title: string; objective: string }[] = [
+  { id: 1, title: "Mandarin Essentials", objective: "Introduce yourself and handle a simple purchase." },
+  { id: 2, title: "Daily Conversation", objective: "Make everyday plans and give or follow simple directions." },
+  { id: 3, title: "Restaurant & F&B", objective: "Order a meal and serve customers in Mandarin." },
+  { id: 4, title: "Hospitality", objective: "Check in at a hotel and respond to practical guest requests." },
+  { id: 5, title: "Practical Mandarin", objective: "Discuss a purchase and confirm transportation details." },
+];
 
-export const course: Course = {
-  id: "first-steps",
-  title: "Mandarin for beginners",
-  units: [diningUnit],
+export type CurriculumModule = {
+  id: string;
+  stageId: StageId;
+  title: string;
+  number: number;
+  prerequisite?: string;
 };
-export const catalog = course.units.flatMap(({ stageId, lessons }) =>
-  lessons.map((lesson) => ({ lesson, stageId })),
-);
+export type ModuleSummary = CurriculumModule & {
+  shortTitle: string;
+  objective: string;
+  activityCount: number;
+  xp: number;
+  venue?: Venue;
+  assignment: { guide: "qingqing" | "pingping" | "mingming" };
+};

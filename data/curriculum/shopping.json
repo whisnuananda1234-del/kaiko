@@ -1,0 +1,49 @@
+{
+  "shortTitle": "Shop and negotiate",
+  "objective": "Nyatakan preferensi ukuran, tanya harga, dan ajukan tawaran yang sopan di kios pasar.",
+  "outcome": "Kamu meminta ukuran lain, menyimak harga, dan menyampaikan tawaran tanpa memaksa penjual.",
+  "venue": "clothing-stall",
+  "role": "shopper at an open market stall",
+  "partner": "Market seller",
+  "intro": "Browse a market stall",
+  "scenario": "An open market vendor quotes 85 yuan for a T-shirt. The shopper asks for a larger size and politely suggests 70. The seller may accept or decline. Keep bargaining respectful and fictional.",
+  "guide": "qingqing",
+  "coach": "pingping",
+  "phrases": {
+    "shirt": ["一件T恤", "yí jiàn T xù", "satu kaus"],
+    "bag": ["一个包", "yí ge bāo", "satu tas"],
+    "bigger": ["大一点儿的", "dà yìdiǎnr de", "yang sedikit lebih besar"],
+    "smaller": ["小一点儿的", "xiǎo yìdiǎnr de", "yang sedikit lebih kecil"],
+    "size": ["有大一点儿的吗？", "Yǒu dà yìdiǎnr de ma?", "Ada yang sedikit lebih besar?"],
+    "sizeAlt": ["请问，有大一点儿的吗？", "Qǐngwèn, yǒu dà yìdiǎnr de ma?", "Permisi, ada yang sedikit lebih besar?"],
+    "quote": ["这件八十五块。", "Zhè jiàn bāshíwǔ kuài.", "Yang ini harganya 85 yuan."],
+    "eightyFive": ["八十五块", "bāshíwǔ kuài", "85 yuan"],
+    "fiftyEight": ["五十八块", "wǔshíbā kuài", "58 yuan"],
+    "seventy": ["七十块", "qīshí kuài", "70 yuan"],
+    "offer": ["七十块可以吗？", "Qīshí kuài kěyǐ ma?", "Boleh 70 yuan?"],
+    "offerAlt": ["七十块行吗？", "Qīshí kuài xíng ma?", "Tujuh puluh yuan bisa?"],
+    "discount": ["能便宜一点儿吗？", "Néng piányi yìdiǎnr ma?", "Bisa sedikit lebih murah?"],
+    "no": ["不好意思，不能再便宜了。", "Bù hǎoyìsi, bù néng zài piányi le.", "Maaf, harganya tidak bisa lebih murah lagi."],
+    "politeExit": ["没关系，谢谢。", "Méi guānxi, xièxie.", "Tidak apa-apa, terima kasih."]
+  },
+  "cards": {
+    "shirt": ["shirt", "shirt", "件 menghitung pakaian seperti kaus."],
+    "bag": ["bag", "bag", "个 umum dipakai untuk tas dalam percakapan ini."],
+    "bigger": ["bigger", "shirt", "一点儿 membuat permintaan ukuran terdengar lebih ringan."],
+    "smaller": ["smaller", "shirt", "小一点儿 berarti sedikit lebih kecil."],
+    "eightyFive": ["eightyFive", "coin", "八十 + 五 membentuk 85."],
+    "fiftyEight": ["fiftyEight", "coin", "五十 + 八 membentuk 58."],
+    "seventy": ["seventy", "coin", "七十 adalah 70."]
+  },
+  "activities": [
+    {"key": "browse", "type": "explore", "title": "At the clothing stall", "prompt": "Compare items and size expressions", "cards": ["shirt", "bag", "bigger", "smaller"]},
+    {"key": "choose-item", "type": "object", "title": "Point to the item", "prompt": "Select the shirt being discussed at the stall", "cards": ["shirt", "bag"], "answer": 0, "hint": "Gunakan 件 untuk kaus. 个 pernah muncul saat menghitung apel.", "feedback": "一件T恤 berarti satu kaus."},
+    {"key": "your-size", "type": "select", "title": "Choose your preference", "prompt": "Choose the size you would like to browse", "cards": ["bigger", "smaller"], "slot": "size", "confirm": "Save size preference"},
+    {"key": "hear-price", "type": "listen", "title": "Listen for the price", "prompt": "Pick the price quoted by the seller", "listen": "quote", "cards": ["fiftyEight", "seventy", "eightyFive"], "answer": 2, "hint": "Dengarkan puluhan terlebih dahulu.", "feedback": "八十五块 berarti 85 yuan, bukan 58."},
+    {"key": "check-discount", "type": "choice", "title": "Make a gentle request", "prompt": "Select a polite way to ask for a lower price", "line": "quote", "options": ["politeExit", "discount", "size"], "answer": 1, "hint": "便宜 berarti murah. 一点儿 berarti sedikit.", "feedback": "能便宜一点儿吗？ membuka tawar-menawar dengan sopan."},
+    {"key": "size-request", "type": "speak", "title": "Ask about fit", "prompt": "In a new example, ask for a slightly bigger shirt", "model": "size", "alternatives": ["sizeAlt"], "practice": "scripted", "hint": "Gunakan 大一点儿的 untuk minta ukuran sedikit lebih besar."},
+    {"key": "soft-no", "type": "choice", "title": "Understand a refusal", "prompt": "Respond politely if the seller cannot lower the price", "line": "no", "options": ["offer", "size", "politeExit"], "answer": 2, "support": "pinyin", "hint": "没关系 berarti tidak apa-apa.", "feedback": "没关系，谢谢 menutup percakapan dengan ramah."},
+    {"key": "counter", "type": "dialogue", "title": "Try a counteroffer", "prompt": "Offer 70 yuan politely", "line": "quote", "options": ["offer", "no", "size"], "answer": 0, "support": "pinyin", "hint": "Akhiri angka penawaran dengan 可以吗？", "feedback": "七十块可以吗？ adalah tawaran dalam bentuk pertanyaan."},
+    {"key": "apply", "type": "speak", "title": "Make your own offer", "prompt": "Ask whether the seller would accept 70 yuan", "line": "quote", "model": "offer", "alternatives": ["offerAlt"], "support": "optional", "hint": "Sebut 七十块 lalu gunakan 可以吗 atau 行吗."}
+  ]
+}

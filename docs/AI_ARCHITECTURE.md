@@ -1,6 +1,6 @@
-# KAIKO restaurant AI and voice · Step 7
+# KAIKO lesson AI and voice · Step 8
 
-The [restaurant visit](LEARNING_MODULE.md) starts in **Mock**. All 16 activities work without provider credentials. Live access is optional and restricted to this lesson. The dashboard and café remain local. The learning material and generated responses are pending teacher validation.
+All ten [curriculum modules](CURRICULUM.md) start in **Mock** and work without provider credentials. Optional Live AI is available for the configured speaking and dialogue activities. The dashboard and café quick practice remain local. The learning material and generated responses are pending teacher validation.
 
 ## Enabling the prototype
 
@@ -10,7 +10,7 @@ The [restaurant visit](LEARNING_MODULE.md) starts in **Mock**. All 16 activities
 4. Review rates and quotas below. Set AI_ENABLED=true only for authorized live use and restart the Next server. Missing keys, an invalid token or unsupported voice name leave live mode unavailable.
 5. Open [the visit](http://127.0.0.1:3000/learn/restaurant), select **Mock** in the header and enter the prototype secret. Unlock checks access locally on the server. Live AI turns, hints and audio can incur charges, including automatic playback of the waiter’s response. The **Live AI** menu shows the latest shared usage snapshot and a switch back to Mock. Reloading also clears access. Set AI_ENABLED=false and restart to disable the route for everyone.
 
-No paid calls were made in Step 7. Catalog availability and SDK compatibility were checked on 14 December 2026. Account entitlement, resource region, latency, speech quality and actual billing remain unverified.
+Step 7 and Step 8 used mocked provider calls for verification. Catalog availability and SDK compatibility were checked on 14 December 2026. Account entitlement, resource region, latency, speech quality and actual billing remain unverified.
 
 ## Provider boundaries
 
@@ -27,9 +27,9 @@ Check documentation, pricing and test the contract again before changing models.
 
 ## Guided and flexible practice
 
-Eleven activities remain guided. Five permit spoken or typed replies, approximately 30% of the visit. The guest asks for a table (1), orders the chosen dish (8), finishes ordering (13), requests the bill (15) and thanks the waiter (16). The roleplay can ask a follow-up and the learner can retry. Understanding a reply and satisfying the objective are separate decisions.
+Across 97 activities, 32 support optional Live AI exchanges. Each new module has two speaking activities and one flexible dialogue. In the restaurant visit, eleven activities remain guided and five permit spoken or typed replies. The guest asks for a table (1), orders the chosen dish (8), finishes ordering (13), requests the bill (15) and thanks the waiter (16). The roleplay can ask a follow-up and the learner can retry. Understanding a reply and satisfying the objective are separate decisions.
 
-- The server resolves the stage, lesson, role, beginner level, committed order, previous vocabulary and patterns from [restaurant content](../src/content/restaurant.ts). It checks each submitted choice against that stage. Prior guest and waiter lines are bounded, untrusted data. The browser keeps up to six turns in memory, discards later stages on backtracking and clears history on exit, reload or return to Mock.
+- The server resolves the step, registered module ID, stage, scenario, learner and partner roles, level, objective, vocabulary and expected outcome from the [curriculum loader](../src/content/lessons.ts). It also resolves committed selections, prior vocabulary, patterns and curated alternatives. It checks each submitted choice against that stage. Prior guest and waiter lines are bounded, untrusted data. The browser keeps up to six turns in memory, discards later stages on backtracking and clears history on exit, reload or return to Mock.
 - One structured response separates the Mandarin waiter from the Indonesian tutor. The waiter stays in the scene. Pengyou gives short encouragement and optional grammar, vocabulary and situation-specific guidance. Alternative expressions and waiter lines include Simplified Chinese, pinyin and Indonesian. An explicit hint request produces only tutor guidance.
 - The server reads the [profile](../src/pengyou/profiles.ts) for the configured scene or tutor override. Qing Qing guides most stages, Ming Ming covers listening and Ping Ping supports the closing thanks. These are temporary lesson placements. The common tutor instruction uses only existing identity and trait fields. No new official personas, voices, class assignments or philosophical mappings are defined.
 - Runtime checks reject incomplete responses, invalid types, extra fields, contradictory flags, malformed Mandarin phrases and excessive text. Invalid replies yield a retry message. The schema cannot guarantee linguistic accuracy. Learner history is client supplied and unsuitable for high-stakes grading.
@@ -38,7 +38,7 @@ Eleven activities remain guided. Five permit spoken or typed replies, approximat
 
 Recording starts only on a learner action. Stop, listen locally, discard, retry or type. Submit decodes the browser recorder format with Web Audio, mixes channels and resamples to 16 kHz mono 16-bit PCM WAV. The server checks the RIFF header, length, sample format, 0.25–25 second duration and a basic audibility threshold. Empty transcripts and obvious silence prompt another attempt. Background sounds may still be misrecognized.
 
-Voice notes go to OpenAI transcription first. The returned words appear unchanged, separately from suggested corrections. For stages 8 and 15 only, the same audio also goes to [Azure Pronunciation Assessment](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/how-to-pronunciation-assessment) alongside the trusted reference, in parallel with the tutor request. The screen shows only returned, in-range accuracy, fluency, completeness and word results. An unavailable assessment leaves the language response usable. Free speech, typed replies and Mock get no pronunciation grade. Pronunciation never affects XP.
+Voice notes go to OpenAI transcription first. The returned words appear unchanged, separately from suggested corrections. For scripted speaking activities, including restaurant steps 8 and 15, the same audio also goes to [Azure Pronunciation Assessment](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/how-to-pronunciation-assessment) alongside the trusted reference, in parallel with the tutor request. The screen shows only returned, in-range accuracy, fluency, completeness and word results. An unavailable assessment leaves the language response usable. Free speech, typed replies and Mock get no pronunciation grade. Pronunciation never affects XP.
 
 **Lexical tone scores are withheld.** A transcript, pinyin or general pronunciation score cannot establish tone accuracy. Before exposing any such metric, independently compare representative learner recordings against qualified Mandarin judgments across individual tone contrasts and connected speech. Document error patterns and agree on acceptance criteria.
 
@@ -46,7 +46,7 @@ Live playback asks for Azure audio for lesson vocabulary, sentences and dialogue
 
 ## Access, privacy and limits
 
-GET /api/restaurant reports only whether configuration is present. Every POST checks the browser origin against the request scheme and host and compares a bearer secret on the server. Keep reverse proxy host and scheme consistent. The JSON body is capped at 1,080,000 bytes. Actions are unlock, turn, hint and audio. The browser cannot choose a provider URL, reference, prompt, model or voice ID. Inputs use strict field lists and short bounded strings. Use a private, single-process prototype deployment.
+GET /api/restaurant reports only whether configuration is present. Every POST checks the browser origin against the request scheme and host and compares a bearer secret on the server. Keep reverse proxy host and scheme consistent. The JSON body is capped at 1,080,000 bytes. Actions are unlock, turn, hint and audio. The endpoint path is retained for compatibility. A module ID scopes activity context and authorized audio. Requests without an ID use the original restaurant module. The browser cannot choose a provider URL, reference, prompt, model or voice ID. Inputs use strict field lists and short bounded strings. Use a private, single-process prototype deployment.
 
 The browser holds access, recent turns and recordings in memory. Leaving an activity releases microphone tracks and temporary recording URLs. Local storage retains only lesson state. KAIKO does not log secrets, raw recordings or transcripts. Responses use private, no-store caching. Live providers process submitted content under their own account policies. Check retention terms and disable body and authorization logging at any proxy. Cancelling an in-flight operation cannot reverse a charge already incurred.
 
@@ -64,7 +64,7 @@ A window remembers request IDs and rejects duplicate submissions or the same pay
 
 ## Verification
 
-Run `npm test` on Node 24. The tests replace fetch before loading the route and supply dummy credentials. They exercise SDK serialization, all 16 contexts, three tutor selections, response validation, transcription, pronunciation separation, caching, malformed audio, provider failures, missing credentials, duplicates and quotas. Run `npm run lint`, `npm run typecheck` and `npm run build` as well.
+Run `npm test` on Node 24. The tests replace fetch before loading the route and supply dummy credentials. They exercise SDK serialization, all 16 restaurant contexts, all ten module configurations, three tutor selections, response validation, transcription, pronunciation separation, caching, malformed audio, provider failures, missing credentials, duplicates and quotas. Run `npm run lint`, `npm run typecheck` and `npm run build` as well.
 
 For browser checks, follow both main-dish branches, deny or cancel the microphone, submit a voice note, try text and retry after an error. Confirm waiter audio, slower playback, hints, no pronunciation result on free speech, a separate result on guided speech, completion and dashboard credit. Use provider doubles by default. A paid smoke test requires separate explicit authorization and a configured account.
 

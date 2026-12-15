@@ -86,7 +86,7 @@ function Playback({
       notify("Audio unavailable · " + phrase.zh + " " + phrase.py);
       onPlay?.(); // Text alternative keeps listening exercises accessible.
     }
-    function mp3(url: string) {
+    function playFile(url: string) {
       audio = new Audio(url);
       audio.playbackRate = slow ? 0.75 : 1;
       audio.onplaying = started;
@@ -110,12 +110,16 @@ function Playback({
           if (signal.aborted) return;
           cached.current = URL.createObjectURL(blob);
         }
-        mp3(cached.current);
+        playFile(cached.current);
         return;
       } catch {
         if (signal.aborted) return;
         notify("Using device audio");
       }
+    }
+    if (phrase.preferAudio && phrase.audio) {
+      playFile(phrase.audio);
+      return;
     }
     function localFile() {
       if (signal.aborted || audio) return;
@@ -124,7 +128,7 @@ function Playback({
         speaking = false;
         synth.cancel();
       }
-      if (phrase.audio) mp3(phrase.audio);
+      if (phrase.audio) playFile(phrase.audio);
       else failed();
     }
     try {

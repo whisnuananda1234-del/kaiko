@@ -63,6 +63,7 @@ export function Dialog({
 export function Profile({
   xp,
   completed,
+  total,
   streak,
   week,
   close,
@@ -70,6 +71,7 @@ export function Profile({
   close: () => void;
   xp: number;
   completed: number;
+  total: number;
   streak: boolean;
   week: ReactNode;
 }) {
@@ -95,11 +97,7 @@ export function Profile({
       <p>
         {streak
           ? "Sample week · Friday"
-          : "Unit 2 · " +
-            completed +
-            " of " +
-            lessons.length +
-            " lessons complete"}
+          : `${completed} of ${total} modules complete`}
       </p>
       <a
         className="solid"

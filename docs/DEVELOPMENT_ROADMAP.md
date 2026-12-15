@@ -39,3 +39,7 @@ For each of months 1 through 12, record the agreed learner outcome, scope, requi
 | BAMA course discovery | Approved course information and acquisition flow |
 
 The table records dependencies only. It does not assign delivery order or commit to release dates.
+
+## Step 8 · Version 1 curriculum
+
+Connect five stages and ten modules to the dashboard and Journey. Use the shared illustrated player, the Step 7 provider controls, local progress and editable curriculum data. Maintain professional teacher review as a release requirement. See the [curriculum](CURRICULUM.md) for the module inventory and validation scope.

@@ -1,6 +1,6 @@
 # KAIKO restaurant visit · Step 7
 
-[Open the visit](http://127.0.0.1:3000/learn/restaurant) from Home or Journey. This is the sole full lesson. The Mandarin, pinyin, Indonesian translations, prices, usage tips and dialogue are prototype examples pending teacher validation. The restaurant scenes and synthesized audio are temporary assets.
+[Open the visit](http://127.0.0.1:3000/learn/restaurant) from Home or Journey. This is Module 05 in the [Step 8 curriculum](CURRICULUM.md), under Stage 3 · Restaurant & F&B. The Mandarin, pinyin, Indonesian translations, prices, usage tips and dialogue are prototype examples pending teacher validation. The restaurant scenes and synthesized audio are temporary assets.
 
 ## From the doorway to the bill
 

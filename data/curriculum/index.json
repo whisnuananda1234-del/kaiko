@@ -1,0 +1,52 @@
+[
+  {
+    "id": "greetings",
+    "stageId": 1,
+    "title": "Greetings & Introductions"
+  },
+  {
+    "id": "numbers-prices",
+    "stageId": 1,
+    "title": "Numbers & Prices"
+  },
+  {
+    "id": "everyday-conversations",
+    "stageId": 2,
+    "title": "Everyday Conversations"
+  },
+  {
+    "id": "directions",
+    "stageId": 2,
+    "title": "Asking for Directions"
+  },
+  {
+    "id": "restaurant",
+    "stageId": 3,
+    "title": "Ordering Food & Drinks"
+  },
+  {
+    "id": "customer-orders",
+    "stageId": 3,
+    "title": "Taking Customer Orders"
+  },
+  {
+    "id": "hotel-check-in",
+    "stageId": 4,
+    "title": "Hotel Check-in"
+  },
+  {
+    "id": "guest-requests",
+    "stageId": 4,
+    "title": "Handling Guest Requests"
+  },
+  {
+    "id": "shopping",
+    "stageId": 5,
+    "title": "Shopping & Negotiating"
+  },
+  {
+    "id": "transportation",
+    "stageId": 5,
+    "title": "Transportation & Travel"
+  }
+]

@@ -2,13 +2,13 @@
 
 KAIKO is a standalone, mobile-first consumer Mandarin learning platform for adult beginners with its own brand. One business objective is to generate qualified leads for Bali Mandarin Academy (BAMA) Mandarin courses. KAIKO is neither BAMA’s official application nor its institutional website. It is separate from MANCA LMS.
 
-[Open the dashboard](http://127.0.0.1:3000/) and choose **Start lesson** to try [Ordering Food at a Restaurant](http://127.0.0.1:3000/learn/restaurant). The Step 7 visit is a fully illustrated prototype pending teacher validation. Read the [learning module guide](docs/LEARNING_MODULE.md) for the exercise flow, content model and local scoring. See the [design system](docs/DESIGN_SYSTEM.md), [component preview](http://127.0.0.1:3000/design-system), [Pengyou profiles](docs/CHARACTER_SYSTEM.md) and [character preview](http://127.0.0.1:3000/characters).
+[Open the dashboard](http://127.0.0.1:3000/) and choose **Start lesson** to enter the five-stage, ten-module [Version 1 curriculum](docs/CURRICULUM.md). Journey shows objectives, prerequisites and saved progress. All new lessons are pending professional Mandarin teacher validation. See the [restaurant visit](docs/LEARNING_MODULE.md), [design system](docs/DESIGN_SYSTEM.md) and [Pengyou profiles](docs/CHARACTER_SYSTEM.md).
 
-## Demo behavior
+## Learning and practice
 
-Ayu starts at Beginner level 3 on a sample Friday with a five-day streak. The weekly tracker, level and previous unit are fixed examples. The hotel unit in Journey, vocabulary, listening, speaking and café roleplay are interactive. A first completion adds 10 demo XP. Lesson answers advance after Next. Clear the localStorage entry kaiko.dashboard.demo.1 to restore the starting state.
+Ayu's starting XP, streak and level are fictional. Lesson completion and review progress stay in the current browser. A completed module earns XP once. The existing restaurant visit keeps its `kaiko.lesson.2.restaurant` progress key, and the legacy hotel review and four practice activities stay accessible through Journey and Practice.
 
-Progress stays in the browser when storage is available. The restaurant lesson saves separately under kaiko.lesson.2.restaurant. It uses temporary browser speech synthesis with local audio and text fallbacks. Café chat uses scripted choices. The five quick practice audio clips are local Windows Huihui synthesis samples for this prototype. Restaurant practice starts in Mock mode. Use localhost or HTTPS for recording. The optional Live AI mode sends submitted recordings for transcription and scripted pronunciation assessment. See [setup, privacy and limits](docs/AI_ARCHITECTURE.md) before enabling paid providers.
+Lessons start in Mock mode. Local recording and typed practice work without provider credentials. Optional Live AI sends submitted recordings or text to configured providers. See [AI setup and limits](docs/AI_ARCHITECTURE.md). Café quick practice uses scripted choices.
 
 ## Local development
 
@@ -19,7 +19,7 @@ npm ci
 npm run dev -- --hostname 127.0.0.1
 ```
 
-Open [KAIKO locally](http://127.0.0.1:3000). Use the port printed by Next.js if 3000 is occupied. Stop the server with Ctrl+C. In PowerShell, use npm.cmd if script execution is restricted.
+Open [KAIKO locally](http://127.0.0.1:3000). Open [the curriculum preview](http://127.0.0.1:3000/dev/curriculum) in development to inspect any module with temporary progress. Use the port printed by Next.js if 3000 is occupied. Stop the server with Ctrl+C. In PowerShell, use npm.cmd if script execution is restricted.
 
 No environment file is required. [.env.example](.env.example) lists the optional provider and budget settings. Use an ignored .env.local for local values when integrations are approved.
 
@@ -27,7 +27,7 @@ No environment file is required. [.env.example](.env.example) lists the optional
 
 | Command | Purpose |
 | --- | --- |
-| `npm test` | Exercise the restaurant route and SDK with provider calls intercepted on Node 24 |
+| `npm test` | Validate activities and the shared AI route with provider calls intercepted on Node 24 |
 | `npm run lint` | Run ESLint with zero warnings allowed |
 | `npm run typecheck` | Generate Next.js route types and check strict TypeScript without emitting files |
 | `npm run build` | Produce the optimized Next.js build |
@@ -43,7 +43,8 @@ Shared UI lives in src/components. The following directories separate content, p
 | --- | --- |
 | src/app | Root dashboard, layout, global stylesheet and previews |
 | src/dashboard | Mock activities, navigation, scene artwork and sample progress |
-| src/content | Lesson catalog and unreviewed restaurant sample |
+| data/curriculum | Editable curriculum registry and new module content |
+| src/content | Server content loader, stage metadata and the existing restaurant visit |
 | src/learning | Lesson player, exercise evaluation, audio and local progress |
 | src/pengyou | Character identities and empty class assignment list |
 | src/server/ai/providers | Separate OpenAI and Azure Speech adapters |
@@ -57,5 +58,6 @@ Supabase is planned for future persistence and authentication. No Supabase depen
 
 - [Contributor guidance](AGENTS.md)
 - [Product requirements](docs/PRODUCT_REQUIREMENTS.md)
+- [Curriculum](docs/CURRICULUM.md)
 - [AI architecture](docs/AI_ARCHITECTURE.md)
 - [Development roadmap](docs/DEVELOPMENT_ROADMAP.md)

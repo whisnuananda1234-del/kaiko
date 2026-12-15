@@ -1,0 +1,49 @@
+{
+  "shortTitle": "Buy fruit at the market",
+  "objective": "Tanyakan harga satuan, pahami jumlah, dan beli tiga apel dengan tepat.",
+  "outcome": "Kamu menanyakan harga, membedakan harga satuan dan total, lalu menyelesaikan pembelian latihan.",
+  "venue": "produce-stall",
+  "role": "shopper buying fruit",
+  "partner": "Fruit seller",
+  "intro": "At the fruit stall",
+  "scenario": "A market stall sells apples for three yuan each. A learner asks the unit price, selects a quantity and checks the total. All transactions are fictional.",
+  "guide": "pingping",
+  "coach": "mingming",
+  "phrases": {
+    "apple": ["苹果", "píngguǒ", "apel"],
+    "one": ["一个苹果", "yí ge píngguǒ", "satu buah apel"],
+    "two": ["两个苹果", "liǎng ge píngguǒ", "dua buah apel"],
+    "three": ["三个苹果", "sān ge píngguǒ", "tiga buah apel"],
+    "threeY": ["三块", "sān kuài", "tiga yuan"],
+    "sixY": ["六块", "liù kuài", "enam yuan"],
+    "nineY": ["九块", "jiǔ kuài", "sembilan yuan"],
+    "ask": ["这个多少钱？", "Zhège duōshao qián?", "Yang ini berapa harganya?"],
+    "askAlt": ["一个多少钱？", "Yí ge duōshao qián?", "Satu buah berapa harganya?"],
+    "unit": ["三块钱一个。", "Sān kuài qián yí ge.", "Tiga yuan per buah."],
+    "count": ["你要几个？", "Nǐ yào jǐ ge?", "Mau berapa buah?"],
+    "total": ["一共九块。", "Yígòng jiǔ kuài.", "Totalnya sembilan yuan."],
+    "buy": ["我要三个苹果。", "Wǒ yào sān ge píngguǒ.", "Saya mau tiga apel."],
+    "buyAlt": ["给我三个苹果吧。", "Gěi wǒ sān ge píngguǒ ba.", "Tolong beri saya tiga apel."],
+    "want": ["我要", "wǒ yào", "saya mau"],
+    "threeCount": ["三个", "sān ge", "tiga buah"]
+  },
+  "cards": {
+    "one": ["one", "apple", "个 menghitung buah apel dalam percakapan ini."],
+    "two": ["two", "apple", "Untuk jumlah dua sebelum 个, gunakan 两."],
+    "three": ["three", "apple", "三个 berarti tiga buah."],
+    "threeY": ["threeY", "coin", "块 adalah cara sehari-hari menyebut yuan."],
+    "sixY": ["sixY", "coin", "六 dibaca liù."],
+    "nineY": ["nineY", "coin", "九 dibaca jiǔ."]
+  },
+  "activities": [
+    {"key": "quantity", "type": "explore", "title": "Fruit display", "prompt": "Compare one, two and three apples", "cards": ["one", "two", "three"]},
+    {"key": "price", "type": "explore", "title": "Price board", "prompt": "Explore the prices on the board", "cards": ["threeY", "sixY", "nineY"]},
+    {"key": "unit-listening", "type": "listen", "title": "Ask the seller", "prompt": "How much does one apple cost?", "listen": "unit", "cards": ["sixY", "nineY", "threeY"], "answer": 2, "hint": "Dengarkan angka sebelum 块.", "feedback": "三块钱一个 berarti satu apel harganya tiga yuan."},
+    {"key": "buy-three", "type": "arrange", "title": "Make a purchase", "prompt": "Build a request for three apples", "words": ["apple", "want", "threeCount"], "order": [1, 2, 0], "model": "buy", "hint": "Urutannya adalah 我要, jumlah, lalu benda.", "feedback": "三个 muncul sebelum 苹果."},
+    {"key": "total-listening", "type": "listen", "title": "Count the total", "prompt": "Pick the total the seller says", "listen": "total", "cards": ["threeY", "nineY", "sixY"], "answer": 1, "hint": "一共 memperkenalkan jumlah keseluruhan.", "feedback": "Tiga apel dengan harga tiga yuan per buah berjumlah sembilan yuan."},
+    {"key": "unit-or-total", "type": "choice", "title": "Check what the price refers to", "prompt": "Choose the seller's line that states the total for all three", "options": ["unit", "count", "total"], "answer": 2, "hint": "一共 menunjukkan total. 一个 menunjukkan harga satuan.", "feedback": "一共九块 mengacu pada ketiga apel."},
+    {"key": "ask-price", "type": "speak", "title": "At the counter", "prompt": "Ask the seller how much one apple costs", "model": "askAlt", "alternatives": ["ask"], "practice": "scripted", "hint": "Gunakan 多少钱. Sambil menunjuk satu apel, 这个 juga bisa dipakai."},
+    {"key": "order-reply", "type": "dialogue", "title": "Tell the seller the quantity", "prompt": "Tell the seller you want three apples", "line": "count", "options": ["ask", "buy", "total"], "answer": 1, "support": "pinyin", "hint": "Tanggapi 几个 dengan jumlah yang diminta.", "feedback": "三个苹果 menjawab pertanyaan tentang jumlah."},
+    {"key": "apply", "type": "speak", "title": "Make the purchase", "prompt": "Place the order for three apples in your own words", "line": "count", "model": "buyAlt", "alternatives": ["buy"], "support": "optional", "hint": "Sampaikan jumlah tiga apel. Kamu bisa memakai 我要 atau 给我."}
+  ]
+}

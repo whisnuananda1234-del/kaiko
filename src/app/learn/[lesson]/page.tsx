@@ -1,17 +1,18 @@
 import { notFound } from "next/navigation";
-import { catalog } from "@/content/catalog";
+import { loadModule, loadModuleSummaries } from "@/content/lessons";
+import { ModuleGate } from "@/learning/ModuleGate";
 import { Player } from "@/learning/Player";
 
-export function generateStaticParams() {
-  return catalog.map(({ lesson }) => ({ lesson: lesson.id }));
-}
-export default async function LessonPage({
-  params,
-}: {
+export const dynamic = "force-dynamic";
+
+export default async function LessonPage({ params, searchParams }: {
   params: Promise<{ lesson: string }>;
+  searchParams: Promise<{ preview?: string }>;
 }) {
-  const { lesson } = await params;
-  const data = catalog.find((item) => item.lesson.id === lesson);
-  if (!data) notFound();
-  return <Player lesson={data.lesson} stageId={data.stageId} />;
+  const [{ lesson }, { preview }] = await Promise.all([params, searchParams]);
+  const entry = loadModule(lesson);
+  if (!entry) notFound();
+  if (process.env.NODE_ENV === "development" && preview === "1")
+    return <Player key={entry.id} lesson={entry.lesson} stageId={entry.stageId} preview />;
+  return <ModuleGate key={entry.id} lesson={entry.lesson} modules={loadModuleSummaries()} />;
 }

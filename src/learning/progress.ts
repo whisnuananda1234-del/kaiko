@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useSyncExternalStore } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
+import type { ModuleSummary } from "@/content/catalog";
 import { fresh, type Lesson, type LessonProgress } from "./model";
 
 const memory = new Map<string, string>();
@@ -21,7 +22,8 @@ function read(key: string) {
     return null;
   }
 }
-export function useLessonProgress(lesson: Lesson) {
+export function useLessonProgress(lesson: Lesson, preview = false) {
+  const [previewProgress, setPreviewProgress] = useState(fresh);
   const key = "kaiko.lesson.2." + lesson.id;
   const prior = useSyncExternalStore(
     subscribe,
@@ -87,5 +89,55 @@ export function useLessonProgress(lesson: Lesson) {
     }
     window.dispatchEvent(new Event(changed));
   }
-  return [state, save] as const;
+  return preview ? [previewProgress, setPreviewProgress] as const : [state, save] as const;
+}
+
+type SummaryInput = Pick<ModuleSummary, "id" | "activityCount">;
+export type SummaryProgress = Pick<LessonProgress, "cursor" | "finished" | "completed">;
+
+function overview(module: SummaryInput): SummaryProgress {
+  try {
+    const text = read("kaiko.lesson.2." + module.id);
+    const data = JSON.parse(text ?? "null");
+    if (
+      data &&
+      Number.isInteger(data.cursor) && data.cursor >= 0 && data.cursor <= module.activityCount + 1 &&
+      Number.isInteger(data.finished) && data.finished >= Math.max(0, data.cursor - 1) &&
+      data.finished <= module.activityCount && typeof data.completed === "boolean"
+    ) return { cursor: data.cursor, finished: data.finished, completed: data.completed };
+    const prior = JSON.parse(read("kaiko.lesson.1." + module.id) ?? "null");
+    if (!text && module.id === "restaurant" && prior?.completed === true)
+      return { cursor: 0, finished: 0, completed: true };
+  } catch {
+    // The overview remains available when storage or a saved record is invalid.
+  }
+  return { cursor: 0, finished: 0, completed: false };
+}
+
+export function useCurriculumProgress(modules: readonly SummaryInput[]) {
+  const snapshot = useSyncExternalStore(
+    subscribe,
+    () => JSON.stringify(modules.map(overview)),
+    () => "",
+  );
+  return useMemo(() => {
+    const records: SummaryProgress[] = snapshot ? JSON.parse(snapshot) : [];
+    return {
+      ready: !!snapshot,
+      records: modules.map((_, index) => records[index] ?? fresh),
+    };
+  }, [modules, snapshot]);
+}
+
+export function canEnterModule(
+  modules: readonly SummaryInput[],
+  records: readonly SummaryProgress[],
+  index: number,
+) {
+  const progress = records[index];
+  return (
+    records.slice(0, index).every((entry) => entry.completed) ||
+    progress?.completed === true ||
+    (modules[index]?.id === "restaurant" && (progress?.cursor ?? 0) > 0)
+  );
 }

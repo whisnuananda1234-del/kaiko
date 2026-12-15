@@ -1,4 +1,5 @@
 import type { Illustration } from "./model";
+import { ObjectArt } from "./ObjectArt";
 
 export function Bowl({ rice = false }: { rice?: boolean }) {
   return (
@@ -164,8 +165,12 @@ export function Food({ item }: { item: Illustration }) {
             <circle cx="99" cy="71" r="3" />
           </g>
         </>
-      ) : (
+      ) : item === "rice" || item === "noodles" ? (
         <Bowl rice={item === "rice"} />
+      ) : (
+        <g stroke="#59485c" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round">
+          <ObjectArt item={item} />
+        </g>
       )}
     </svg>
   );

@@ -1,0 +1,46 @@
+{
+  "shortTitle": "Help a hotel guest",
+  "objective": "Kenali kebutuhan tamu, cek jumlah dan nomor kamar, lalu sepakati tindakan yang bisa dilakukan.",
+  "outcome": "Kamu dapat mengonfirmasi permintaan tamu dan memberikan tanggapan yang jelas tanpa menjanjikan hal di luar skenario.",
+  "venue": "guest-corridor",
+  "role": "hotel staff member handling a guest request",
+  "partner": "Hotel guest",
+  "intro": "Answer a guest request",
+  "scenario": "A guest in room 305 requests two towels. The staff member confirms the room and quantity, then offers to send them upstairs. Use only fictional details.",
+  "guide": "mingming",
+  "coach": "qingqing",
+  "phrases": {
+    "towel": ["毛巾", "máojīn", "handuk"],
+    "water": ["水", "shuǐ", "air"],
+    "luggage": ["行李", "xíngli", "bagasi"],
+    "two": ["两条毛巾", "liǎng tiáo máojīn", "dua helai handuk"],
+    "one": ["一条毛巾", "yì tiáo máojīn", "sehelai handuk"],
+    "bottle": ["一瓶水", "yì píng shuǐ", "sebotol air"],
+    "ask": ["可以再给我两条毛巾吗？", "Kěyǐ zài gěi wǒ liǎng tiáo máojīn ma?", "Bisa beri saya dua handuk tambahan?"],
+    "roomQ": ["请问，您住几号房？", "Qǐngwèn, nín zhù jǐ hào fáng?", "Permisi, Anda di kamar nomor berapa?"],
+    "roomQAlt": ["请问，您的房间号是多少？", "Qǐngwèn, nín de fángjiānhào shì duōshao?", "Permisi, berapa nomor kamar Anda?"],
+    "room": ["我住三零五号房。", "Wǒ zhù sān líng wǔ hào fáng.", "Saya menginap di kamar 305."],
+    "wrongRoom": ["我住五零三号房。", "Wǒ zhù wǔ líng sān hào fáng.", "Saya menginap di kamar 503."],
+    "send": ["好的，我这就给您送过去。", "Hǎo de, wǒ zhè jiù gěi nín sòng guòqu.", "Baik, segera saya antar ke sana."],
+    "sendAlt": ["没问题，我马上给您送过去。", "Méi wèntí, wǒ mǎshàng gěi nín sòng guòqu.", "Tidak masalah, segera saya antar."],
+    "confirm": ["两条毛巾，对吗？", "Liǎng tiáo máojīn, duì ma?", "Dua handuk, benar?"]
+  },
+  "cards": {
+    "towel": ["towel", "towel", "条 dipakai untuk menghitung handuk."],
+    "bottle": ["bottle", "water", "瓶 menghitung botol."],
+    "luggage": ["luggage", "luggage", "行李 berarti bagasi atau barang bawaan."],
+    "one": ["one", "towel", "一条 berarti sehelai."],
+    "two": ["two", "towel", "两条 berarti dua helai."]
+  },
+  "activities": [
+    {"key": "supplies", "type": "explore", "title": "Guest services", "prompt": "Explore common things guests ask for", "cards": ["towel", "bottle", "luggage"]},
+    {"key": "cart-match", "type": "match", "title": "Read the service labels", "prompt": "Match the supply labels before the guest calls", "cards": ["towel", "bottle", "luggage"], "order": [2, 0, 1], "hint": "水 muncul kembali dari pelajaran restoran. 毛巾 berarti handuk.", "feedback": "Kamu membedakan handuk, air minum, dan bagasi."},
+    {"key": "request-type", "type": "listen", "title": "Hear the request", "prompt": "What and how much does the guest need?", "listen": "ask", "cards": ["one", "bottle", "two"], "answer": 2, "hint": "Perhatikan kata jumlah sebelum 条.", "feedback": "两条毛巾 berarti dua handuk."},
+    {"key": "check-quantity", "type": "choice", "title": "Repeat the request", "prompt": "Confirm the towel quantity before responding", "line": "ask", "options": ["confirm", "room", "send"], "answer": 0, "hint": "Akhiri pengulangan jumlah dengan 对吗？", "feedback": "Tamu bisa mengoreksi jumlah sebelum barang dikirim."},
+    {"key": "ask-room", "type": "speak", "title": "Ask for a room number", "prompt": "Politely ask which room the guest is staying in", "model": "roomQ", "alternatives": ["roomQAlt"], "practice": "scripted", "hint": "几号房 menanyakan nomor kamar. Gunakan 您 untuk tamu."},
+    {"key": "room-number", "type": "choice", "title": "Read back the room number", "prompt": "Choose the exact room number that was given", "line": "room", "options": ["wrongRoom", "room", "roomQ"], "answer": 1, "hint": "Perhatikan urutan 三、零、五.", "feedback": "三零五 adalah 305."},
+    {"key": "choose-supply", "type": "object", "title": "Prepare the supply cart", "prompt": "Select the towels to put on the supply cart", "cards": ["towel", "bottle", "luggage"], "answer": 0, "hint": "Pilih barang yang benar-benar diminta.", "feedback": "毛巾 cocok dengan permintaan tamu."},
+    {"key": "offer-help", "type": "dialogue", "title": "Respond to the guest", "prompt": "Say you will send the items over right away", "line": "ask", "detail": "Service note · room 305 · two towels", "options": ["room", "confirm", "send"], "answer": 2, "support": "pinyin", "hint": "这就 menyatakan tindakan yang akan dilakukan segera.", "feedback": "送过去 menjelaskan barang akan diantar ke tamu."},
+    {"key": "apply", "type": "speak", "title": "Confirm the next action", "prompt": "Offer to send the towels over right away", "line": "ask", "detail": "Service note · room 305 · two towels", "model": "send", "alternatives": ["sendAlt"], "support": "optional", "hint": "Kamu dapat memakai 这就 atau 马上 bersama 送过去."}
+  ]
+}

@@ -6,8 +6,14 @@ export function matchesText(text: string, target: Phrase) {
       .normalize("NFD")
       .toLowerCase()
       .replace(/[\p{M}\p{P}\s]/gu, "");
+  const unframe = (text: string) => {
+    const core = text
+      .replace(/^(请问|不好意思|您好|qingwen|buhaoyisi|ninhao)/u, "")
+      .replace(/(谢谢您|谢谢|多谢|xiexienin|xiexie|duoxie)$/u, "");
+    return core || text;
+  };
   return [target.zh, target.py].some(
-    (value) => normalize(value) === normalize(text),
+    (value) => unframe(normalize(value)) === unframe(normalize(text)),
   );
 }
 

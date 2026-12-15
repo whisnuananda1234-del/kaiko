@@ -1,0 +1,44 @@
+{
+  "shortTitle": "Meet a new friend",
+  "objective": "Sapa teman baru, sebutkan namamu, lalu tanyakan namanya dalam obrolan singkat.",
+  "outcome": "Kamu sudah bisa menyapa, bertukar nama, dan menutup perkenalan dengan ramah.",
+  "venue": "courtyard",
+  "role": "new club member",
+  "partner": "New friend",
+  "intro": "Meet at the club",
+  "scenario": "Two adults meet at a neighborhood language club. They greet each other, exchange fictional first names and say goodbye. Keep the exchange casual and avoid asking for personal contact details.",
+  "guide": "qingqing",
+  "coach": "mingming",
+  "phrases": {
+    "hello": ["你好！", "Nǐ hǎo!", "Halo!"],
+    "bye": ["再见！", "Zàijiàn!", "Sampai jumpa!"],
+    "thanks": ["谢谢！", "Xièxie!", "Terima kasih!"],
+    "ask": ["你叫什么名字？", "Nǐ jiào shénme míngzi?", "Siapa namamu?"],
+    "name": ["我叫小雨。", "Wǒ jiào Xiǎoyǔ.", "Namaku Xiaoyu."],
+    "nameAlt": ["我是小雨。", "Wǒ shì Xiǎoyǔ.", "Aku Xiaoyu."],
+    "friend": ["我叫小林。", "Wǒ jiào Xiǎolín.", "Namaku Xiaolin."],
+    "askBack": ["你呢？", "Nǐ ne?", "Kalau kamu?"],
+    "nice": ["很高兴认识你！", "Hěn gāoxìng rènshi nǐ!", "Senang berkenalan denganmu!"],
+    "also": ["我也很高兴认识你。", "Wǒ yě hěn gāoxìng rènshi nǐ.", "Aku juga senang berkenalan denganmu."],
+    "see": ["下次见！", "Xià cì jiàn!", "Sampai ketemu lain kali!"],
+    "i": ["我", "wǒ", "aku"],
+    "called": ["叫", "jiào", "bernama"],
+    "xiaoyu": ["小雨", "Xiǎoyǔ", "Xiaoyu"]
+  },
+  "cards": {
+    "hello": ["hello", "person", "Gunakan 你好 saat memulai perkenalan."],
+    "name": ["name", "name-card", "叫 diikuti nama. 小雨 adalah nama latihan."],
+    "bye": ["bye", "clock", "再见 dipakai saat berpisah."]
+  },
+  "activities": [
+    {"key": "meet", "type": "explore", "title": "Club entrance", "prompt": "Explore three moments in a first meeting", "cards": ["hello", "name", "bye"]},
+    {"key": "greeting", "type": "choice", "title": "First hello", "prompt": "Choose an opening greeting", "line": "hello", "options": ["bye", "hello", "thanks"], "answer": 1, "hint": "Pilih sapaan yang dipakai saat baru bertemu.", "feedback": "你好 membuka percakapan."},
+    {"key": "listen-name", "type": "listen", "title": "Your partner speaks", "prompt": "What is the speaker doing?", "listen": "name", "cards": ["bye", "name", "hello"], "answer": 1, "hint": "Dengarkan kata 叫 sebelum nama orang.", "feedback": "我叫小雨 berarti pembicara menyebut namanya."},
+    {"key": "meeting-cues", "type": "match", "title": "Three club moments", "prompt": "Match the scene cues to the words you heard", "cards": ["hello", "name", "bye"], "order": [1, 2, 0], "hint": "Tanda nama mengingatkanmu untuk menyebut nama. Lihat jam untuk saat berpisah.", "feedback": "Kamu bisa membedakan sapaan, perkenalan, dan salam perpisahan."},
+    {"key": "build-name", "type": "arrange", "title": "Your name badge", "prompt": "Build an introduction for Xiaoyu", "words": ["xiaoyu", "i", "called"], "order": [1, 2, 0], "model": "name", "hint": "Mulai dengan 我, lalu kata kerja 叫.", "feedback": "我叫 + nama adalah pola perkenalan yang umum."},
+    {"key": "return-question", "type": "choice", "title": "Keep talking", "prompt": "Ask the same question back", "line": "friend", "options": ["thanks", "askBack", "bye"], "answer": 1, "hint": "呢 bisa mengembalikan pertanyaan yang sama.", "feedback": "你呢？ menjaga obrolan tetap berjalan."},
+    {"key": "say-name", "type": "speak", "title": "Introduce yourself", "prompt": "Say that your name is Xiaoyu", "line": "ask", "model": "name", "alternatives": ["nameAlt"], "practice": "scripted", "hint": "Pakai nama latihan 小雨. Kamu bisa mulai dengan 我叫 atau 我是."},
+    {"key": "reply", "type": "dialogue", "title": "A new friend", "prompt": "Respond warmly to the introduction", "line": "nice", "options": ["bye", "also", "ask"], "answer": 1, "support": "pinyin", "hint": "Gunakan 也 untuk membalas bahwa kamu juga senang.", "feedback": "也 membuat jawabanmu terdengar alami."},
+    {"key": "part", "type": "speak", "title": "Before you leave", "prompt": "Close the conversation with a friendly goodbye", "model": "see", "alternatives": ["bye"], "support": "optional", "hint": "Kamu bisa mengatakan 再见 atau menyebut pertemuan berikutnya."}
+  ]
+}

@@ -175,17 +175,20 @@ function Browse({
 function Speaking({
   task,
   review,
+  last,
   ...props
-}: StepProps & { task: Extract<Task, { type: "speak" }>; review: boolean }) {
+}: StepProps & { task: Extract<Task, { type: "speak" }>; review: boolean; last: boolean }) {
   const [done, finish] = useState(false);
   const [busy, lock] = useState(false);
   const help = useAssistance(props.stage);
-  const guide = props.lesson.assignment.guide;
+  const guide = props.lesson.assignment[props.stage.companion ?? "guide"];
   return (
     <Layout
       setting={<Situation {...props} />}
       action={
-        (done || review) && !busy ? <Next onClick={() => props.next()} /> : null
+        (done || review) && !busy ? (
+          <Next onClick={() => props.next()}>{last ? "See results" : "Continue"}</Next>
+        ) : null
       }
     >
       <h1>{task.prompt}</h1>
@@ -206,6 +209,7 @@ function Speaking({
       {!done && (
         <VoicePractice
           target={task.target}
+          alternatives={task.alternatives}
           onDone={() => finish(true)}
           onBusy={lock}
         />
@@ -299,6 +303,7 @@ function Challenge({
     </Next>
   );
   const state = wrong ? "wrong" : solved ? "solved" : undefined;
+  const illustrated = ex.type === "listen" || ex.type === "object";
   return (
     <Layout
       setting={
@@ -418,9 +423,10 @@ function Challenge({
         </>
       ) : (
         <div
-          className={ex.type === "listen" ? "illustrated-options" : "pick-set"}
+          className={illustrated ? "illustrated-options" : ex.type === "map" ? "pick-set street-map" : "pick-set"}
           data-state={state}
         >
+          {ex.type === "map" && <MapRoads />}
           {ex.choices.map((choice, i) => (
             <button
               key={i}
@@ -428,7 +434,7 @@ function Challenge({
               aria-pressed={answer[0] === i}
               onClick={() => pick([i])}
             >
-              {ex.type === "listen" && "image" in choice ? (
+              {illustrated && "image" in choice ? (
                 <>
                   <Food item={choice.image} />
                   <b lang="id">{choice.id}</b>
@@ -497,11 +503,15 @@ function Challenge({
 export function Player({
   lesson,
   stageId,
+  preview,
+  nextModule,
 }: {
   lesson: Lesson;
   stageId: StageId;
+  preview?: boolean;
+  nextModule?: string;
 }) {
-  const [progress, save] = useLessonProgress(lesson);
+  const [progress, save] = useLessonProgress(lesson, preview);
   const { cursor, results, selections, finished } = progress;
   const count = lesson.activities.length;
   const step = lesson.activities[cursor - 1];
@@ -550,11 +560,11 @@ export function Player({
     review: finished >= cursor,
   };
   return (
-    <LessonSession lesson={lesson} progress={progress}>
+    <LessonSession lesson={lesson} progress={progress} preview={preview}>
       {(mode, enabled) => (
         <div className="player" data-stage={stageId}>
           <header>
-            <Link href="/" aria-label="Exit to dashboard">
+            <Link href={preview ? "/dev/curriculum" : "/"} aria-label={preview ? "Exit to curriculum preview" : "Exit to dashboard"}>
               <X size={24} />
             </Link>
             <progress
@@ -590,7 +600,7 @@ export function Player({
                       items={{}}
                     />
                   }
-                  action={<Next onClick={() => next()}>Enter restaurant</Next>}
+                  action={<Next onClick={() => next()}>{lesson.venue ? "Start scenario" : "Enter restaurant"}</Next>}
                 >
                   <h1 className="visit-title">{lesson.title}</h1>
                   <div className="study-meta">
@@ -614,8 +624,8 @@ export function Player({
                     </div>
                   }
                   action={
-                    <Link className="lesson-primary" href="/">
-                      Back to dashboard <ArrowRight size={20} />
+                    <Link className="lesson-primary" href={preview ? "/dev/curriculum" : "/"}>
+                      {preview ? "Back to preview" : "Back to dashboard"} <ArrowRight size={20} />
                     </Link>
                   }
                 >
@@ -638,6 +648,11 @@ export function Player({
                   <p>
                     {scores.length} challenges solved · Pronunciation excluded
                   </p>
+                  {!preview && nextModule && (
+                    <Link className="ask" href={"/learn/" + nextModule}>
+                      Continue to the next module <ArrowRight size={18} />
+                    </Link>
+                  )}
                   <button
                     className="ask"
                     onClick={() => save({ ...fresh, completed: true })}
@@ -682,7 +697,7 @@ export function Player({
                   }}
                 />
               ) : task.type === "speak" ? (
-                <Speaking {...props} task={task} />
+                <Speaking {...props} task={task} last={cursor === count} />
               ) : (
                 <Challenge
                   {...props}
@@ -790,5 +805,18 @@ function Exchange({
         )
       )}
     </Layout>
+  );
+}
+
+function MapRoads() {
+  return (
+    <svg viewBox="0 0 420 216" preserveAspectRatio="none" aria-hidden="true">
+      <rect width="420" height="216" fill="#e7e4cc" />
+      <path d="M21 37h103v44H21zm273 0h106v44H294zM22 153h100v43H22zm273 0h105v43H295z" fill="#bccea1" />
+      <path d="M0 112h420M210 0v216" fill="none" stroke="#fff9ec" strokeWidth="49" />
+      <path d="M0 112h420M210 0v216" fill="none" stroke="#ad9d9a" strokeDasharray="11 8" strokeWidth="2" />
+      <path d="M210 159v15m0-15-7 7m7-7 7 7" stroke="#694658" strokeWidth="3" fill="none" />
+      <text x="210" y="195" textAnchor="middle" fill="#524452" fontSize="15">START</text>
+    </svg>
   );
 }

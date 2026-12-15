@@ -13,8 +13,10 @@ export type Assignment = {
   coach: PengyouId;
   celebration: PengyouId;
 };
-export type Phrase = { zh: string; py: string; id: string; audio?: string };
-export type Illustration =
+export type Phrase = {
+  zh: string; py: string; id: string; audio?: string; preferAudio?: boolean;
+};
+export type FoodIllustration =
   | "rice"
   | "noodles"
   | "water"
@@ -25,6 +27,16 @@ export type Illustration =
   | "mild"
   | "plain"
   | "bill";
+export type ObjectIllustration =
+  | "person" | "name-card" | "clock" | "phone" | "calendar"
+  | "coin" | "apple" | "book" | "bag" | "shirt"
+  | "station" | "library" | "shop" | "bus" | "ticket"
+  | "key" | "passport" | "towel" | "luggage" | "lift";
+export type Illustration = FoodIllustration | ObjectIllustration;
+export type Venue =
+  | "courtyard" | "produce-stall" | "park" | "street"
+  | "cafe-counter" | "hotel-desk" | "guest-corridor"
+  | "clothing-stall" | "transit";
 export type Vocabulary = Phrase & {
   image: Illustration;
   tip: string;
@@ -44,11 +56,13 @@ export type Exercise = Prompt &
   (
     | ((
         | { type: "choice" }
+        | { type: "map" }
         | { type: "blank"; sentence: Phrase; solution: Phrase }
         | { type: "dialogue" }
       ) &
         Options)
     | { type: "listen"; sound: Phrase; choices: Vocabulary[]; answer: number }
+    | { type: "object"; choices: Vocabulary[]; answer: number }
     | { type: "match"; pairs: Vocabulary[]; order: number[] }
     | ({ type: "arrange" } & SentencePattern)
   );
@@ -62,7 +76,7 @@ export type Task =
       items: Vocabulary[];
       confirm: string;
     }
-  | { type: "speak"; prompt: string; target: Phrase; tip: string };
+  | { type: "speak"; prompt: string; target: Phrase; alternatives?: Phrase[]; assess?: boolean; tip: string };
 export type Stage = {
   title: string;
   scene: SceneName;
@@ -71,6 +85,7 @@ export type Stage = {
   support?: "full" | "pinyin" | "optional";
   companion?: keyof Assignment;
   tutor?: keyof Assignment;
+  detail?: string;
 };
 export type Activity = Stage &
   (Task | { type: "branch"; slot: string; variants: Task[] });
@@ -87,6 +102,8 @@ export type Lesson = {
   intro: Stage;
   partner: string;
   sharedOrder: Vocabulary[];
+  venue?: Venue;
+  scenario?: { description: string; role: string; vocabulary: Vocabulary[] };
   messages: {
     correct: string;
     retry: string;

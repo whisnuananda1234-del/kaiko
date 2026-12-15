@@ -4,6 +4,7 @@ import { Pengyou } from "@/components/Pengyou";
 import { profiles, type PengyouId, type Pose } from "@/pengyou/profiles";
 import type { Stage, Phrase, Vocabulary, Lesson } from "./model";
 import { Scene } from "./Scene";
+import { WorldScene } from "./WorldScene";
 import { AudioButton } from "./AudioButton";
 
 export function companion(id: PengyouId) {
@@ -92,7 +93,11 @@ export function Situation({
   const profile = companion(lesson.assignment[stage.companion ?? "guide"]);
   return (
     <div className="setting">
-      <Scene guide={profile} name={stage.scene} items={items} />
+      {lesson.venue ? (
+        <WorldScene guide={profile} venue={lesson.venue} items={items} />
+      ) : (
+        <Scene guide={profile} name={stage.scene} items={items} />
+      )}
       {stage.line && (
         <div className="server-line">
           <div>
@@ -112,7 +117,8 @@ export function Situation({
           />
         </div>
       )}
-      {stage.scene === "bill" && (
+      {stage.detail && <p className="venue-note">{stage.detail}</p>}
+      {!lesson.venue && stage.scene === "bill" && (
         <Receipt
           items={[
             ...lesson.sharedOrder,

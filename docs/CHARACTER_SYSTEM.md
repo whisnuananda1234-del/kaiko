@@ -56,3 +56,7 @@ The [sample](../src/content/restaurant.ts) configures Qing Qing for guidance, Mi
 Pose keys support happy, thinking, encourage, confused, celebrate and listen alongside welcome and retry. Keep the supplied artwork as the fallback until approved expressions arrive. The speech clips demonstrate Mandarin and do not represent approved Pengyou voices.
 
 In Step 7, live hints use the current scene companion. Ping Ping provides guidance for the closing thank-you through a lesson-level tutor override. The server uses the configured ID, name, identity and confirmed trait. Generated examples remain unreviewed. No class, named voice or new personality is assigned.
+
+## Step 8 curriculum
+
+The [new module files](../data/curriculum) configure a guide and coach. The lesson player uses the existing companions in introductions, contextual hints, speech preparation and exercise feedback. Ping Ping appears at completion. Scenario conversation partners remain roles such as friend, clerk, customer or guest. These placements are temporary lesson configuration and do not assign a class, official personality, philosophy or voice.

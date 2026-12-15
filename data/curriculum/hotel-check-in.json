@@ -1,0 +1,52 @@
+{
+  "shortTitle": "Check in at a hotel",
+  "objective": "Konfirmasi reservasi atas nama latihan, pahami nomor kamar dan lokasi lift, lalu ambil kartu kamar.",
+  "outcome": "Kamu sudah mengonfirmasi reservasi dan bisa mencari kamar berdasarkan informasi resepsionis.",
+  "venue": "hotel-desk",
+  "role": "guest checking in with a fictional booking",
+  "partner": "Receptionist",
+  "intro": "Check in at reception",
+  "scenario": "A guest checks in under the fictional name Xiaoyu. The booking is for two nights. Reception gives room 305 on floor three. The elevator is on the right. Do not request actual passport data.",
+  "guide": "qingqing",
+  "coach": "mingming",
+  "phrases": {
+    "booking": ["预订", "yùdìng", "reservasi"],
+    "passport": ["护照", "hùzhào", "paspor"],
+    "key": ["房卡", "fángkǎ", "kartu kamar"],
+    "lift": ["电梯", "diàntī", "lift"],
+    "room": ["三零五号房", "sān líng wǔ hào fáng", "kamar 305"],
+    "otherRoom": ["五零三号房", "wǔ líng sān hào fáng", "kamar 503"],
+    "floor": ["三楼", "sān lóu", "lantai tiga"],
+    "stays": ["两晚", "liǎng wǎn", "dua malam"],
+    "askBooking": ["您有预订吗？", "Nín yǒu yùdìng ma?", "Apakah Anda punya reservasi?"],
+    "sayBooking": ["我有预订。", "Wǒ yǒu yùdìng.", "Saya punya reservasi."],
+    "sayBookingAlt": ["我已经预订了。", "Wǒ yǐjīng yùdìng le.", "Saya sudah memesan."],
+    "bookingName": ["预订用的是小雨的名字。", "Yùdìng yòng de shì Xiǎoyǔ de míngzi.", "Reservasinya atas nama Xiaoyu."],
+    "askName": ["请问，您用什么名字订的？", "Qǐngwèn, nín yòng shénme míngzi dìng de?", "Permisi, reservasinya atas nama siapa?"],
+    "roomLine": ["您的房间在三楼，三零五号房。", "Nín de fángjiān zài sān lóu, sān líng wǔ hào fáng.", "Kamar Anda di lantai tiga, kamar 305."],
+    "liftLine": ["电梯在右边。", "Diàntī zài yòubian.", "Lift ada di kanan."],
+    "askLift": ["请问，电梯在哪儿？", "Qǐngwèn, diàntī zài nǎr?", "Permisi, lift di mana?"],
+    "askLiftAlt": ["请问，电梯怎么走？", "Qǐngwèn, diàntī zěnme zǒu?", "Permisi, bagaimana cara menuju lift?"],
+    "requestKey": ["这是您的房卡。", "Zhè shì nín de fángkǎ.", "Ini kartu kamar Anda."]
+  },
+  "cards": {
+    "booking": ["booking", "calendar", "预订 dapat digunakan untuk kamar atau tiket."],
+    "passport": ["passport", "passport", "护照 berarti paspor. Gunakan data rekaan untuk latihan."],
+    "key": ["key", "key", "房卡 berarti kartu kamar."],
+    "room": ["room", "key", "Nomor kamar 305 dibaca angka per angka."],
+    "otherRoom": ["otherRoom", "key", "五零三 adalah 503."],
+    "floor": ["floor", "lift", "楼 menyatakan lantai gedung."],
+    "lift": ["lift", "lift", "电梯 berarti lift."]
+  },
+  "activities": [
+    {"key": "front-desks", "type": "explore", "title": "At reception", "prompt": "Identify the documents and room card", "cards": ["booking", "passport", "key"]},
+    {"key": "desk-map", "type": "match", "title": "Find what you need", "prompt": "Match the booking, passport, and room card", "cards": ["booking", "passport", "key"], "order": [1, 2, 0], "hint": "房 berarti kamar. 卡 berarti kartu.", "feedback": "房卡 adalah kartu untuk masuk kamar."},
+    {"key": "has-reservation", "type": "speak", "title": "Start checking in", "prompt": "Say that you have a reservation", "line": "askBooking", "model": "sayBooking", "alternatives": ["sayBookingAlt"], "practice": "scripted", "hint": "有预订 menyatakan bahwa reservasi sudah ada."},
+    {"key": "name", "type": "dialogue", "title": "Confirm the booking name", "prompt": "Confirm the booking is under Xiaoyu", "line": "askName", "detail": "Training booking · Xiaoyu · two nights", "options": ["sayBooking", "bookingName", "liftLine"], "answer": 1, "hint": "Sebut nama latihan 小雨 dengan 名字.", "feedback": "Kamu memberi nama yang diperlukan untuk mencari reservasi."},
+    {"key": "stay-duration", "type": "choice", "title": "Check the length of stay", "prompt": "Read the booking card and select the number of nights", "detail": "Training booking · Xiaoyu · two nights", "options": ["floor", "room", "stays"], "answer": 2, "hint": "晚 berarti malam dalam konteks durasi menginap.", "feedback": "两晚 adalah dua malam, bukan nomor kamar atau lantai."},
+    {"key": "listen-room", "type": "listen", "title": "Room details", "prompt": "Select the room number you hear", "listen": "roomLine", "cards": ["otherRoom", "floor", "room"], "answer": 2, "hint": "Dengarkan angka sebelum 号房, bukan angka sebelum 楼.", "feedback": "三零五号房 adalah kamar 305. 三楼 adalah lantainya."},
+    {"key": "confirm-card", "type": "choice", "title": "Collect the room card", "prompt": "Choose the item the receptionist hands over", "line": "requestKey", "detail": "Booking confirmed · room 305 · floor 3", "options": ["passport", "lift", "key"], "answer": 2, "hint": "房卡 digunakan untuk masuk kamar.", "feedback": "房卡 adalah kartu kamar, bukan paspor."},
+    {"key": "find-lift", "type": "choice", "title": "Find the way upstairs", "prompt": "Choose the phrase that locates the lift", "options": ["liftLine", "bookingName", "roomLine"], "answer": 0, "support": "pinyin", "hint": "Cari 电梯 dan kata arah.", "feedback": "在右边 menunjukkan bahwa lift di sebelah kanan."},
+    {"key": "apply", "type": "speak", "title": "Leave the front desk", "prompt": "Politely ask where the elevator is", "detail": "Room 305 · take the elevator to floor 3", "model": "askLift", "alternatives": ["askLiftAlt"], "support": "optional", "hint": "Mulai dengan 请问 dan gunakan 电梯 untuk menyebut lift."}
+  ]
+}

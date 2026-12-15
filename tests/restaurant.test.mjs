@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { registerHooks } from "node:module";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import ts from "typescript";
 
 // Run the same server modules as the Next route, with no build or provider network.
@@ -286,6 +286,97 @@ test("Mandarin transcription receives no answer prompt, raw transcript retained,
   assert.equal(free.reply.assessment, undefined);
   assert.equal(calls.length, n + 5);
 });
+const { stages } = await import("../src/content/catalog.ts");
+const { loadCurriculumCatalog, loadModule, loadModuleSummaries } = await import("../src/content/lessons.ts");
+const { matchesText } = await import("../src/learning/speech.ts");
+const { evaluate, emptyResult, resolveTask, validate } = await import("../src/learning/model.ts");
+const { canEnterModule } = await import("../src/learning/progress.ts");
+
+test("all five stages and ten module prerequisites are ordered and resumable", () => {
+  const summaries = loadModuleSummaries();
+  assert.equal(summaries.length, 10);
+  assert.deepEqual(stages.map(({ id }) => summaries.filter(({ stageId }) => stageId === id).length), [2, 2, 2, 2, 2]);
+  const progress = summaries.map(() => ({ cursor: 0, finished: 0, completed: false }));
+  for (const [i, module] of summaries.entries()) {
+    assert.equal(module.prerequisite, summaries[i - 1]?.id);
+    assert.ok(canEnterModule(summaries, progress, i));
+    if (i < 9) assert.equal(canEnterModule(summaries, progress, i + 1), false);
+    progress[i].completed = true;
+  }
+  const resumed = progress.map(() => ({ cursor: 0, finished: 0, completed: false }));
+  resumed[4].cursor = 4;
+  assert.ok(canEnterModule(summaries, resumed, 4));
+  assert.equal(canEnterModule(summaries, resumed, 5), false);
+});
+
+for (const entry of loadCurriculumCatalog()) {
+  test(`Module ${entry.number} ${entry.title} has valid activities and a bounded mocked AI turn`, async () => {
+    const { lesson } = loadModule(entry.id);
+    assert.equal(lesson.review, "Pending teacher validation");
+    assert.ok(lesson.objective.trim());
+    assert.equal(lesson.activities.length, entry.id === "restaurant" ? 16 : 9);
+    const picks = {};
+    let liveExchange;
+    let flexible = 0;
+    for (const [index, beat] of lesson.activities.entries()) {
+      const task = resolveTask(beat, picks);
+      assert.ok(task.prompt.trim());
+      if (beat.type === "branch") assert.ok(beat.variants.length > 1);
+      if (task.type === "dialogue" || task.type === "speak") {
+        flexible++;
+        if (task.type === "speak") {
+          assert.ok(matchesText(task.target.py, task.target));
+          for (const variant of task.alternatives ?? []) {
+            assert.ok(matchesText(variant.zh + "，谢谢！", variant));
+            if (!/^(请问|不好意思|您好)/u.test(variant.zh))
+              assert.ok(matchesText("请问，" + variant.zh, variant));
+          }
+        }
+        liveExchange = { action: "turn", module: entry.id, stage: index + 1, selections: { ...picks }, history: [],
+          text: task.type === "speak" ? (task.alternatives?.[0] ?? task.target).zh : task.choices[task.answer].zh };
+      }
+      if (task.type === "match") {
+        assert.deepEqual([...task.order].sort(), task.pairs.map((_, i) => i));
+        const result = task.pairs.reduce((score, _, i) => evaluate(task, score, [i, i]), emptyResult);
+        assert.equal(result.solved, true);
+        assert.equal(validate(task, [0, 1]), false);
+      } else if (task.type === "arrange") {
+        assert.equal(validate(task, task.order), true);
+        assert.equal(validate(task, []), false);
+      } else if ("choices" in task) {
+        assert.ok(task.choices[task.answer]);
+        assert.equal(validate(task, [task.answer]), true);
+        assert.equal(validate(task, [(task.answer + 1) % task.choices.length]), false);
+      }
+      if (task.type === "select") picks[task.slot] = 0;
+      assert.ok(context({ module: entry.id, stage: index + 1, selections: Object.fromEntries(
+        Object.entries(picks).filter(([key]) => task.type !== "select" || key !== task.slot)
+      ), history: [] }, 2).objective);
+    }
+    assert.ok(flexible / lesson.activities.length >= 0.30 && flexible / lesson.activities.length <= 0.34);
+    const assets = (item) => {
+      if (item === null || typeof item !== "object") return;
+      if (typeof item.zh === "string") {
+        assert.ok(item.py.trim() && item.id.trim());
+        if (item.audio) assert.ok(existsSync("public" + decodeURIComponent(item.audio)), item.audio);
+      }
+      Object.values(item).forEach(assets);
+    };
+    assets(lesson);
+    assert.ok(liveExchange);
+    const result = await post(liveExchange);
+    assert.equal(result.status, 200);
+    const { reply } = await result.json();
+    assert.equal(reply.said, liveExchange.text);
+    assert.equal(reply.assessment, undefined);
+    const { scene } = JSON.parse(JSON.parse(calls.at(-1).body).input);
+    assert.equal(scene.module.id, entry.id);
+    assert.equal(scene.curriculumStage, stages[entry.stageId - 1].title);
+    assert.equal(scene.partnerRole, lesson.partner);
+    assert.ok(scene.expectedOutcome);
+  });
+}
+
 test("assessment outage, unclear speech, invalid schema, provider failure and no SDK auto-retry", async () => {
   assessError = true;
   assert.equal(

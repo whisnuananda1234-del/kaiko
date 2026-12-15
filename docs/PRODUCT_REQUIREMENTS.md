@@ -46,3 +46,7 @@ See [the restaurant visit](LEARNING_MODULE.md) for the acceptance journey, versi
 ## Step 7 · Optional live restaurant practice
 
 Preserve all sixteen activities and the default mock experience. In the protected prototype, support five spoken or typed exchanges, contextual Pengyou hints and adjustable Mandarin playback. Keep transcription separate from scripted pronunciation feedback. Withhold tone scores. See [AI architecture](AI_ARCHITECTURE.md) for limits, test coverage and outstanding validation.
+
+## Step 8 · Version 1 curriculum
+
+The [curriculum](CURRICULUM.md) includes two modules in each of five stages, with the established restaurant visit in Stage 3. Keep the existing dashboard and navigation, and use the centralized stage theme on the path and in every module. Store completion, review and resume state in the browser. Development preview sessions allow inspection without changing learner progress. All content, visuals and teaching audio remain subject to professional validation before release.

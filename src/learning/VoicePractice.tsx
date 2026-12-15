@@ -8,11 +8,13 @@ type Phase =
 const limit = 25;
 export function VoicePractice({
   target,
+  alternatives,
   onDone,
   send,
   onBusy,
 }: {
   target?: Phrase;
+  alternatives?: Phrase[];
   send?: (input: Blob | string, signal: AbortSignal) => Promise<void>;
   onDone: () => void;
   onBusy: (value: boolean) => void;
@@ -252,10 +254,10 @@ export function VoicePractice({
               void submit();
               return;
             }
-            if (target && matchesText(text, target)) {
+            if (target && [target, ...(alternatives ?? [])].some((phrase) => matchesText(text, phrase))) {
               reset("done");
               onDone();
-            } else message("Try again. Match the words in the example above.");
+            } else message("Try again. Use the key details from the example or hint.");
           }}
         >
           <label>

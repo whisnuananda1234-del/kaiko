@@ -2,8 +2,9 @@ import OpenAI from "openai";
 import { allowed, check, configuration, Problem } from "@/server/ai/config";
 import {
   context,
-  canSpeak,
+  speechSource,
   remember,
+  requestedModule,
   line,
   object,
 } from "@/server/ai/context/restaurant";
@@ -68,14 +69,17 @@ export async function POST(req: Request) {
   const signal = AbortSignal.any([req.signal, AbortSignal.timeout(c.timeout)]);
   try {
     const { data, raw } = await body(req);
-    const keys = (list: string[]) =>
+    const keys = (fields: string[]) => {
+      const list = Object.hasOwn(data, "module") ? [...fields, "module"] : fields;
       check(
         Object.keys(data).length === list.length &&
           list.every((k) => Object.hasOwn(data, k)),
       );
+    };
     const { action } = data;
     if (action === "unlock") {
       keys(["action"]);
+      requestedModule(data);
       return json({ usage: meter.stats });
     }
     const id = req.headers.get("x-request-id");
@@ -84,11 +88,12 @@ export async function POST(req: Request) {
       keys(["action", "text", "role"]);
       check(
         line(data.text, 90) &&
-          canSpeak(data.text) &&
           (data.role === "study" || data.role === "waiter"),
       );
+      const source = speechSource(requestedModule(data).lesson, data.text);
+      check(source);
       finish = meter.begin(id, raw);
-      const bytes = await synthesize(c, meter, data.text, data.role, signal);
+      const bytes = await synthesize(c, meter, data.text, data.role, source === "fixed", signal);
       return new Response(bytes, {
         headers: {
           ...headers,
@@ -138,8 +143,8 @@ export async function POST(req: Request) {
     const result = feedback.value;
     const pronunciation =
       assessment.status === "fulfilled" ? assessment.value : undefined;
-    if (result.waiter) remember(result.waiter.zh);
-    if (result.suggestion) remember(result.suggestion.zh);
+    if (result.waiter) remember(scene.module.id, result.waiter.zh);
+    if (result.suggestion) remember(scene.module.id, result.suggestion.zh);
     const reply: Reply = {
       ...result,
       said,
