@@ -1,21 +1,20 @@
 import { useState, type ReactNode } from "react";
 import { Captions, Languages, Volume2 } from "lucide-react";
 import { Pengyou } from "@/components/Pengyou";
-import { profiles, type PengyouId, type Pose } from "@/pengyou/profiles";
+import { profileFor, type PengyouId } from "@/pengyou/profiles";
+import type { Pose } from "@/pengyou/assets";
+import { scenarioPartner, venuePose } from "@/pengyou/casting";
 import type { Stage, Phrase, Vocabulary, Lesson } from "./model";
 import { Scene } from "./Scene";
 import { WorldScene } from "./WorldScene";
 import { AudioButton } from "./AudioButton";
 
-export function companion(id: PengyouId) {
-  const value = profiles.find((p) => p.id === id);
-  if (!value) throw new Error("Unknown companion " + id);
-  return value;
-}
+export const companion = profileFor;
+
 export function Guide({
   id,
   children,
-  pose = "encourage",
+  pose = "encouraging",
 }: {
   id: PengyouId;
   children: ReactNode;
@@ -24,7 +23,7 @@ export function Guide({
   const profile = companion(id);
   return (
     <div className="guide-note">
-      <Pengyou scene compact decorative profile={profile} pose={pose} />
+      <Pengyou key={pose} compact decorative profile={profile} pose={pose} />
       <div>
         <b>{profile.name}</b>
         <p lang="id">{children}</p>
@@ -81,6 +80,8 @@ export function Situation({
   assistance,
   autoPlay,
   mute,
+  guidePose,
+  listening,
 }: {
   stage: Stage;
   lesson: Lesson;
@@ -88,20 +89,34 @@ export function Situation({
   children?: ReactNode;
   autoPlay?: boolean;
   mute?: boolean;
+  guidePose?: Pose;
+  listening?: boolean;
   assistance?: ReturnType<typeof useAssistance>;
 }) {
-  const profile = companion(lesson.assignment[stage.companion ?? "guide"]);
+  const fellowDiner = !lesson.venue && listening;
+  const guideRole = listening ? "guide" : stage.companion ?? "guide";
+  const guide = companion(lesson.assignment[guideRole]);
+  const tutorId = lesson.assignment[stage.tutor ?? guideRole];
+  const contextPose = venuePose(lesson.venue);
+  const partner = fellowDiner ? companion(lesson.assignment.coach) : scenarioPartner(lesson.assignment);
+  const showPartner = (stage.line || listening) && partner.id !== tutorId;
+  const venueRole = contextPose === "hospitality" || contextPose === "restaurant";
+  const partnerPose: Pose = mute ? "listening" : venueRole ? contextPose : "speaking";
+  const cast = {
+    guide: { profile: guide, pose: guidePose ?? contextPose },
+    partner: showPartner ? { profile: partner, pose: partnerPose } : undefined,
+  };
   return (
     <div className="setting">
       {lesson.venue ? (
-        <WorldScene guide={profile} venue={lesson.venue} items={items} />
+        <WorldScene cast={cast} venue={lesson.venue} items={items} />
       ) : (
-        <Scene guide={profile} name={stage.scene} items={items} />
+        <Scene cast={cast} name={stage.scene} items={items} />
       )}
       {stage.line && (
         <div className="server-line">
           <div>
-            <b>{lesson.partner}</b>
+            <b>{lesson.partner}{showPartner && <span className="partner-name"> · {partner.name}</span>}</b>
             <Mandarin
               phrase={stage.line}
               reading={assistance?.reading}

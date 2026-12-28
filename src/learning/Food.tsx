@@ -1,5 +1,7 @@
 import type { Illustration } from "./model";
 import { ObjectArt } from "./ObjectArt";
+import { Pengyou } from "@/components/Pengyou";
+import { profileFor } from "@/pengyou/profiles";
 
 export function Bowl({ rice = false }: { rice?: boolean }) {
   return (
@@ -74,6 +76,9 @@ export function Bowl({ rice = false }: { rice?: boolean }) {
 }
 
 export function Food({ item }: { item: Illustration }) {
+  if (item === "person") {
+    return <Pengyou profile={profileFor("qingqing")} pose="greeting" className="food-pic" sizes="110px" decorative />;
+  }
   return (
     <svg viewBox="0 0 160 140" className="food-pic" aria-hidden="true">
       {item === "dumplings" ? (

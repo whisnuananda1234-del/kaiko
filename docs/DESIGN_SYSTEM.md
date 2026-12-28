@@ -1,26 +1,24 @@
-# KAIKO design system · Step 8
+# KAIKO design system · Step 9
 
 [Dashboard](http://127.0.0.1:3000/) · [Components](http://127.0.0.1:3000/design-system) · [Pengyou](http://127.0.0.1:3000/characters) · [Local setup](../README.md)
 
 ## Character-led learning
 
-The dashboard uses a white canvas, rounded type and vivid scenes. KAIKO has its own navigation, characters and learning sequence. The current direction supersedes the earlier editorial and folded-paper treatments.
+The dashboard leads with the current stage, the next module title, the assigned Pengyou, and progress. The current module card combines a recognizable part of the scenario with its companion. The streak follows, with Ping Ping celebrating above the seven-day tracker. Quick practice uses a shared white card with a context-specific portrait. Journey shows the five-stage path and keeps the existing hotel vocabulary review.
 
-Each illustration tells the learner what happens next. The current module card shows its scenario and configured Pengyou. Qing Qing stands at the restaurant counter beside a bowl of noodles when that visit is featured. The featured action changes from Start lesson to Continue and then Results. Journey shows the five-stage path and retains the original hotel vocabulary review. Ping Ping flies across the streak card above the seven-day tracker. Ming Ming appears beside the café conversation. Vocabulary, listening and speaking have individual flashcard, headphone and microphone drawings. Keep titles, counts, progress and actions in HTML.
-
-The dashboard placements, activity names, XP and teaching examples are mock data. They establish no official class assignments, character voices or philosophical associations. Keep progress feedback concise and specific to the activity. Use learner-facing instructions without invented Pengyou quotations.
+Keep actions, counts, labels and Mandarin text in HTML. Dashboard activity names, XP and examples use local demo data where a real course record is unavailable. Feedback should describe the learner’s current action in plain language.
 
 ## Layout
 
-- At 390 px, allow 18 px side margins. Put the streak above the current lesson. Use two columns of practice activities, followed by the vertical journey. Keep Home, Journey, Practice and AI Chat in the bottom bar, clear of device insets.
+- At 390 px, allow 18 px side margins. Lead with the current lesson, then the streak. Use two columns of practice activities, followed by the vertical journey. Keep Home, Journey, Practice and AI Chat in the bottom bar, clear of device insets.
 - Below 361 px, reduce card padding and title size. Wider phones can fit a larger character and illustration. Keep the main action free of overlap.
-- At 800 px, move navigation into the header. Lead with the current lesson beside the streak. Use four practice columns and a horizontal lesson path. Cap content width at 1100 px.
+- At 800 px, move navigation into the header. Give the current lesson the wider card beside the streak. Use four practice columns and a horizontal lesson path. Cap content width at 1100 px.
 - In the expanded Journey view, retain the vertical sequence so lesson descriptions can wrap. Mark completed, active and locked lessons with checks, play symbols and locks. Only completed and current lessons are selectable.
 - Practice dialogs use a white surface, one prompt and one main follow-up action. Feedback includes text. The chat preview offers a choice of two replies and displays translations.
 
 ## Type and language
 
-Use the locally bundled Nunito variable family, including the provisional KAIKO wordmark. Use weights of 900–1000 for the wordmark and activity titles, 800–900 for buttons and 600–700 for supporting copy. At 390 px, section titles are approximately 20 px, activity names 16 px and card details 12–14 px. Keep display headings compact.
+Use the locally bundled Nunito variable family, including the provisional KAIKO wordmark. Use 1000 for the wordmark, 850–900 for short activity titles and buttons, and 600–750 for supporting copy. At 390 px, section titles are approximately 20 px, activity names 16 px and card details 12–14 px. Keep display headings compact.
 
 Set Simplified Chinese in Microsoft YaHei, PingFang SC or Noto Sans CJK SC with a system fallback. Keep Hanzi, pinyin, Indonesian and English distinct. Use zh-Hans, zh-Latn, id and en language tags as appropriate. Check tone marks in phrases such as Nín hǎo and Wǒ yǒu yùdìng.
 
@@ -44,35 +42,30 @@ Use KAIKO purple (`#6546B8`) for the dashboard, global navigation, profile, Peng
 
 Add future palettes in [stage tokens](../src/theme/stages.css), register their IDs and names in [stage configuration](../src/theme/stages.ts), and assign the ID in the [curriculum registry](../data/curriculum/index.json). Shared controls inherit the palette through CSS custom properties. The five-theme selector in the local [design system preview](http://127.0.0.1:3000/design-system) updates the component examples in place and resets on reload. It is separate from the learner’s course and progress.
 
-Use a 4 px spacing scale, 12–14 px phone gutters between activities and 20 px desktop gaps. Use 12–15 px control corners, 20–24 px activity corners and 26 px sheets.
+Use a 4 px spacing scale, 12–14 px phone gutters between activities and 20 px desktop gaps. Use 12–15 px control corners, approximately 18 px for dashboard cards, and larger corners for sheets. Aim for a minimum 44 px target on frequently used controls.
 
 ## Artwork and components
 
-- [Pengyou](../src/components/Pengyou.tsx) accepts a profile, optional pose, compact size, scene treatment and decorative flag. A missing pose falls back to the original artwork. Use the supplied artwork without altering costume, color, expression or proportions.
-- [Silhouettes](../src/pengyou/silhouettes.css) follow the original PNG contours at their intrinsic aspect ratios. Keep each source unchanged. Give future non-transparent poses their own silhouette key and matching CSS rule. Transparent variants need no mask.
-- [Scene artwork](../src/dashboard/art.tsx) layers the desk, window, clouds and practice objects with the original artwork. Use decorative mode when adjacent text already identifies the task. Preserve accessible names for controls.
-- [Shared UI](../src/components/ui.tsx) includes cards, progress, vocabulary, choice, feedback, navigation and bubble components. [Practice activities](../src/dashboard/activities.tsx) demonstrate feedback, audio playback, optional self-recording and the scripted conversation.
+- Render named actors with the manifest-backed [Pengyou](../src/components/Pengyou.tsx) component. Keep each PNG transparent and contained. The [character system](CHARACTER_SYSTEM.md) covers visual sources, casting and pose choices.
+- Use the layered [world scene](../src/learning/WorldScene.tsx) for courtyards, parks, streets, stalls, cafés, hotels and stations. The [restaurant](../src/learning/Scene.tsx) has its own exterior and dining room. Frame the characters alongside doors, counters, lanterns, maps, menus, dishes, room keys or tickets that establish the activity.
+- Use flat colors and consistent outlines in environments and props. Keep the original character palette, including costume colors. Leave open space for the two roles to read distinctly in paired scenes.
+- [Shared UI](../src/components/ui.tsx) includes cards, progress, vocabulary, choice and feedback. [Practice activities](../src/dashboard/activities.tsx) include feedback, audio playback, optional self-recording and scripted conversation.
 
 ## Immersive lesson player
 
-Use the [player](../src/learning/Player.tsx) for one action at a time. The persistent header contains an exit, a progress bar and the current position. Keep the scene title, previous activity control and pending teacher validation label at the top. Use a single primary action in the active stage color within thumb reach.
+Use the [player](../src/learning/Player.tsx) for one action at a time. The persistent header carries exit, progress and mode. The current scene title, previous control and validation status sit just below it.
 
-- At 390 px, place the illustration above the task with 5% side gutters. Anchor a waiter’s line directly to the scene. Place optional guidance beside the Pengyou. Allow scrolling on short screens and keep feedback clear of the footer.
-- At 820 px and above, position the scene and speaker beside the activity. Center the pair within 1020 px and align the action under the task. Keep the page white and avoid nested panel backgrounds.
-- Let the artwork explain the action. Opening the menu reveals named items, choosing a dish changes the sentence and the table, and the receipt reflects both diners’ choices. Prices and order details remain readable in HTML.
-- Use Simplified Hanzi as the first line. Give tone marks vertical space, keep Indonesian meanings secondary and label pinyin and meaning switches. Start with both visible and reduce support during the final exchange. Pair checks and corrective colors with explicit feedback and retry controls.
-- Use a short entrance transition and a recording pulse. Respect reduced motion. Give the learner a timer, an explicit stop action, local audio controls and an option to type. Live feedback sits beside the target with a transcript, word-level guidance, a revised sentence and retry suggestion when supported. Hide all unavailable measures.
+- Put the scene above the task on phones and tablets. From 820 px, place the scene and speaker beside the task within a 1020 px column. Align the primary action below the task. Give the interactive map room to show the route and labels.
+- Put scenario dialogue next to its scene. Place coaching and answer feedback beside the learner’s controls. Keep Hanzi, tone-marked pinyin and Indonesian meanings legible at small widths. Support toggles keep their existing scaffolding.
+- Let scene content mirror the task. The restaurant table changes when dishes are chosen and the receipt shows the resulting total. Shops show products and prices, hotels frame the desk or guest corridor, and the map keeps its destinations as accessible controls.
+- Use brief entrance and response transitions with reduced-motion support. Pair selection, correct answers and retry states with explicit text or icons.
 
-## Cartoon illustration standard
+## Voice controls
 
-All environments, restaurant objects, characters, customers and food use illustrated forms. Exclude photographs, photographic textures, photorealistic humans, stock imagery, emoji illustrations and mixed visual styles. Preserve the approved Pengyou PNG files. The waiter is a separate illustrated scenario role.
+Keep the speaking prompt, example playback and recorder together. Cue the learner with a speaking or listening pose and indicate permission and processing in the recorder. Show the elapsed time, an explicit stop control and the recording limit. Keep local playback, retry, submit and the Hanzi or pinyin fallback accessible.
 
-[Scene](../src/learning/Scene.tsx) layers an entrance, hanging lanterns, seated diners, counter, server and selected items in a shared 480 by 280 coordinate system. [Food](../src/learning/Food.tsx) reuses the same objects in menu, matching and serving views. Keep rounded silhouettes, deep plum outlines, red and gold lighting, teal accents and flat shadows. New SVGs are temporary prototype art. Review their style and scale before production.
+For returned live feedback, show the transcript, goal status and tutor guidance clearly. Show pronunciation measurements only when the provider returns them. Surface an unavailable assessment as text. Mock mode records and plays back locally. The existing Live AI consent and usage controls apply to submitted speech.
 
 ## Verification
 
-Check 320, 390, 535, 768, 800, 1024, 1280 and 1440 px widths. Inspect the character silhouettes, penultimate and final days of the week, lesson progress, navigation and selected task. Check each palette in the component preview. Target at least 4.5:1 for text and 3:1 for visible focus indicators and essential control graphics. Verify keyboard and pointer selection, incorrect answers, resume after reload, review and the next lesson unlock. Test each clip and both microphone-available and unavailable behavior. Mock progress belongs only to the local browser. The header distinguishes Mock from Live AI. In Mock, recordings stay local. In Live AI, disclose paid data transfer before activation. Keep the waiter’s response in the scene and Pengyou’s feedback beside the learner’s reply. Provide 1× and 0.75× playback, an explicit submit action and a visible fallback on failure.
-
-## Step 8 scenario illustrations
-
-Use the shared [world scene](../src/learning/WorldScene.tsx) for contextual variations across the courtyard, park, street, stalls, hotel, café and station. The original restaurant visit retains its own scene renderer. Maps, selected objects, room slips and tickets support the current task. Keep navigable map targets and scenario details in HTML. This preserves keyboard access and lets instructions and translations wrap on mobile.
+Check mobile, tablet and desktop layouts, including 320, 390, 768 and 1440 px. Inspect role separation, image proportions, control states, keyboard focus, answer feedback, progress and the responsive placement of captions. Target at least 4.5:1 for text and 3:1 for visible focus indicators and essential control graphics. Use the [curriculum preview](/dev/curriculum) in development to audit all ten modules without changing learner progress. Check resume, review and unlock separately through the production lesson entry points.

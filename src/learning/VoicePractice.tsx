@@ -1,18 +1,35 @@
 import { useEffect, useRef, useState } from "react";
 import { Mic, Square, RotateCcw, Keyboard, Check } from "lucide-react";
+import { Pengyou } from "@/components/Pengyou";
+import type { Pose } from "@/pengyou/assets";
+import type { PengyouProfile } from "@/pengyou/profiles";
 import type { Phrase } from "./model";
 import { matchesText } from "./speech";
 
 type Phase =
   "ready" | "request" | "recording" | "processing" | "review" | "text" | "done";
 const limit = 25;
+const voicePoses: Record<Phase, Pose> = {
+  ready: "speaking",
+  request: "thinking",
+  recording: "listening",
+  processing: "thinking",
+  review: "listening",
+  text: "explaining",
+  done: "celebrating",
+};
+
 export function VoicePractice({
+  profile,
+  tip,
   target,
   alternatives,
   onDone,
   send,
   onBusy,
 }: {
+  profile: PengyouProfile;
+  tip?: string;
   target?: Phrase;
   alternatives?: Phrase[];
   send?: (input: Blob | string, signal: AbortSignal) => Promise<void>;
@@ -183,7 +200,24 @@ export function VoicePractice({
     }
   }
   return (
-    <div className="speak-lab">
+    <section className="speak-lab" aria-label="Speaking practice" data-phase={phase}>
+      <div className="voice-companion">
+        <Pengyou
+          profile={profile}
+          pose={error ? "encouraging" : voicePoses[phase]}
+          sizes="80px"
+          decorative
+        />
+        <div>
+          <b>{profile.name}</b>
+          {tip && <p lang="id">{tip}</p>}
+          {!tip && phase === "ready" && <p>Say your reply when you’re ready.</p>}
+          {phase === "request" && <p role="status">Waiting for microphone permission…</p>}
+          {phase === "processing" && (
+            <p role="status">{send ? "Processing your reply…" : "Checking playback on this device…"}</p>
+          )}
+        </div>
+      </div>
       {phase === "ready" && (
         <>
           <button className="mic-start" onClick={start}>
@@ -193,31 +227,27 @@ export function VoicePractice({
           <small>
             {send
               ? "Live AI · Submit to share up to 25 seconds"
-              : "On this device only · No pronunciation score"}
+              : "On this device · Up to 25 seconds"}
           </small>
         </>
       )}
-      {phase === "request" && (
-        <p role="status">Waiting for microphone permission…</p>
-      )}
       {phase === "recording" && (
-        <button
-          className="mic-stop"
-          onClick={() => {
-            if (current.current?.state === "recording") current.current.stop();
-          }}
-        >
-          <Square size={19} fill="currentColor" />
-          Stop <i aria-hidden="true" />
-          0:{String(seconds).padStart(2, "0")} / 0:25
-        </button>
-      )}
-      {phase === "processing" && (
-        <p role="status">
-          {send
-            ? "Processing your reply…"
-            : "Checking playback on this device…"}
-        </p>
+        <div className="recording-console">
+          <div className="recording-clock">
+            <span><i aria-hidden="true" />Recording</span>
+            <span>0:{String(Math.min(seconds, limit)).padStart(2, "0")} / 0:{limit}</span>
+          </div>
+          <progress aria-label="Recording time" max={limit} value={Math.min(seconds, limit)} />
+          <button
+            className="mic-stop"
+            onClick={() => {
+              if (current.current?.state === "recording") current.current.stop();
+            }}
+          >
+            <Square size={16} fill="currentColor" />
+            Stop recording
+          </button>
+        </div>
       )}
       {["request", "recording", "processing"].includes(phase) && (
         <button onClick={() => reset("ready")}>Cancel</button>
@@ -234,7 +264,7 @@ export function VoicePractice({
               reset("ready", "Playback unavailable. Record again or type.")
             }
           />
-          <div>
+          <div className="recording-actions">
             <button onClick={() => reset("ready")}>
               <RotateCcw size={17} />
               Retry
@@ -293,6 +323,6 @@ export function VoicePractice({
           </button>
         )
       )}
-    </div>
+    </section>
   );
 }

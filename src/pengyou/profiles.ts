@@ -1,23 +1,10 @@
 export type PengyouId = "qingqing" | "pingping" | "mingming";
 
-export type Pose =
-  | "welcome"
-  | "encourage"
-  | "celebrate"
-  | "listen"
-  | "retry"
-  | "happy"
-  | "thinking"
-  | "confused";
-export type Artwork = { src: string; alt: string; silhouette?: string };
-
 export type PengyouProfile = {
   id: PengyouId;
   name: string;
   identity: string;
   personality: string;
-  artwork: Artwork;
-  poses?: Partial<Record<Pose, Artwork>>;
   teachingStyle: string | null;
   voice: string | null;
   learningResponsibilities: readonly string[] | null;
@@ -38,10 +25,6 @@ export const profiles: readonly PengyouProfile[] = [
     name: "Qing Qing",
     identity: "The cheerful scarf-wearer",
     personality: "Cheerful",
-    artwork: {
-      src: "/pengyou/qingqing.png",
-      alt: "Qing Qing waving with a blue scarf and brown mitten",
-    },
     ...pending,
   },
   {
@@ -49,10 +32,6 @@ export const profiles: readonly PengyouProfile[] = [
     name: "Ping Ping",
     identity: "The persistent robed-leader",
     personality: "Persistent",
-    artwork: {
-      src: "/pengyou/pingping.png",
-      alt: "Ping Ping wearing a flowing red cape with a blue clasp",
-    },
     ...pending,
   },
   {
@@ -60,13 +39,15 @@ export const profiles: readonly PengyouProfile[] = [
     name: "Ming Ming",
     identity: "The wise Panda",
     personality: "Wise",
-    artwork: {
-      src: "/pengyou/mingming.png",
-      alt: "Ming Ming in a patterned red sweater and scarf",
-    },
     ...pending,
   },
 ];
+
+export function profileFor(id: PengyouId) {
+  const profile = profiles.find((candidate) => candidate.id === id);
+  if (!profile) throw new Error("Unknown Pengyou: " + id);
+  return profile;
+}
 
 export type ClassAssignment = { classId: string; pengyouId: PengyouId };
 export const classAssignments: readonly ClassAssignment[] = [];

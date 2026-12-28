@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "assetRoot": "KAIKO_Character_Assets",
+  "format": "PNG",
+  "background": "transparent",
+  "reviewStatus": "prototype-generated; pending brand approval",
+  "characters": [
+    {
+      "id": "qing-qing",
+      "name": "Qing Qing",
+      "identity": "cream bao with blue scarf",
+      "assets": {
+        "happy": {
+          "file": "qing-qing/happy.png",
+          "usage": "Default happy state; welcome and positive feedback"
+        },
+        "thinking": {
+          "file": "qing-qing/thinking.png",
+          "usage": "Hint, pause, or problem solving"
+        },
+        "confused": {
+          "file": "qing-qing/confused.png",
+          "usage": "Clarification or retry prompt"
+        },
+        "celebrating": {
+          "file": "qing-qing/celebrating.png",
+          "usage": "Correct answer, lesson or stage completion"
+        },
+        "encouraging": {
+          "file": "qing-qing/encouraging.png",
+          "usage": "Support, encouragement and retry"
+        },
+        "speaking": {
+          "file": "qing-qing/speaking.png",
+          "usage": "Roleplay dialogue or speaking exercise"
+        },
+        "listening": {
+          "file": "qing-qing/listening.png",
+          "usage": "Listening or microphone interaction"
+        },
+        "reading": {
+          "file": "qing-qing/reading.png",
+          "usage": "Vocabulary and reading practice"
+        },
+        "explaining": {
+          "file": "qing-qing/explaining.png",
+          "usage": "Instructions, explanations and contextual hints"
+        },
+        "greeting": {
+          "file": "qing-qing/greeting.png",
+          "usage": "Onboarding, introductions and daily conversation"
+        },
+        "restaurant": {
+          "file": "qing-qing/restaurant.png",
+          "usage": "Restaurant or F&B scenario"
+        },
+        "hospitality": {
+          "file": "qing-qing/hospitality.png",
+          "usage": "Hotel check-in and guest requests"
+        }
+      }
+    },
+    {
+      "id": "ping-ping",
+      "name": "Ping Ping",
+      "identity": "white bao with red cape and blue clasp",
+      "assets": {
+        "happy": {
+          "file": "ping-ping/happy.png",
+          "usage": "Default happy state; welcome and positive feedback"
+        },
+        "thinking": {
+          "file": "ping-ping/thinking.png",
+          "usage": "Hint, pause, or problem solving"
+        },
+        "confused": {
+          "file": "ping-ping/confused.png",
+          "usage": "Clarification or retry prompt"
+        },
+        "celebrating": {
+          "file": "ping-ping/celebrating.png",
+          "usage": "Correct answer, lesson or stage completion"
+        },
+        "encouraging": {
+          "file": "ping-ping/encouraging.png",
+          "usage": "Support, encouragement and retry"
+        },
+        "speaking": {
+          "file": "ping-ping/speaking.png",
+          "usage": "Roleplay dialogue or speaking exercise"
+        },
+        "listening": {
+          "file": "ping-ping/listening.png",
+          "usage": "Listening or microphone interaction"
+        },
+        "reading": {
+          "file": "ping-ping/reading.png",
+          "usage": "Vocabulary and reading practice"
+        },
+        "explaining": {
+          "file": "ping-ping/explaining.png",
+          "usage": "Instructions, explanations and contextual hints"
+        },
+        "greeting": {
+          "file": "ping-ping/greeting.png",
+          "usage": "Onboarding, introductions and daily conversation"
+        },
+        "restaurant": {
+          "file": "ping-ping/restaurant.png",
+          "usage": "Restaurant or F&B scenario"
+        },
+        "hospitality": {
+          "file": "ping-ping/hospitality.png",
+          "usage": "Hotel check-in and guest requests"
+        }
+      }
+    },
+    {
+      "id": "ming-ming",
+      "name": "Ming Ming",
+      "identity": "panda bao with patterned red clothing",
+      "assets": {
+        "happy": {
+          "file": "ming-ming/happy.png",
+          "usage": "Default happy state; welcome and positive feedback"
+        },
+        "thinking": {
+          "file": "ming-ming/thinking.png",
+          "usage": "Hint, pause, or problem solving"
+        },
+        "confused": {
+          "file": "ming-ming/confused.png",
+          "usage": "Clarification or retry prompt"
+        },
+        "celebrating": {
+          "file": "ming-ming/celebrating.png",
+          "usage": "Correct answer, lesson or stage completion"
+        },
+        "encouraging": {
+          "file": "ming-ming/encouraging.png",
+          "usage": "Support, encouragement and retry"
+        },
+        "speaking": {
+          "file": "ming-ming/speaking.png",
+          "usage": "Roleplay dialogue or speaking exercise"
+        },
+        "listening": {
+          "file": "ming-ming/listening.png",
+          "usage": "Listening or microphone interaction"
+        },
+        "reading": {
+          "file": "ming-ming/reading.png",
+          "usage": "Vocabulary and reading practice"
+        },
+        "explaining": {
+          "file": "ming-ming/explaining.png",
+          "usage": "Instructions, explanations and contextual hints"
+        },
+        "greeting": {
+          "file": "ming-ming/greeting.png",
+          "usage": "Onboarding, introductions and daily conversation"
+        },
+        "restaurant": {
+          "file": "ming-ming/restaurant.png",
+          "usage": "Restaurant or F&B scenario"
+        },
+        "hospitality": {
+          "file": "ming-ming/hospitality.png",
+          "usage": "Hotel check-in and guest requests"
+        }
+      }
+    }
+  ]
+}

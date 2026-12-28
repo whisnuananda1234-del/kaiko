@@ -87,7 +87,7 @@ export default function DesignSystem() {
             </div>
             <div className="placement">
               <CompanionSlot>
-                <Pengyou profile={profiles[0]} compact />
+                <Pengyou profile={profiles[0]} pose="explaining" compact />
               </CompanionSlot>
               <div>
                 <h3>Companion placement</h3>

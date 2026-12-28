@@ -1,34 +1,37 @@
 import Image from "next/image";
-import type { PengyouProfile, Pose } from "@/pengyou/profiles";
-import "@/pengyou/silhouettes.css";
+import { characterAsset, type Pose } from "@/pengyou/assets";
+import type { PengyouProfile } from "@/pengyou/profiles";
 
 type Props = {
   profile: PengyouProfile;
   compact?: boolean;
-  scene?: boolean;
   pose?: Pose;
   decorative?: boolean;
+  eager?: boolean;
+  className?: string;
+  sizes?: string;
 };
 export function Pengyou({
   profile,
   compact = false,
-  scene = false,
-  pose,
+  pose = "happy",
   decorative = false,
+  eager = false,
+  className,
+  sizes,
 }: Props) {
-  const variant = pose && profile.poses?.[pose];
-  const art = variant || profile.artwork;
+  const art = characterAsset(profile.id, pose);
   return (
     <Image
-      className={["pengyou", compact && "compact", scene && "scene-art"]
+      {...art}
+      className={["pengyou", compact && "compact", className]
         .filter(Boolean)
         .join(" ")}
-      data-id={variant ? variant.silhouette : profile.id}
-      src={art.src}
+      data-character={profile.id}
+      data-pose={pose}
       alt={decorative ? "" : art.alt}
-      width={320}
-      height={320}
-      sizes={compact ? "72px" : "(max-width: 759px) 200px, 320px"}
+      sizes={sizes ?? (compact ? "72px" : "(max-width: 819px) 160px, 260px")}
+      loading={eager ? "eager" : "lazy"}
     />
   );
 }

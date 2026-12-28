@@ -71,7 +71,7 @@ export function LearningCard({
       <div className="kicker">{category}</div>
       <h3>{title}</h3>
       <p lang="zh-Hans">{subtitle}</p>
-      <Pengyou profile={companion} scene decorative />
+      <Pengyou profile={companion} pose="reading" decorative />
       <Progress {...count} />
     </article>
   );

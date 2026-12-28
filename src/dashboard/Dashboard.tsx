@@ -4,7 +4,8 @@ import Link from "next/link";
 import type { ModuleSummary } from "@/content/catalog";
 import { useCurriculumProgress } from "@/learning/progress";
 import { WorldScene } from "@/learning/WorldScene";
-import { profiles } from "@/pengyou/profiles";
+import { profileFor } from "@/pengyou/profiles";
+import { venuePose } from "@/pengyou/casting";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import {
   House,
@@ -20,7 +21,7 @@ import {
   BookOpen,
   RotateCcw,
 } from "lucide-react";
-import { Avatar, Bolt, Flame, Flight, Reception, SkillArt } from "./art";
+import { Bolt, Flame, Flight, Reception, SkillArt } from "./art";
 import {
   learner,
   lessons,
@@ -137,7 +138,7 @@ export function Dashboard({ modules }: { modules: ModuleSummary[] }) {
   const featured = modules[featuredIndex];
   const sample = records[featuredIndex];
   const progressInLesson = courseComplete ? 100 : Math.round((100 * sample.finished) / featured.activityCount);
-  const guide = profiles.find((p) => p.id === featured.assignment.guide)!;
+  const guide = profileFor(featured.assignment.guide);
   const xp = stats.xp + modules.reduce((total, module, index) => total + (records[index].completed ? module.xp : 0), 0);
   const href = "/learn/" + featured.id;
   const progress = done ? 100 : stats.step * 20;
@@ -178,7 +179,7 @@ export function Dashboard({ modules }: { modules: ModuleSummary[] }) {
           >
             <Bolt />
             {xp.toLocaleString("en-US")} XP
-            <Avatar />
+            <span className="account-avatar" aria-hidden="true">{learner.name.slice(0, 1)}</span>
           </button>
         </div>
       </header>
@@ -192,25 +193,14 @@ export function Dashboard({ modules }: { modules: ModuleSummary[] }) {
               {level}
             </div>
             <div className="today">
-              <section className="streak" aria-label="Activity">
-                <Flight />
-                <h2>
-                  <Flame />
-                  {learner.streak}-day streak
-                </h2>
-                <p>Keep it up, {learner.name}!</p>
-                <Week />
-                <button
-                  type="button"
-                  className="cover"
-                  onClick={() => open("streak")}
-                  aria-label="View streak details"
-                />
-              </section>
               <section className="resume" aria-label="Continue learning">
                 {featured.venue ? (
                   <div className="reception course-reception">
-                    <WorldScene venue={featured.venue} guide={guide} items={{}} />
+                    <WorldScene
+                      venue={featured.venue}
+                      cast={{ guide: { profile: guide, pose: venuePose(featured.venue) } }}
+                      items={{}}
+                    />
                   </div>
                 ) : <Reception guide={guide} />}
                 <div className="resume-text">
@@ -237,6 +227,21 @@ export function Dashboard({ modules }: { modules: ModuleSummary[] }) {
                     <ArrowRight size={19} strokeWidth={3} />
                   </Link>
                 </div>
+              </section>
+              <section className="streak" aria-label="Activity">
+                <Flight />
+                <h2>
+                  <Flame />
+                  {learner.streak}-day streak
+                </h2>
+                <p>Keep it up, {learner.name}!</p>
+                <Week />
+                <button
+                  type="button"
+                  className="cover"
+                  onClick={() => open("streak")}
+                  aria-label="View streak details"
+                />
               </section>
             </div>
           </>

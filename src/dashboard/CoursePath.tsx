@@ -1,5 +1,8 @@
 import Link from "next/link";
 import { Check, LockKeyhole, Play } from "lucide-react";
+import { Pengyou } from "@/components/Pengyou";
+import { venuePose } from "@/pengyou/casting";
+import { profileFor } from "@/pengyou/profiles";
 import { stages, type ModuleSummary } from "@/content/catalog";
 import { canEnterModule, type SummaryProgress } from "@/learning/progress";
 import type { StageId } from "@/theme/stages";
@@ -40,7 +43,14 @@ export function CoursePath({ modules, records, activeStage, expanded }: {
             const { state, label, Icon } = pathStatus(module, records[index], available);
             const content = (
               <>
-                <i><Icon size={19} strokeWidth={2.5} /></i>
+                <i><Icon size={17} strokeWidth={2.5} /></i>
+                <Pengyou
+                  className="path-companion"
+                  profile={profileFor(module.assignment.guide)}
+                  pose={state === "complete" ? "celebrating" : venuePose(module.venue)}
+                  sizes="64px"
+                  decorative
+                />
                 <span>
                   {module.title}
                   {expanded && <small lang="id">{module.objective}</small>}

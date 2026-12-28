@@ -1,5 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Pengyou } from "@/components/Pengyou";
+import { venuePose } from "@/pengyou/casting";
+import { profileFor } from "@/pengyou/profiles";
 import { stages } from "@/content/catalog";
 import { loadModuleSummaries } from "@/content/lessons";
 import "@/dashboard/dashboard.css";
@@ -12,7 +15,7 @@ export default function CurriculumPreview() {
 
   return (
     <div className="dash">
-      <main className="bound">
+      <main className="bound curriculum-preview">
         <h1>Curriculum preview</h1>
         <p>Open any module in Mock mode. Preview progress resets when you leave.</p>
         {stages.map((stage) => (
@@ -20,7 +23,9 @@ export default function CurriculumPreview() {
             <h2>Stage {stage.id} · {stage.title}</h2>
             {modules.filter((module) => module.stageId === stage.id).map((module) => (
               <Link className="unit-summary" href={`/learn/${module.id}?preview=1`} key={module.id}>
-                {module.number}. {module.title} <span>{module.activityCount} activities</span>
+                <Pengyou profile={profileFor(module.assignment.guide)} pose={venuePose(module.venue)} sizes="64px" decorative />
+                <strong>{module.number}. {module.title}</strong>
+                <span>{module.activityCount} activities</span>
               </Link>
             ))}
           </section>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { poses, type Pose } from "@/pengyou/assets";
 import { profiles } from "@/pengyou/profiles";
 import { Pengyou } from "@/components/Pengyou";
 import { Button, Vocabulary } from "@/components/ui";
@@ -27,6 +28,7 @@ function Arrow({ back = false }: { back?: boolean }) {
 export function Gallery() {
   const [index, select] = useState(0);
   const [lesson, showLesson] = useState(false);
+  const [pose, setPose] = useState<Pose>("happy");
   const profile = profiles[index];
   function step(delta: number) {
     select((index + delta + profiles.length) % profiles.length);
@@ -55,7 +57,7 @@ export function Gallery() {
             {lesson ? (
               <div className="example">
                 <div className="byline">
-                  <Pengyou profile={profile} compact />
+                  <Pengyou profile={profile} pose="reading" compact />
                   <b>{profile.name}</b>
                 </div>
                 <div className="kicker">Vocabulary preview</div>
@@ -67,7 +69,7 @@ export function Gallery() {
                 />
               </div>
             ) : (
-              <Pengyou profile={profile} />
+              <Pengyou profile={profile} pose={pose} />
             )}
           </div>
           <button aria-label="Next companion" onClick={() => step(1)}>
@@ -78,6 +80,14 @@ export function Gallery() {
           <h2>{profile.name}</h2>
           <p>{profile.identity}</p>
         </div>
+        {!lesson && (
+          <label className="pose-choice">
+            Expression
+            <select value={pose} onChange={(event) => setPose(event.target.value as Pose)}>
+              {poses.map((entry) => <option key={entry} value={entry}>{entry}</option>)}
+            </select>
+          </label>
+        )}
         <Button
           className="switch"
           aria-controls="specimen"

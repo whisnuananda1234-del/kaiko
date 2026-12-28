@@ -13,6 +13,7 @@ import {
   Zap,
 } from "lucide-react";
 import { Pengyou } from "@/components/Pengyou";
+import { scenarioPartner } from "@/pengyou/casting";
 import type { StageId } from "@/theme/stages";
 import {
   emptyResult,
@@ -110,7 +111,7 @@ function Browse({
   const wide = task.items.some((d) => d.zh.length > 4);
   return (
     <Layout
-      setting={<Situation {...props} assistance={help} />}
+      setting={<Situation {...props} assistance={help} guidePose={explore ? "reading" : "explaining"} />}
       action={
         <Next
           disabled={explore ? !unlocked : !item}
@@ -184,7 +185,7 @@ function Speaking({
   const guide = props.lesson.assignment[props.stage.companion ?? "guide"];
   return (
     <Layout
-      setting={<Situation {...props} />}
+      setting={<Situation {...props} assistance={help} guidePose={done ? "celebrating" : busy ? "listening" : "speaking"} mute={busy} />}
       action={
         (done || review) && !busy ? (
           <Next onClick={() => props.next()}>{last ? "See results" : "Continue"}</Next>
@@ -208,17 +209,19 @@ function Speaking({
       {help.controls}
       {!done && (
         <VoicePractice
+          profile={companion(guide)}
+          tip={task.tip}
           target={task.target}
           alternatives={task.alternatives}
           onDone={() => finish(true)}
           onBusy={lock}
         />
       )}
-      <div role="status" className={done ? "positive" : ""}>
-        <Guide id={guide} pose={done ? "happy" : "listen"}>
-          {done ? "Latihan selesai. Lanjutkan percakapanmu." : task.tip}
-        </Guide>
-      </div>
+      {done && (
+        <div role="status" className="positive">
+          <Guide id={guide} pose="celebrating">Latihan selesai. Lanjutkan percakapanmu.</Guide>
+        </div>
+      )}
     </Layout>
   );
 }
@@ -307,11 +310,18 @@ function Challenge({
   return (
     <Layout
       setting={
-        <Situation {...props} assistance={help}>
+        <Situation
+          {...props}
+          assistance={help}
+          listening={ex.type === "listen"}
+          guidePose={solved ? "celebrating" : wrong ? "encouraging" : hint ? "explaining" : ex.type === "listen" ? "listening" : undefined}
+        >
           {ex.type === "listen" && (
             <ListenLine
               name={
-                companion(lesson.assignment[stage.companion ?? "coach"]).name
+                lesson.venue
+                  ? lesson.partner + " · " + scenarioPartner(lesson.assignment).name
+                  : companion(lesson.assignment.coach).name
               }
               line={ex.sound}
               onPlay={() => hear(true)}
@@ -490,7 +500,7 @@ function Challenge({
         {explanation && (
           <Guide
             id={lesson.assignment.guide}
-            pose={solved ? "celebrate" : wrong ? "retry" : "thinking"}
+            pose={solved ? "celebrating" : wrong ? "encouraging" : hint ? "explaining" : "thinking"}
           >
             {explanation}
           </Guide>
@@ -505,11 +515,13 @@ export function Player({
   stageId,
   preview,
   nextModule,
+  endsStage = false,
 }: {
   lesson: Lesson;
   stageId: StageId;
   preview?: boolean;
   nextModule?: string;
+  endsStage?: boolean;
 }) {
   const [progress, save] = useLessonProgress(lesson, preview);
   const { cursor, results, selections, finished } = progress;
@@ -598,6 +610,7 @@ export function Player({
                       stage={lesson.intro}
                       lesson={lesson}
                       items={{}}
+                      guidePose="greeting"
                     />
                   }
                   action={<Next onClick={() => next()}>{lesson.venue ? "Start scenario" : "Enter restaurant"}</Next>}
@@ -608,7 +621,7 @@ export function Player({
                     <Zap size={17} fill="currentColor" />{" "}
                     {lesson.xp} XP
                   </div>
-                  <Guide id={lesson.assignment.guide} pose="welcome">
+                  <Guide id={lesson.assignment.guide} pose="greeting">
                     {lesson.objective}
                   </Guide>
                 </Layout>
@@ -618,8 +631,7 @@ export function Player({
                     <div className="setting finish">
                       <Pengyou
                         profile={companion(lesson.assignment.celebration)}
-                        pose="celebrate"
-                        scene
+                        pose="celebrating"
                       />
                     </div>
                   }
@@ -630,6 +642,7 @@ export function Player({
                   }
                 >
                   <h1 className="visit-title">Lesson complete!</h1>
+                  {endsStage && <p className="stage-finish"><Check size={18} /> Stage {stageId} complete</p>}
                   <p lang="id">{lesson.messages.complete}</p>
                   <div className="result-grid">
                     <span>
@@ -757,6 +770,7 @@ function Exchange({
           stage={stage}
           assistance={reply ? undefined : help}
           mute={busy}
+          guidePose={busy ? "listening" : reply ? reply.goalMet ? "celebrating" : "encouraging" : "speaking"}
           autoPlay={!!reply && !composing}
         />
       }
@@ -783,6 +797,7 @@ function Exchange({
       {composing && (target || !reply) && help.controls}
       {composing ? (
         <VoicePractice
+          profile={companion(live.tutor ?? props.lesson.assignment.guide)}
           onBusy={lock}
           onDone={() => compose(false)}
           send={async (input, signal) => {

@@ -256,3 +256,27 @@ progress::-moz-progress-bar {
   background: white;
   border-radius: var(--control);
 }
+
+.scene-cast {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.scene-cast > .pengyou {
+  position: absolute;
+  bottom: 7%;
+  width: 43%;
+  height: 85%;
+}
+.scene-cast > .cast-guide {
+  right: 7%;
+}
+.scene-cast[data-paired="true"] > .cast-guide {
+  left: 6%;
+  right: auto;
+  width: 34%;
+  height: 71%;
+}
+.scene-cast > .cast-partner {
+  right: 6%;
+}

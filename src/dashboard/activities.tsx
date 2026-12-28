@@ -77,7 +77,7 @@ export function Profile({
 }) {
   return (
     <>
-      <Pengyou scene profile={streak ? ping : qing} pose="encourage" />
+      <Pengyou profile={streak ? ping : qing} pose={streak ? "celebrating" : "greeting"} />
       <h2 id="dialog-title">
         {streak
           ? learner.streak + " days in a row"
@@ -174,6 +174,12 @@ function Recorder() {
   }
   return (
     <>
+      <Pengyou
+        profile={ming}
+        pose={note ? "encouraging" : busy ? "thinking" : recording ? "listening" : audio ? "explaining" : "speaking"}
+        sizes="96px"
+        decorative
+      />
       <button
         className="record"
         data-recording={recording}
@@ -251,7 +257,7 @@ export function ActivityPanel({
   if (index === set.length)
     return (
       <>
-        <Pengyou profile={ping} scene pose="celebrate" />
+        <Pengyou profile={ping} pose="celebrating" />
         <h2 id="dialog-title">
           {lesson ? "Lesson complete" : "Practice complete"}
         </h2>
@@ -267,7 +273,7 @@ export function ActivityPanel({
   if (intro && lesson)
     return (
       <>
-        <Pengyou scene profile={qing} pose="welcome" />
+        <Pengyou profile={qing} pose="greeting" />
         <small>Unit 2 · Lesson {id + 1} with Qing Qing</small>
         <h2 id="dialog-title">{title}</h2>
         <p>{lessons[id].hint}</p>
@@ -335,9 +341,8 @@ export function ActivityPanel({
         <div className="coach" role="status">
           <Pengyou
             compact
-            scene
             profile={qing}
-            pose={correct ? "celebrate" : "retry"}
+            pose={correct ? "celebrating" : "encouraging"}
           />
           {correct
             ? "That’s right!"
@@ -380,7 +385,7 @@ export function Chat({
         <ArrowLeft size={18} /> Home
       </a>
       <div className="chat-title">
-        <Pengyou scene profile={ming} pose={done ? "celebrate" : "listen"} />
+        <Pengyou profile={ming} pose={done ? "celebrating" : "listening"} />
         <div>
           <h1>At the café</h1>
           <p>Ming Ming · Scripted AI chat preview</p>

@@ -314,3 +314,22 @@
     margin: 0;
   }
 }
+
+.pose-choice {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--muted);
+  font-weight: 750;
+}
+.pose-choice select {
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--accent-border);
+  border-radius: var(--control);
+  color: var(--accent-text);
+  text-transform: capitalize;
+}

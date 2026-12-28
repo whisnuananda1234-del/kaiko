@@ -12,7 +12,10 @@ export default async function LessonPage({ params, searchParams }: {
   const [{ lesson }, { preview }] = await Promise.all([params, searchParams]);
   const entry = loadModule(lesson);
   if (!entry) notFound();
-  if (process.env.NODE_ENV === "development" && preview === "1")
-    return <Player key={entry.id} lesson={entry.lesson} stageId={entry.stageId} preview />;
-  return <ModuleGate key={entry.id} lesson={entry.lesson} modules={loadModuleSummaries()} />;
+  const modules = loadModuleSummaries();
+  if (process.env.NODE_ENV === "development" && preview === "1") {
+    const index = modules.findIndex((module) => module.id === entry.id);
+    return <Player key={entry.id} lesson={entry.lesson} stageId={entry.stageId} endsStage={modules[index + 1]?.stageId !== entry.stageId} preview />;
+  }
+  return <ModuleGate key={entry.id} lesson={entry.lesson} modules={modules} />;
 }

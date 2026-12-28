@@ -1,19 +1,18 @@
-import { Pengyou } from "@/components/Pengyou";
-import type { PengyouProfile } from "@/pengyou/profiles";
+import { SceneCharacters, type SceneCast } from "./SceneCharacters";
 import type { Venue, Vocabulary } from "./model";
 import { Food } from "./Food";
 
-type World = { wall: string; ground: string; costume: string; hair: string };
+type World = { wall: string; ground: string };
 const worlds: Record<Venue, World> = {
-  courtyard: { wall: "#d9e9e5", ground: "#e2b999", costume: "#d18b68", hair: "#473953" },
-  "produce-stall": { wall: "#f2dc9e", ground: "#c29475", costume: "#708d67", hair: "#594256" },
-  park: { wall: "#c7e6e8", ground: "#b4c98b", costume: "#729eb7", hair: "#51425d" },
-  street: { wall: "#d5e6f3", ground: "#b6aec0", costume: "#d7a966", hair: "#533e54" },
-  "cafe-counter": { wall: "#f1c6a3", ground: "#ba8d7c", costume: "#6a8fa7", hair: "#41364d" },
-  "hotel-desk": { wall: "#e6d4d1", ground: "#c5a08b", costume: "#7188a7", hair: "#3f3857" },
-  "guest-corridor": { wall: "#e2d5e2", ground: "#c4a7a3", costume: "#8b9270", hair: "#604058" },
-  "clothing-stall": { wall: "#eed4cb", ground: "#c2a082", costume: "#997a9a", hair: "#4b3749" },
-  transit: { wall: "#d1e4eb", ground: "#acb9bf", costume: "#53989c", hair: "#4a3f54" },
+  courtyard: { wall: "#d9e9e5", ground: "#e2b999" },
+  "produce-stall": { wall: "#f2dc9e", ground: "#c29475" },
+  park: { wall: "#c7e6e8", ground: "#b4c98b" },
+  street: { wall: "#d5e6f3", ground: "#b6aec0" },
+  "cafe-counter": { wall: "#f1c6a3", ground: "#ba8d7c" },
+  "hotel-desk": { wall: "#e6d4d1", ground: "#c5a08b" },
+  "guest-corridor": { wall: "#e2d5e2", ground: "#c4a7a3" },
+  "clothing-stall": { wall: "#eed4cb", ground: "#c2a082" },
+  transit: { wall: "#d1e4eb", ground: "#acb9bf" },
 };
 
 function VenueDetails({ venue }: { venue: Venue }) {
@@ -29,9 +28,9 @@ function VenueDetails({ venue }: { venue: Venue }) {
       return <><path d="M18 203V50h219v153m-226 2h231v26H11Z" fill="#cb965f" /><path d="M1 63 33 20h189l35 43Z" fill={venue === "produce-stall" ? "#c8795d" : "#a27b9f"} /><path d="M54 22 37 63m57-41-7 41m49-41 3 41m35-41 12 41m18-41 19 41" stroke="#f8dcad" strokeWidth="11" />
         {venue === "produce-stall" ? <><ObjectAt item="apple" x={29} y={95} /><ObjectAt item="apple" x={109} y={114} /><ObjectAt item="coin" x={164} y={116} /></> : <><ObjectAt item="shirt" x={29} y={91} /><ObjectAt item="bag" x={102} y={107} /><ObjectAt item="shirt" x={165} y={88} /></>}</>;
     case "cafe-counter":
-      return <><rect x="33" y="27" width="174" height="101" rx="9" fill="#5b7371" /><path d="M49 53h83m-83 21h128m-128 23h93" stroke="#f8e3b4" strokeWidth="5" /><path d="M18 190h219v41H18Z" fill="#c88b6a" /><ObjectAt item="dumplings" x={51} y={127} /><ObjectAt item="tea" x={148} y={132} /></>;
+      return <><rect x="33" y="27" width="174" height="101" rx="9" fill="#5b7371" /><path d="M49 53h83m-83 21h128m-128 23h93" stroke="#f8e3b4" strokeWidth="5" /><path d="M18 190h152v41H18Z" fill="#c88b6a" /><ObjectAt item="dumplings" x={27} y={127} /><ObjectAt item="tea" x={96} y={132} /></>;
     case "hotel-desk":
-      return <><rect x="26" y="29" width="158" height="118" rx="11" fill="#b6b4cc" /><rect x="43" y="48" width="124" height="80" rx="8" fill="#d6ebed" /><path d="M105 48v80" /><path d="M9 161h213v78H9Z" fill="#ce9d78" /><path d="M10 164h212m-189 34h164" stroke="#f6d398" strokeWidth="10" /><ObjectAt item="key" x={94} y={109} /></>;
+      return <><rect x="26" y="29" width="158" height="118" rx="11" fill="#b6b4cc" /><rect x="43" y="48" width="124" height="80" rx="8" fill="#d6ebed" /><path d="M105 48v80" /><path d="M9 161h155v78H9Z" fill="#ce9d78" /><path d="M10 164h154m-128 34h104" stroke="#f6d398" strokeWidth="10" /><ObjectAt item="key" x={69} y={109} /></>;
     case "guest-corridor":
       return <><rect x="33" y="35" width="107" height="190" rx="10" fill="#b98d80" /><path d="M44 52h86v166H44Z" fill="#ddae89" /><circle cx="114" cy="139" r="5" fill="#f9df91" /><path d="M152 201h103v22H152Zm8 20v22m80-22v22" fill="#98aba3" /><ObjectAt item="towel" x={157} y={111} /><ObjectAt item="luggage" x={197} y={151} /></>;
     case "transit":
@@ -46,26 +45,20 @@ function ObjectAt({ item, x, y }: { item: Vocabulary["image"]; x: number; y: num
   return <svg x={x} y={y} width="72" height="62" viewBox="0 0 160 140"><Food item={item} /></svg>;
 }
 
-export function WorldScene({ venue, guide, items }: {
-  venue: Venue; guide: PengyouProfile; items: Record<string, Vocabulary>;
+export function WorldScene({ venue, cast, items }: {
+  venue: Venue; cast: SceneCast; items: Record<string, Vocabulary>;
 }) {
   const setup = worlds[venue];
   return (
-    <div className="visit-view world-view">
+    <div className="visit-view world-view" data-venue={venue} aria-hidden="true">
       <svg viewBox="0 0 480 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true" stroke="#55475b" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round">
         <path d="M0 0h480v280H0Z" fill={setup.wall} stroke="none" />
         <path d="M0 183h480v97H0Z" fill={setup.ground} stroke="none" />
         <VenueDetails venue={venue} />
-        <ellipse cx="337" cy="246" rx="88" ry="15" fill="#564455" opacity=".15" stroke="none" />
-        <path d="M257 240v-27q0-51 77-51t77 51v27Z" fill={setup.costume} />
-        <path d="M313 151h42v28q-21 21-42 0Z" fill="#d9956f" />
-        <ellipse cx="333" cy="125" rx="54" ry="49" fill="#efb38b" />
-        <path d="M279 122q-6-58 54-59 53 0 56 60-25-13-40-35-28 23-70 34Z" fill={setup.hair} />
-        <path d="M310 127v2m46-2v2m-36 20q13 11 26 0m-12-18-4 8h8" fill="none" />
-        <circle cx="297" cy="142" r="6" fill="#d98779" stroke="none" /><circle cx="368" cy="142" r="6" fill="#d98779" stroke="none" />
+        <path d="M300 197h153m-142 18h114" fill="none" stroke={setup.wall} opacity=".42" />
         {Object.values(items).slice(0, 2).map((item, index) => <ObjectAt key={index} item={item.image} x={117 + index * 56} y={190} />)}
       </svg>
-      <Pengyou profile={guide} scene decorative />
+      <SceneCharacters cast={cast} />
     </div>
   );
 }

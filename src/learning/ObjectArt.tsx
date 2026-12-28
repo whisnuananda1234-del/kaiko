@@ -1,9 +1,7 @@
 import type { ObjectIllustration } from "./model";
 
-export function ObjectArt({ item }: { item: ObjectIllustration }) {
+export function ObjectArt({ item }: { item: Exclude<ObjectIllustration, "person"> }) {
   switch (item) {
-    case "person":
-      return <><path fill="#659680" d="M36 128v-16q0-29 44-29t44 29v16Z" /><ellipse fill="#ecab80" cx="80" cy="56" rx="32" ry="38" /><path fill="#514057" d="M48 55q-11-44 28-47 39-3 40 44-14 0-32-21-13 17-36 24Z" /><path fill="none" d="M65 58h2m25 0h2m-22 18q8 8 16 0" /></>;
     case "name-card":
     case "passport":
       return <><rect x="27" y="24" width="106" height="88" rx="12" fill={item === "passport" ? "#963f55" : "#58a5b1"} /><rect x="38" y="36" width="84" height="63" rx="6" fill="#fff9e7" stroke="none" /><circle cx="59" cy="58" r="10" fill="#f0ba8d" /><path d="M47 81q12-24 24 0Zm38-26h22m-22 14h22m-22 14h13" fill="#679aa4" /></>;

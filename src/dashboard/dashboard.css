@@ -2,7 +2,7 @@
   --rail: #edf0f6;
   --copy: var(--muted);
   --gap: 14px;
-  --curve: 24px;
+  --curve: 18px;
   min-height: 100dvh;
   background: var(--surface);
   padding-bottom: calc(98px + env(safe-area-inset-bottom));
@@ -54,14 +54,20 @@
   letter-spacing: -0.055em;
 }
 .account {
+  min-height: 44px;
   color: var(--accent-text);
   gap: 5px;
   font-weight: 900;
   font-size: 0.94rem;
 }
-.account svg:last-child {
-  margin-left: 9px;
-  width: 36px;
+.account-avatar {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-left: 7px;
+  border-radius: 50%;
+  background: var(--accent-surface);
 }
 .account svg:first-child {
   width: 20px;
@@ -110,7 +116,7 @@
   font-weight: 800;
 }
 .dash h2 {
-  font-size: 1.24rem;
+  font-size: 1.22rem;
 }
 .greeting {
   margin: 12px 0;
@@ -120,7 +126,7 @@
   font-size: 0.81rem;
   color: var(--accent-text);
   font-weight: 850;
-  min-height: 40px;
+  min-height: 44px;
 }
 .level > i {
   display: flex;
@@ -154,8 +160,10 @@
 }
 .today > section {
   padding: 19px 20px;
+  border: 1px solid var(--accent-border);
 }
-.streak {
+.today .streak {
+  border-color: var(--line);
   background: var(--accent-surface);
   display: flex;
   flex-direction: column;
@@ -180,26 +188,14 @@
   margin-top: 3px;
 }
 .flight {
-  width: 40%;
   position: absolute;
-  right: -1%;
-  top: 0;
+  width: min(36%, 144px);
+  right: 4%;
+  top: 1%;
   z-index: -1;
-  transform: translateY(-3%);
-}
-.flight svg {
-  width: 100%;
-}
-.pengyou.scene-art {
-  height: auto;
-  aspect-ratio: auto;
 }
 .flight .pengyou {
-  position: absolute;
-  width: 72%;
-  right: 5%;
-  top: 3%;
-  transform: rotate(12deg);
+  width: 100%;
 }
 .cover,
 .resume-action:after {
@@ -258,13 +254,13 @@
   container-type: inline-size;
 }
 .resume {
-  background: var(--accent-selected);
+  background: var(--accent-surface);
   min-height: 198px;
   display: flex;
   align-items: center;
 }
 .resume-text {
-  width: 58%;
+  width: 54%;
 }
 .dash .eyeline {
   font-size: 0.78rem;
@@ -301,7 +297,7 @@
   color: white;
   gap: 14px;
   justify-content: center;
-  min-height: 42px;
+  min-height: 44px;
   padding-inline: 19px;
   border-radius: 13px;
   font-size: 0.92rem;
@@ -335,7 +331,6 @@
   bottom: 6%;
   width: 78%;
   left: 7%;
-  transform: rotate(-6deg);
 }
 .dash-block {
   margin-top: 25px;
@@ -391,30 +386,20 @@
 .drill:hover {
   border-color: var(--accent-border);
 }
-.tool-art,
-.panda-art {
-  width: 50%;
-  max-width: 114px;
+.practice-art {
+  width: min(46%, 115px);
   position: absolute;
-  right: 4%;
-  bottom: 1%;
+  right: 3%;
+  bottom: 2%;
   z-index: -1;
-  transition: transform 0.16s;
 }
-.panda-art {
-  width: 55%;
-  bottom: 0;
-  right: 0;
-}
-.panda-art svg {
-  position: absolute;
-  width: 36%;
-  top: 5%;
-  left: -18%;
-}
-.drill:hover .tool-art,
-.drill:hover .panda-art {
-  transform: translateY(-4px);
+@media (prefers-reduced-motion: no-preference) {
+  .practice-art {
+    transition: transform 0.16s;
+  }
+  .drill:hover .practice-art {
+    transform: translateY(-3px);
+  }
 }
 .drill:hover i {
   background: var(--accent-selected);
@@ -570,9 +555,10 @@
   .dash nav a[aria-current] {
     background: var(--accent-surface);
   }
-  .account svg:last-child {
-    width: 42px;
-    margin-left: 16px;
+  .account-avatar {
+    width: 40px;
+    height: 40px;
+    margin-left: 12px;
   }
   .account {
     font-size: 1rem;
@@ -588,14 +574,12 @@
     font-size: 1.5rem;
   }
   .today {
-    grid-template-columns: 1.34fr 1fr;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
   }
   .today > section {
     padding: 26px;
   }
   .today .resume {
-    grid-column: 1;
-    grid-row: 1;
     min-height: 254px;
   }
 
@@ -637,9 +621,9 @@
     margin-top: 6px;
   }
   .flight {
-    width: min(49%, 225px);
-    top: 2%;
-    right: -1%;
+    width: min(45%, 148px);
+    top: 7%;
+    right: 2%;
   }
   .activity-week {
     margin-top: auto;
@@ -690,22 +674,16 @@
   }
   .trail:not(.expanded) {
     flex-direction: row;
-    gap: 0;
+    gap: 24px;
   }
   .trail:not(.expanded) li {
     flex: 1;
   }
   .trail:not(.expanded) li + li:before {
-    height: 5px;
-    top: 20px;
-    left: -50%;
-    width: 100%;
-  }
-  .trail:not(.expanded) button {
-    flex-direction: column;
-    text-align: center;
-    gap: 7px;
-    font-size: 0.88rem;
+    width: 1px;
+    height: 100%;
+    top: 0;
+    left: -12px;
   }
 
   .expanded {
@@ -1017,18 +995,9 @@ body:has(.dash dialog[open]) {
     font-size: 0.82rem;
   }
   .flight {
-    width: 118px;
-    top: -1%;
-    right: 0;
-  }
-  .flight svg {
-    height: 80px;
-    width: 108px;
-    margin-left: auto;
-  }
-  .flight .pengyou {
-    width: 68%;
-    right: 7%;
+    width: 77px;
+    top: 0;
+    right: 5%;
   }
   .streak .activity-week {
     margin-top: auto;
@@ -1052,7 +1021,7 @@ body:has(.dash dialog[open]) {
   .resume-action {
     padding-inline: 12px;
     gap: 8px;
-    min-height: 40px;
+    min-height: 44px;
   }
   .dash-block {
     margin-top: 18px;
@@ -1066,23 +1035,6 @@ body:has(.dash dialog[open]) {
   .drill {
     min-height: 114px;
     padding: 13px;
-  }
-  .tool-art,
-  .panda-art {
-    width: min(46%, 82px);
-    bottom: 1%;
-  }
-  .tool-art {
-    max-width: 74px;
-  }
-  .drill.chat .panda-art {
-    bottom: -1%;
-    right: 2%;
-  }
-  .panda-art svg {
-    width: 30%;
-    left: -14%;
-    top: 13%;
   }
   .drill strong {
     font-size: 0.99rem;
@@ -1112,10 +1064,6 @@ body:has(.dash dialog[open]) {
   .drill strong {
     font-size: 0.9rem;
   }
-  .tool-art,
-  .panda-art {
-    width: 45%;
-  }
   .dash .unit-title {
     gap: 6px;
   }
@@ -1139,7 +1087,7 @@ body:has(.dash dialog[open]) {
     left: 9%;
   }
   .flight {
-    width: min(46%, 210px);
+    width: min(45%, 148px);
   }
 }
 @media (min-width: 800px) and (max-width: 1000px) {
@@ -1175,25 +1123,50 @@ body:has(.dash dialog[open]) {
   margin-top: 12px;
 }
 .dash .course-reception {
-  width: 43%;
-  right: 0;
-  bottom: 0;
+  inset: 0 0 0 auto;
+  width: 45%;
   overflow: hidden;
-  aspect-ratio: 5 / 4;
-  border-radius: 18px 0 0 0;
+  aspect-ratio: auto;
 }
 .course-reception .world-view {
   position: relative;
   width: 100%;
   height: 100%;
+  aspect-ratio: auto;
+  border-radius: 0;
 }
-.course-reception .world-view .pengyou {
-  width: 28%;
-  left: 8%;
-  bottom: 0;
-  transform: none;
-}
-.course-reception svg {
+.course-reception .world-view svg {
   width: 100%;
   height: 100%;
+}
+.course-reception .scene-cast > .cast-guide {
+  left: auto;
+  right: 4%;
+  width: 75%;
+  height: 80%;
+  bottom: 3%;
+}
+.course-unit .trail :is(button, a) {
+  gap: clamp(6px, 1.5vw, 14px);
+}
+.course-unit .path-companion {
+  width: clamp(45px, 12vw, 64px);
+  flex: none;
+}
+.course-unit .trail b {
+  flex: none;
+}
+.curriculum-preview {
+  padding-top: 24px;
+}
+.curriculum-preview .unit-summary {
+  min-height: 64px;
+  padding: 6px 12px;
+}
+.curriculum-preview .unit-summary .pengyou {
+  width: 58px;
+  flex: none;
+}
+.curriculum-preview .unit-summary > span {
+  text-align: right;
 }

@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { Pengyou } from "@/components/Pengyou";
+import { profileFor } from "@/pengyou/profiles";
 import type { ModuleSummary } from "@/content/catalog";
 import type { Lesson } from "./model";
 import { canEnterModule, useCurriculumProgress } from "./progress";
@@ -23,6 +25,7 @@ export function ModuleGate({ lesson, modules }: {
         lesson={lesson}
         stageId={entry.stageId}
         nextModule={nextModule}
+        endsStage={modules[index + 1]?.stageId !== entry.stageId}
       />
     );
   }
@@ -30,6 +33,7 @@ export function ModuleGate({ lesson, modules }: {
   return (
     <div className="player" data-stage={entry.stageId}>
       <main className="module-gate">
+        <Pengyou profile={profileFor(entry.assignment.guide)} pose={ready ? "encouraging" : "thinking"} sizes="132px" decorative />
         <h1>{entry.title}</h1>
         <p>{ready ? entry.objective : "Checking course progress…"}</p>
         {ready && prerequisite && <p>Complete {prerequisite.title} to continue.</p>}
