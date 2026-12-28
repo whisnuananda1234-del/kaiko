@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "test": "node --test tests/restaurant.test.mjs",
+    "test": "node --test tests/*.test.mjs",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
@@ -12,6 +12,8 @@
   },
   "dependencies": {
     "@fontsource-variable/nunito": "^5.3.1",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.120.1",
     "lucide-react": "^1.91.0",
     "next": "^16.0.0",
     "openai": "^7.74.0",
@@ -19,6 +21,7 @@
     "react-dom": "^19.2.0"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.3",
     "@tailwindcss/postcss": "^4.1.0",
     "@types/node": "^24",
     "@types/react": "^19",

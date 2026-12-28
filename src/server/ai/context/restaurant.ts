@@ -133,13 +133,13 @@ function collect(value: unknown, lines: Set<string>) {
 }
 const digest = (id: string, zh: string) => createHash("sha256").update(id + ":" + zh).digest("hex");
 const generated = new Map<string, number>();
-export function remember(id: string, zh: string) {
+export function remember(id: string, zh: string, account: string) {
   if (generated.size >= 128) generated.delete(generated.keys().next().value!);
-  generated.set(digest(id, zh), Date.now() + 600000);
+  generated.set(digest(account + ":" + id, zh), Date.now() + 600000);
 }
-export function speechSource(lesson: typeof restaurant, zh: string) {
+export function speechSource(lesson: typeof restaurant, zh: string, account: string) {
   const lines = new Set<string>();
   collect(lesson, lines);
   if (lines.has(zh)) return "fixed";
-  return (generated.get(digest(lesson.id, zh)) ?? 0) > Date.now() ? "generated" : null;
+  return (generated.get(digest(account + ":" + lesson.id, zh)) ?? 0) > Date.now() ? "generated" : null;
 }

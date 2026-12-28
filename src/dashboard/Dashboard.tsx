@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import type { streakFor } from "@/account/streak";
 import type { ModuleSummary } from "@/content/catalog";
 import { useCurriculumProgress } from "@/learning/progress";
 import { WorldScene } from "@/learning/WorldScene";
@@ -51,17 +52,17 @@ function initial() {
   return "home" as const;
 }
 
-export function Week() {
+export function Week({ streak }: { streak?: ReturnType<typeof streakFor> }) {
   return (
     <ol className="activity-week" aria-label="This week">
       {week.map((day, i) => (
         <li
           key={day}
-          aria-current={i === learner.streak - 1 ? "date" : undefined}
+          aria-current={i === (streak?.weekday ?? learner.streak - 1) ? "date" : undefined}
         >
           <span>{day}</span>
           <b>
-            {i < learner.streak && (
+            {(streak?.practiced[i] ?? i < learner.streak) && (
               <Check size={16} strokeWidth={4} aria-label="Practiced" />
             )}
           </b>
@@ -84,7 +85,15 @@ const baseline: ProgressState = {
   finished: [],
 };
 const storageKey = "kaiko.dashboard.demo.1";
-export function Dashboard({ modules }: { modules: ModuleSummary[] }) {
+export function Dashboard({ modules, learnerName, accountState, streakData }: {
+  modules: ModuleSummary[];
+  learnerName?: string;
+  accountState: "guest" | "signed-in" | "unavailable";
+  streakData?: ReturnType<typeof streakFor>;
+}) {
+  const name = learnerName ?? learner.name;
+  const signedIn = accountState === "signed-in";
+  const streak = streakData ?? (signedIn ? { count: 0, weekday: -1, practiced: week.map(() => false) } : undefined);
   const page = useSyncExternalStore(subscribe, route, initial);
   const [panel, open] = useState<Panel | null>(null);
   const [stats, update] = useState(baseline);
@@ -139,7 +148,7 @@ export function Dashboard({ modules }: { modules: ModuleSummary[] }) {
   const sample = records[featuredIndex];
   const progressInLesson = courseComplete ? 100 : Math.round((100 * sample.finished) / featured.activityCount);
   const guide = profileFor(featured.assignment.guide);
-  const xp = stats.xp + modules.reduce((total, module, index) => total + (records[index].completed ? module.xp : 0), 0);
+  const xp = (signedIn ? 0 : stats.xp) + modules.reduce((total, module, index) => total + (records[index].completed ? module.xp : 0), 0);
   const href = "/learn/" + featured.id;
   const progress = done ? 100 : stats.step * 20;
   const level = (
@@ -149,7 +158,7 @@ export function Dashboard({ modules }: { modules: ModuleSummary[] }) {
         <i />
         <i />
       </i>
-      {learner.stage} · Level {learner.level}
+      {signedIn ? "Stage " + featured.stageId : learner.stage + " · Level " + learner.level}
       <ChevronDown size={16} strokeWidth={3} />
     </button>
   );
@@ -175,11 +184,11 @@ export function Dashboard({ modules }: { modules: ModuleSummary[] }) {
           <button
             className="account"
             onClick={() => open("profile")}
-            aria-label={"View " + learner.name + "'s progress, " + xp + " XP"}
+            aria-label={"View " + name + "'s progress, " + xp + " XP"}
           >
             <Bolt />
             {xp.toLocaleString("en-US")} XP
-            <span className="account-avatar" aria-hidden="true">{learner.name.slice(0, 1)}</span>
+            <span className="account-avatar" aria-hidden="true">{name.slice(0, 1)}</span>
           </button>
         </div>
       </header>
@@ -188,9 +197,13 @@ export function Dashboard({ modules }: { modules: ModuleSummary[] }) {
           <>
             <div className="greeting">
               <h1>
-                <span lang="zh-Hans">你好</span>, {learner.name}
+                <span lang="zh-Hans">你好</span>, {name}
               </h1>
-              {level}
+              <div className="dashboard-identity">
+                {level}
+                {accountState === "guest" && <Link href="/auth" className="dashboard-signin">Sign in</Link>}
+                {accountState === "unavailable" && <Link href="/account" className="dashboard-signin">Account</Link>}
+              </div>
             </div>
             <div className="today">
               <section className="resume" aria-label="Continue learning">
@@ -232,10 +245,10 @@ export function Dashboard({ modules }: { modules: ModuleSummary[] }) {
                 <Flight />
                 <h2>
                   <Flame />
-                  {learner.streak}-day streak
+                  {streak?.count ?? learner.streak}-day streak
                 </h2>
-                <p>Keep it up, {learner.name}!</p>
-                <Week />
+                <p>Keep it up, {name}!</p>
+                <Week streak={streak} />
                 <button
                   type="button"
                   className="cover"
@@ -395,10 +408,13 @@ export function Dashboard({ modules }: { modules: ModuleSummary[] }) {
             <Profile
               close={() => open(null)}
               streak={panel === "streak"}
+              learnerName={name}
+              signedIn={signedIn}
+              streakCount={streak?.count}
               xp={xp}
               completed={records.filter((record) => record.completed).length}
               total={modules.length}
-              week={<Week />}
+              week={<Week streak={streak} />}
             />
           ) : (
             <ActivityPanel

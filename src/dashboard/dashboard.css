@@ -1170,3 +1170,11 @@ body:has(.dash dialog[open]) {
 .curriculum-preview .unit-summary > span {
   text-align: right;
 }
+
+.dashboard-identity { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; column-gap: 12px; }
+.dashboard-signin { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent-text); font-size: .86rem; font-weight: 850; }
+.dashboard-signin:hover { text-decoration: underline; }
+@media (max-width: 420px) {
+  .dashboard-identity { gap: 0 6px; }
+  .greeting { flex-wrap: wrap; column-gap: 8px; }
+}

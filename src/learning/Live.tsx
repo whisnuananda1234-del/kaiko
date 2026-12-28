@@ -12,14 +12,13 @@ import type { Reply, Turn, Usage } from "./interaction";
 import { encodeVoice } from "./speech";
 
 const endpoint = "/api/restaurant";
-async function request(token: string, body: object, signal?: AbortSignal) {
+async function request(body: object, signal?: AbortSignal) {
   try {
     const response = await fetch(endpoint, {
       method: "POST",
       redirect: "error",
       headers: {
         "Content-Type": "application/json",
-        Authorization: "Bearer " + token,
         "X-Request-ID": crypto.randomUUID(),
       },
       body: JSON.stringify(body),
@@ -61,7 +60,7 @@ export function LessonSession({
   preview?: boolean;
   children: (mode: ReactNode, enabled: boolean) => ReactNode;
 }) {
-  const [token, setToken] = useState("");
+  const [enabled, enable] = useState(false);
   const [available, offer] = useState(false);
   const [usage, report] = useState<Usage>();
   const history = useRef<Turn[]>([]);
@@ -78,7 +77,7 @@ export function LessonSession({
   useEffect(() => {
     history.current = history.current.filter((t) => t.stage <= stage);
   }, [stage]);
-  const live: Session | null = token
+  const live: Session | null = enabled
     ? {
         tutor: lesson.activities[stage - 1]
           ? lesson.assignment[
@@ -99,7 +98,6 @@ export function LessonSession({
                 ? { action: "turn", text: input }
                 : { action: "turn", wav: await encodeVoice(input) };
           const r = await request(
-            token,
             { ...data, module: lesson.id, stage, selections, history: history.current },
             signal,
           );
@@ -116,7 +114,6 @@ export function LessonSession({
         },
         async audio(text, role, signal) {
           const r = await request(
-            token,
             { action: "audio", module: lesson.id, text, role },
             signal,
           );
@@ -131,18 +128,18 @@ export function LessonSession({
       {children(
         <Mode
           available={available}
-          usage={token ? usage : undefined}
-          unlock={async (value) => {
-            const r = await request(value, { action: "unlock", module: lesson.id });
+          usage={enabled ? usage : undefined}
+          unlock={async () => {
+            const r = await request({ action: "unlock", module: lesson.id });
             report((await r.json()).usage);
-            setToken(value);
+            enable(true);
           }}
           leave={() => {
-            setToken("");
+            enable(false);
             history.current = [];
           }}
         />,
-        !!token,
+        enabled,
       )}
     </SessionContext.Provider>
   );
@@ -155,7 +152,7 @@ function Mode({
 }: {
   available: boolean;
   usage?: Usage;
-  unlock: (value: string) => Promise<void>;
+  unlock: () => Promise<void>;
   leave: () => void;
 }) {
   const [open, toggle] = useState(false);
@@ -180,12 +177,12 @@ function Mode({
         <div className="session-box">
           {usage ? (
             <>
-              <b>Live AI · shared prototype usage</b>
+              <b>Live AI · your account usage</b>
               <p>
                 {usage.remaining} requests left · {usage.tokens} tutor tokens ·{" "}
-                {usage.transcribedSeconds.toFixed(1)} s transcribed ·{" "}
-                {usage.assessedSeconds.toFixed(1)} s assessed ·{" "}
-                {usage.characters} characters voiced
+                {usage.transcribedSeconds.toFixed(1)} s submitted for transcription ·{" "}
+                {usage.assessedSeconds.toFixed(1)} s submitted for assessment ·{" "}
+                {usage.characters} characters submitted for synthesis
               </p>
               <p>
                 Estimated ${usage.estimatedUsd.toFixed(4)}{" "}
@@ -205,13 +202,10 @@ function Mode({
               onSubmit={async (e) => {
                 e.preventDefault();
                 if (pending) return;
-                const value = String(
-                  new FormData(e.currentTarget).get("access"),
-                );
                 wait(true);
                 show("");
                 try {
-                  await unlock(value);
+                  await unlock();
                   toggle(false);
                 } catch (e) {
                   show((e as Error).message);
@@ -226,16 +220,6 @@ function Mode({
                 and Microsoft Azure. Avoid personal details. Mock practice stays
                 on this device.
               </p>
-              <label>
-                Prototype access token
-                <input
-                  type="password"
-                  required
-                  name="access"
-                  autoComplete="off"
-                  maxLength={180}
-                />
-              </label>
               {error && <p role="alert">{error}</p>}
               <button disabled={pending}>
                 {pending ? "Checking…" : "Enable live AI"}

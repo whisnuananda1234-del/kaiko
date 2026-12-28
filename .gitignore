@@ -10,3 +10,6 @@ next-env.d.ts
 .vercel/
 .DS_Store
 /public/audio/curriculum/
+
+/supabase/.temp/
+/supabase/.branches/

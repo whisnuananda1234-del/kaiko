@@ -6,9 +6,9 @@ KAIKO is a standalone, mobile-first consumer Mandarin learning platform for adul
 
 ## Learning and practice
 
-Ayu's starting XP, streak and level are fictional. Lesson completion and review progress stay in the current browser. A completed module earns XP once. The existing restaurant visit keeps its `kaiko.lesson.2.restaurant` progress key, and the legacy hotel review and four practice activities stay accessible through Journey and Practice.
+Guests can explore with Ayu’s sample dashboard and browser-local progress. Sign in to sync lesson progress across devices, review learning history, and manage a profile. Use **Profile → Import guest progress** to copy your own existing browser progress. The legacy hotel review and four quick practice activities remain accessible through Journey and Practice.
 
-Lessons start in Mock mode. Local recording and typed practice work without provider credentials. Optional Live AI sends submitted recordings or text to configured providers. See [AI setup and limits](docs/AI_ARCHITECTURE.md). Café quick practice uses scripted choices.
+Lessons start in Mock mode. Local recording and typed practice work without provider credentials. Optional Live AI is available to verified accounts when providers and durable account quotas are configured. It sends submitted recordings or text to configured providers. See [AI setup and limits](docs/AI_ARCHITECTURE.md). Café quick practice uses scripted choices.
 
 ## Local development
 
@@ -21,13 +21,13 @@ npm run dev -- --hostname 127.0.0.1
 
 Open [KAIKO locally](http://127.0.0.1:3000). Open [the curriculum preview](http://127.0.0.1:3000/dev/curriculum) in development to inspect any module with temporary progress. Use the port printed by Next.js if 3000 is occupied. Stop the server with Ctrl+C. In PowerShell, use npm.cmd if script execution is restricted.
 
-No environment file is required. [.env.example](.env.example) lists the optional provider and budget settings. Use an ignored .env.local for local values when integrations are approved.
+Guest mode works without an environment file. For accounts and cloud progress, configure the Supabase project and apply the SQL migrations using the [database setup guide](docs/DATABASE.md). Copy settings from [.env.example](.env.example) to an ignored `.env.local` for development.
 
 ## Verification
 
 | Command | Purpose |
 | --- | --- |
-| `npm test` | Validate activities and the shared AI route with provider calls intercepted on Node 24 |
+| `npm test` | Validate curriculum, provider adapters, progress transactions, quotas and row isolation on Node 24 |
 | `npm run lint` | Run ESLint with zero warnings allowed |
 | `npm run typecheck` | Generate Next.js route types and check strict TypeScript without emitting files |
 | `npm run build` | Produce the optimized Next.js build |
@@ -45,14 +45,14 @@ Shared UI lives in src/components. The following directories separate content, p
 | src/dashboard | Mock activities, navigation, scene artwork and sample progress |
 | data/curriculum | Editable curriculum registry and new module content |
 | src/content | Server content loader, stage metadata and the existing restaurant visit |
-| src/learning | Lesson player, exercise evaluation, audio and local progress |
+| src/learning | Lesson player, exercise evaluation, guest progress and cloud synchronization |
+| src/account | Account presentation and profile settings |
+| supabase | Reproducible database migrations, local setup and auth email templates |
 | src/pengyou | Character identities and empty class assignment list |
 | src/server/ai/providers | Separate OpenAI and Azure Speech adapters |
 | src/server/ai/context | Conversation history and instruction assembly |
 | src/server/ai/retrieval | Approved BAMA source retrieval |
 | src/server/ai/usage | Token accounting and configurable limits |
-
-Supabase is planned for future persistence and authentication. No Supabase dependency or connection is required.
 
 ## Project documents
 
@@ -61,3 +61,4 @@ Supabase is planned for future persistence and authentication. No Supabase depen
 - [Curriculum](docs/CURRICULUM.md)
 - [AI architecture](docs/AI_ARCHITECTURE.md)
 - [Development roadmap](docs/DEVELOPMENT_ROADMAP.md)
+- [Database and accounts](docs/DATABASE.md)

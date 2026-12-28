@@ -66,6 +66,9 @@ export function Profile({
   total,
   streak,
   week,
+  learnerName,
+  signedIn,
+  streakCount,
   close,
 }: {
   close: () => void;
@@ -73,6 +76,9 @@ export function Profile({
   completed: number;
   total: number;
   streak: boolean;
+  learnerName: string;
+  signedIn: boolean;
+  streakCount?: number;
   week: ReactNode;
 }) {
   return (
@@ -80,12 +86,12 @@ export function Profile({
       <Pengyou profile={streak ? ping : qing} pose={streak ? "celebrating" : "greeting"} />
       <h2 id="dialog-title">
         {streak
-          ? learner.streak + " days in a row"
-          : learner.name + "’s progress"}
+          ? (streakCount ?? learner.streak) + " days in a row"
+          : learnerName + "’s progress"}
       </h2>
       <p>
         {streak
-          ? "You practiced every day from Monday to Friday. Come back tomorrow to keep your streak going."
+          ? signedIn ? "Complete a lesson activity to record a practice day." : "You practiced every day from Monday to Friday. Come back tomorrow to keep your streak going."
           : learner.stage +
             " · Level " +
             learner.level +
@@ -96,7 +102,7 @@ export function Profile({
       <div className="week-detail">{week}</div>
       <p>
         {streak
-          ? "Sample week · Friday"
+          ? signedIn ? "Practice days use UTC" : "Sample week · Friday"
           : `${completed} of ${total} modules complete`}
       </p>
       <a
@@ -107,6 +113,7 @@ export function Profile({
         {streak ? "Choose a practice" : "View journey"}
         <ChevronRight size={18} />
       </a>
+      {signedIn && <div><Link className="text-link" href="/account">Manage account</Link></div>}
       <Link className="text-link" href="/characters">
         Meet the Pengyou
       </Link>

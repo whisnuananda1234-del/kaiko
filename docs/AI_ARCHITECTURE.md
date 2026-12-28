@@ -1,14 +1,14 @@
-# KAIKO lesson AI and voice · Step 8
+# KAIKO lesson AI and voice · Step 10
 
 All ten [curriculum modules](CURRICULUM.md) start in **Mock** and work without provider credentials. Optional Live AI is available for the configured speaking and dialogue activities. The dashboard and café quick practice remain local. The learning material and generated responses are pending teacher validation.
 
-## Enabling the prototype
+## Enabling Live AI
 
 1. Use Node 24, run `npm ci` and work on localhost or a trusted HTTPS origin. Copy [.env.example](../.env.example) to the ignored `.env.local` if it does not already exist. Keep provider secrets on the server. Never prefix them with NEXT_PUBLIC_.
 2. Supply OPENAI_API_KEY, AZURE_SPEECH_KEY and AZURE_SPEECH_REGION. Use the short Azure resource region, for example eastasia. Check model access, Speech resource capabilities, regional voices and provider spending limits in the respective accounts.
-3. Set AI_PROTOTYPE_TOKEN to a separate random secret of 32–180 printable ASCII characters without spaces. One local generation command is `node -p "require('node:crypto').randomBytes(32).toString('hex')"`. Share only this temporary prototype secret with authorized testers. Rotate it between test groups.
-4. Review rates and quotas below. Set AI_ENABLED=true only for authorized live use and restart the Next server. Missing keys, an invalid token or unsupported voice name leave live mode unavailable.
-5. Open [the visit](http://127.0.0.1:3000/learn/restaurant), select **Mock** in the header and enter the prototype secret. Unlock checks access locally on the server. Live AI turns, hints and audio can incur charges, including automatic playback of the waiter’s response. The **Live AI** menu shows the latest shared usage snapshot and a switch back to Mock. Reloading also clears access. Set AI_ENABLED=false and restart to disable the route for everyone.
+3. Apply the Supabase migrations and set the server-only SUPABASE_SECRET_KEY. See the [database setup guide](DATABASE.md).
+4. Review rates and quotas. Set AI_ENABLED=true only for authorized live use and restart the Next server.
+5. Sign in with a verified account. Open a lesson and select **Mock**, then **Enable live AI**. Live AI turns, hints and audio can incur charges, including automatic playback of the waiter’s response. The **Live AI** menu shows current account usage and a switch back to Mock.
 
 Step 7 and Step 8 used mocked provider calls for verification. Catalog availability and SDK compatibility were checked on 14 December 2026. Account entitlement, resource region, latency, speech quality and actual billing remain unverified.
 
@@ -23,7 +23,7 @@ The browser uses [Live.tsx](../src/learning/Live.tsx) and [typed lesson data](..
 | synthesis.ts | AZURE_SPEECH_VOICE defaults to zh-CN-XiaoxiaoNeural. AZURE_WAITER_VOICE optionally overrides it for the waiter. Use a [supported Mainland Mandarin neural voice](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support). The [regional TTS endpoint](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/rest-text-to-speech) receives escaped SSML and returns 24 kHz mono MP3. |
 | pronunciation.ts | The [short audio REST endpoint](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/rest-speech-to-text-short) uses zh-CN, detailed results and a base64 JSON Pronunciation-Assessment header. Only guided voice turns use the server-selected reference. The request asks for word granularity, comprehensive assessment and a hundred-point scale. |
 
-Check documentation, pricing and test the contract again before changing models. The lightweight and real-time model variables remain unused. There is no streaming, external retrieval, database or payment integration.
+Check documentation, pricing and test the contract again before changing models. The lightweight and real-time model variables remain unused. Step 10 stores account usage and returned assessments in PostgreSQL.
 
 ## Guided and flexible practice
 
@@ -42,25 +42,29 @@ Voice notes go to OpenAI transcription first. The returned words appear unchange
 
 **Lexical tone scores are withheld.** A transcript, pinyin or general pronunciation score cannot establish tone accuracy. Before exposing any such metric, independently compare representative learner recordings against qualified Mandarin judgments across individual tone contrasts and connected speech. Document error patterns and agree on acceptance criteria.
 
-Live playback asks for Azure audio for lesson vocabulary, sentences and dialogue. Fixed lines are cached in memory by region, voice and text, up to 96 entries per process. The server permits only fixed lesson text and up to 128 hashes of validated generated lines for ten minutes. Generated MP3s are reused by the mounted player. Speed changes between 1× and 0.75× are local. If playback is blocked, tap to replay. Device Mandarin speech, bundled clips when present and readable text provide fallbacks.
+Live playback asks for Azure audio for lesson vocabulary, sentences and dialogue. Fixed lines are cached in memory by region, voice and text, up to 96 entries per process. The server permits only fixed lesson text and up to 128 hashes of validated generated lines scoped to the account for ten minutes per server process. Generated MP3s are reused by the mounted player. Speed changes between 1× and 0.75× are local. If playback is blocked, tap to replay. Device Mandarin speech, bundled clips when present and readable text provide fallbacks.
 
 ## Access, privacy and limits
 
-GET /api/restaurant reports only whether configuration is present. Every POST checks the browser origin against the request scheme and host and compares a bearer secret on the server. Keep reverse proxy host and scheme consistent. The JSON body is capped at 1,080,000 bytes. Actions are unlock, turn, hint and audio. The endpoint path is retained for compatibility. A module ID scopes activity context and authorized audio. Requests without an ID use the original restaurant module. The browser cannot choose a provider URL, reference, prompt, model or voice ID. Inputs use strict field lists and short bounded strings. Use a private, single-process prototype deployment.
+The lesson API checks a verified account and the request origin before accepting Live AI requests. Keep reverse proxy host and scheme consistent. It caps JSON at 1,080,000 bytes and accepts unlock, turn, hint and audio actions. A module ID scopes activity context and authorized audio. The browser cannot choose a provider URL, reference, prompt, model or voice ID. Inputs use strict field lists and short bounded strings.
 
-The browser holds access, recent turns and recordings in memory. Leaving an activity releases microphone tracks and temporary recording URLs. Local storage retains only lesson state. KAIKO does not log secrets, raw recordings or transcripts. Responses use private, no-store caching. Live providers process submitted content under their own account policies. Check retention terms and disable body and authorization logging at any proxy. Cancelling an in-flight operation cannot reverse a charge already incurred.
+The browser holds recent turns and recordings in memory. HttpOnly cookies carry the account session. Leaving an activity releases microphone tracks and temporary recording URLs. Local storage retains only lesson state. KAIKO does not log secrets, raw recordings or transcripts. Responses use private, no-store caching. Live providers process submitted content under their own account policies. Check retention terms and disable body and authorization logging at any proxy. Cancelling an in-flight operation cannot reverse a charge already incurred.
 
 | Server setting | Default | Effect |
 | --- | --- | --- |
-| AI_REQUEST_LIMIT | 40 | Shared requests per window including hints, turns and playback requests, even fixed audio cache hits. A turn can use several services. |
-| AI_BUDGET_WINDOW_SECONDS | 3600 | Fixed window per process. Restart or another instance has separate counters. |
+| AI_REQUEST_LIMIT | 40 | Requests per account and window including hints, turns and playback requests, even fixed audio cache hits. A turn can use several services. |
+| AI_BUDGET_WINDOW_SECONDS | 3600 | Rolling window enforced in PostgreSQL across server instances. |
+| AI_CONVERSATION_LIMIT | 30 | Conversation turns and tutor hints per account and window. |
+| AI_TRANSCRIPTION_SECONDS_LIMIT | 300 | Submitted audio seconds for transcription. |
+| AI_ASSESSMENT_SECONDS_LIMIT | 240 | Submitted audio seconds for pronunciation assessment. |
+| AI_SYNTHESIS_CHARACTERS_LIMIT | 2400 | Character budget for Azure synthesis. |
 | AI_HISTORY_TURNS | 4 | Keep 0–6 previous exchanges. Drop oldest first when necessary. |
 | AI_MAX_CONTEXT_TOKENS | 6000 | Conservative UTF-8 byte estimate for instructions, schema and input with framing allowance. |
 | AI_MAX_OUTPUT_TOKENS | 1200 | Responses output limit, including reasoning. |
-| AI_TOKEN_BUDGET | 60000 | Reserve the context and output ceilings before transcription or tutoring. Reconcile against reported tutor tokens. Missing usage keeps the reservation until reset. |
+| AI_TOKEN_BUDGET | 60000 | Reserve the context and output ceilings before transcription or tutoring. Reconcile against reported tutor tokens. Missing usage keeps the reservation until the request ages out of the rolling window. |
 | AI_TIMEOUT_MS | 20000 | Shared upstream deadline for each request. Automatic SDK retries are disabled. |
 
-A window remembers request IDs and rejects duplicate submissions or the same payload already in flight. At most four requests run concurrently. Speech counts use submitted seconds and synthesized characters. Usage estimates apply AI_INPUT_USD_PER_M and AI_OUTPUT_USD_PER_M per million tutor tokens ($2 and $10 for the default model), AI_TRANSCRIBE_USD_MIN per minute ($0.0045 for the default model), AI_PRONUNCIATION_USD_HOUR per hour and AI_TTS_USD_PER_M per million characters. Set Azure rates from the actual resource. Missing rates or unknown token counts yield a partial estimate. Caching discounts, rounding, failed calls and account tiers can change invoices. These controls cannot enforce an account-wide dollar cap. Use provider-side spending controls. Public deployment needs per-user access and shared, durable quotas.
+A window remembers request IDs and rejects duplicate submissions or the same payload already in flight. At most four requests run concurrently. Speech counts use submitted seconds and synthesized characters. Usage estimates apply AI_INPUT_USD_PER_M and AI_OUTPUT_USD_PER_M per million tutor tokens ($2 and $10 for the default model), AI_TRANSCRIBE_USD_MIN per minute ($0.0045 for the default model), AI_PRONUNCIATION_USD_HOUR per hour and AI_TTS_USD_PER_M per million characters. Set Azure rates from the actual resource. Missing rates or unknown token counts yield a partial estimate. Caching discounts, rounding, failed calls and account tiers can change invoices. These controls cannot enforce an account-wide dollar cap. Use provider-side spending controls. Account quotas are reserved in PostgreSQL before provider dispatch. Only the server service role can reserve or settle usage.
 
 ## Verification
 

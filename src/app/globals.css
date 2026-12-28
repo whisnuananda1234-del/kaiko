@@ -280,3 +280,17 @@ progress::-moz-progress-bar {
 .scene-cast > .cast-partner {
   right: 6%;
 }
+
+.sync-status {
+  position: fixed;
+  z-index: 20;
+  inset: auto 12px calc(78px + env(safe-area-inset-bottom)) auto;
+  max-width: min(380px, calc(100% - 24px));
+  padding: 8px 14px;
+  border: 1px solid var(--accent-border);
+  border-radius: var(--control);
+  background: var(--accent-surface);
+  color: var(--accent-text);
+  font-size: .9rem;
+}
+.sync-status button { min-height: 44px; padding-inline: 7px; font-weight: 850; text-decoration: underline; }

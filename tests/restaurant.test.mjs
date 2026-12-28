@@ -38,7 +38,6 @@ const token = "t".repeat(48);
 Object.assign(process.env, {
   OPENAI_API_KEY: "fake",
   AI_ENABLED: "true",
-  AI_PROTOTYPE_TOKEN: token,
   AZURE_SPEECH_REGION: "eastasia",
   AZURE_SPEECH_KEY: "fake",
   AI_HISTORY_TURNS: "2",
@@ -120,8 +119,21 @@ globalThis.fetch = async (url, init) => {
         });
   throw Error("Unexpected network call");
 };
-const { GET, POST } = await import("../src/app/api/restaurant/route.ts");
-const { meter } = await import("../src/server/ai/usage/meter.ts");
+const { restaurantApi } = await import("../src/server/ai/restaurant.ts");
+const { currentMeter, meter } = await import("../src/server/ai/usage/meter.ts");
+const { GET, POST } = restaurantApi(async (request, config) => {
+  if (request.headers.get("authorization") !== "Bearer " + token) return null;
+  const active = currentMeter(config);
+  return {
+    scope: "test-account",
+    usage: async () => active.stats,
+    reserve: async ({ id, raw }) => {
+      const complete = active.begin(id, raw);
+      return { meter: active, finish: async () => { complete(); return active.stats; } };
+    },
+  };
+}, () => true);
+const get = () => GET(new Request("http://127.0.0.1:3000/api/restaurant", { headers: { authorization: "Bearer " + token } }));
 const { configuration } = await import("../src/server/ai/config.ts");
 const { context } = await import("../src/server/ai/context/restaurant.ts");
 const post = (body, headers = {}) =>
@@ -171,15 +183,15 @@ const spoken = {
   selections: { main: 1 },
   wav: clip(),
 };
-test("disabled or missing credentials, denied token and cross-origin requests cost nothing", async () => {
+test("disabled or missing credentials, denied access and cross-origin requests cost nothing", async () => {
   delete process.env.OPENAI_API_KEY;
-  assert.deepEqual(await GET().json(), { available: false });
+  assert.deepEqual(await (await get()).json(), { available: false });
   assert.equal((await post(turn)).status, 503);
   process.env.OPENAI_API_KEY = "fake";
   process.env.AI_ENABLED = "false";
   assert.equal((await post(turn)).status, 503);
   process.env.AI_ENABLED = "true";
-  assert.deepEqual(await GET().json(), { available: true });
+  assert.deepEqual(await (await get()).json(), { available: true });
   assert.equal((await post(turn, { authorization: "" })).status, 403);
   assert.equal(
     (await post(turn, { origin: "https://other.example" })).status,
@@ -290,7 +302,7 @@ const { stages } = await import("../src/content/catalog.ts");
 const { loadCurriculumCatalog, loadModule, loadModuleSummaries } = await import("../src/content/lessons.ts");
 const { matchesText } = await import("../src/learning/speech.ts");
 const { evaluate, emptyResult, resolveTask, validate } = await import("../src/learning/model.ts");
-const { canEnterModule } = await import("../src/learning/progress.ts");
+const { canEnterModule } = await import("../src/learning/progress-data.ts");
 
 test("all five stages and ten module prerequisites are ordered and resumable", () => {
   const summaries = loadModuleSummaries();

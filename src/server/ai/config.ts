@@ -1,5 +1,3 @@
-import { timingSafeEqual } from "node:crypto";
-
 const env = (key: string) => process.env[key]?.trim() ?? "";
 const number = (key: string, fallback: number, min: number, max: number) => {
   const n = Number(env(key));
@@ -8,7 +6,6 @@ const number = (key: string, fallback: number, min: number, max: number) => {
 export function configuration() {
   const model = env("OPENAI_TUTOR_MODEL") || "gpt-6.2-sol";
   const transcription = env("OPENAI_TRANSCRIPTION_MODEL") || "gpt-transcribe";
-  const access = env("AI_PROTOTYPE_TOKEN");
   const region = env("AZURE_SPEECH_REGION");
   const voice = env("AZURE_SPEECH_VOICE") || "zh-CN-XiaoxiaoNeural";
   const waiter = env("AZURE_WAITER_VOICE") || voice;
@@ -19,15 +16,11 @@ export function configuration() {
     openai &&
     azure &&
     /^[a-z0-9]{2,40}$/.test(region) &&
-    [voice, waiter].every((value) =>
-      /^zh-CN-[a-zA-Z0-9]+Neural$/.test(value),
-    ) &&
-    /^[\x21-\x7e]{32,180}$/.test(access),
+    [voice, waiter].every((value) => /^zh-CN-[a-zA-Z0-9]+Neural$/.test(value)),
   );
   return {
     model,
     transcription,
-    access,
     region,
     voice,
     waiter,
@@ -38,6 +31,10 @@ export function configuration() {
     requests: Math.floor(number("AI_REQUEST_LIMIT", 40, 1, 1000)),
     window:
       Math.floor(number("AI_BUDGET_WINDOW_SECONDS", 3600, 1, 86400)) * 1000,
+    conversationLimit: Math.floor(number("AI_CONVERSATION_LIMIT", 30, 0, 1000)),
+    transcriptionLimit: Math.floor(number("AI_TRANSCRIPTION_SECONDS_LIMIT", 300, 0, 86400)),
+    assessmentLimit: Math.floor(number("AI_ASSESSMENT_SECONDS_LIMIT", 240, 0, 86400)),
+    synthesisLimit: Math.floor(number("AI_SYNTHESIS_CHARACTERS_LIMIT", 2400, 0, 90000)),
     history: Math.floor(number("AI_HISTORY_TURNS", 4, 0, 6)),
     context: Math.floor(number("AI_MAX_CONTEXT_TOKENS", 6000, 1000, 16000)),
     output: Math.floor(number("AI_MAX_OUTPUT_TOKENS", 1200, 256, 4096)),
@@ -67,15 +64,6 @@ export function configuration() {
   };
 }
 export type Config = ReturnType<typeof configuration>;
-export function allowed(header: string | null, token: string) {
-  const provided = Buffer.from(header ?? "");
-  const expected = Buffer.from("Bearer " + token);
-  return (
-    !!token &&
-    provided.length === expected.length &&
-    timingSafeEqual(provided, expected)
-  );
-}
 export class Problem extends Error {
   constructor(
     readonly status: number,
