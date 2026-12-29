@@ -10,7 +10,7 @@ Journey uses a two-column topic grid on phones, three columns on tablets and up 
 
 Show up to three active topics as stacked files under Lanjut belajar, with a shallow centered notch. Leave these out of the eight-topic preview to avoid duplicates. Lihat semua, search and category filters use the full catalog in pages of twelve. Keep discovery available when no lesson has been started. Search and category selection work together.
 
-Use the same overlapping file edge for the five Eating Out stages. A check and Ulangi mark completed stages, a purple action highlights the active stage, and a lock with text identifies unavailable stages. Reserve space below the controls so the next tab never covers a target.
+Use overlapping file edges for stage lists across Journey details. Use Outfit 600 for stage titles and keep description weights lighter. A check and Ulangi mark completed stages, a purple action highlights the active stage, and a lock with text identifies unavailable stages. Reserve space below the controls so the next tab never covers a target.
 
 Keep actions, counts, labels and Mandarin text in HTML. Dashboard activity names, XP and examples use local demo data where a real course record is unavailable. Feedback should describe the learner’s current action in plain language.
 

@@ -10,6 +10,8 @@ San You Hao (三友好), formerly KAIKO, is an independent, mobile-first Mandari
 | Journey | [Journey](http://127.0.0.1:3000/#journey) | Two topic columns on mobile and up to four on desktop. Coordinated pastel cards use readable, darker text, a small illustration and a larger fading motif. Progress is visible from 0%. Up to three active topics appear as stacked folders, separate from the overview of up to eight other topics. Search and category filtering work together across the full catalog, with twelve results per page. |
 | Resto & Kuliner | [Resto](http://127.0.0.1:3000/journey/restaurant) | Eating Out has five stacked stage folders with shallow center notches. Purple highlights the active stage. Labels and icons distinguish completed and locked stages. The Journey card counts completed stages out of five. |
 
+All Journey details use the Resto header and stage folder patterns. Modules awaiting content use a muted card and availability label.
+
 These implemented routes are the visual reference for future screens. Use Outfit Variable for the dashboard and section pages, with lighter descriptions and medium-weight card titles. Keep the official Qing Qing, Ping Ping and Ming Ming art and configured casting. Record unapproved character traits and philosophy associations as pending. See the [design system](DESIGN_SYSTEM.md) and [character system](CHARACTER_SYSTEM.md).
 
 ## Architecture and compatibility

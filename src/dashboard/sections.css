@@ -9,14 +9,6 @@
   gap: 12px;
   margin: 0;
 }
-.section-module, .section-stage {
-  border: 1px solid #e2e5ed;
-  border-radius: 16px;
-  background: white;
-  color: #2c2d40;
-}
-.section-module h2, .section-stage h3 { margin: 0; font-weight: 550; }
-.section-module p, .section-stage p { margin: 4px 0; color: #45445e; }
 .section-link:hover { background: #f5f3fc; }
 
 .journey-browser {
@@ -247,58 +239,79 @@
   .journey-browser:has(#journey-resume) { grid-template-columns: minmax(300px, 32%) minmax(0, 1fr); }
   .journey-browser:has(#journey-resume) .topic-discovery .section-catalog { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-.section-page{max-width:780px;margin:auto;padding:24px 16px 64px;display:grid;gap:20px}
-.section-page>h1{font-size:clamp(28px,6vw,40px);font-weight: 600;margin-block:0}
-.section-page>p{margin-block:0;color:#505870}
-.section-module{padding:16px;display:grid;gap:10px}
-.section-module h2{font-size:21px}
-.section-meta{display:flex;flex-wrap:wrap;gap:7px 14px;color:#454d66;font-size:14px;font-weight: 500}
-.section-stage{padding:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.section-stage p,.section-soon{font-size:14px}
-.section-link{display:inline-flex;align-items:center;gap:5px;min-height:44px;color:#5035a2;font-weight: 600}
-.section-action{padding:6px 12px;border-radius:10px;background:#f1ecff}
-.section-locked{color:#505870;font-size:14px;font-weight:800}
 
-
-/* Eating Out uses overlapping file tabs. Keep other sections on the standard list. */
-.section-page[data-section="restaurant"] {
-  gap: 12px;
-  padding-top: 12px;
+/* Section details share the same header and folder edge as Eating Out. */
+.section-page {
   max-width: 740px;
+  margin: auto;
+  padding: 12px 16px 64px;
+  display: grid;
+  gap: 12px;
   color: #383151;
 }
-.section-page[data-section="restaurant"] > .section-link { justify-self: start; }
-.section-page[data-section="restaurant"] > h1 {
+.section-page > .section-link { justify-self: start; }
+.section-page > h1 {
+  margin: 0 0 6px;
+  font-size: clamp(1.75rem, 5vw, 2.2rem);
   line-height: 1.12;
   letter-spacing: -.028em;
   font-weight: 600;
-  font-size: clamp(1.75rem, 5vw, 2.2rem);
-  margin-bottom: 6px;
 }
-.section-module:has(.stage-folder) {
-  border: none;
-  background: none;
-  padding: 0;
-  gap: 18px;
+.section-modules { gap: 20px; }
+.section-module { display: grid; gap: 12px; }
+.section-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  color: #5035a2;
+  font-weight: 600;
 }
-.section-module:has(.stage-folder) .module-heading {
+.module-heading {
   position: relative;
-  padding: 16px 32% 16px 18px;
-  background: linear-gradient(115deg, #fff 18%, #e6e0fb);
+  isolation: isolate;
+  padding: 16px clamp(76px, 29%, 170px) 16px 18px;
   border-radius: 20px;
   overflow: hidden;
+  background: linear-gradient(115deg, #fff 18%, var(--accent-selected));
 }
-.section-module:has(.stage-folder) .section-meta { color: #56399f; gap: 8px; }
-.section-module:has(.stage-folder) .section-meta span + span::before { content: "·"; margin-right: 8px; }
-.module-heading > .food-pic {
+.section-page[data-section="restaurant"] .module-heading {
+  background: linear-gradient(115deg, #fff 18%, #e6e0fb);
+}
+.section-module[data-availability="planned"] .module-heading {
+  background: linear-gradient(115deg, #fff 18%, #ebeaf6);
+}
+.section-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  color: var(--accent-text);
+  font-size: .88rem;
+  font-weight: 500;
+}
+.section-meta span + span::before { content: "·"; margin-right: 8px; }
+.module-heading > .food-pic, .module-heading > .journey-thumbnail {
   position: absolute;
-  width: min(32%, 120px);
-  right: 2%;
+  right: 4%;
   top: 50%;
   transform: translateY(-50%);
 }
-.section-module:has(.stage-folder) h2 { font-size: 1.55rem; letter-spacing: -.025em; color: #373052; font-weight: 600; }
-.section-module:has(.stage-folder) .module-heading p { margin: 0; color: #44405d; font-size: .92rem; }
+.module-heading > .food-pic { width: min(30%, 120px); }
+.module-heading > .journey-thumbnail {
+  width: clamp(48px, 15%, 84px);
+  height: auto;
+  aspect-ratio: 1;
+}
+.module-heading .topic-motif { color: var(--accent-border); opacity: .38; }
+.module-heading h2 {
+  margin: 2px 0;
+  color: #373052;
+  font-size: 1.48rem;
+  font-weight: 600;
+  line-height: 1.16;
+}
+.module-heading p { margin: 4px 0 0; color: #44405d; font-size: .92rem; }
+.module-heading .section-soon { margin-top: 10px; color: #585571; font-weight: 500; }
 .section-stages:has(.stage-folder) { gap: 0; }
 .stage-folder {
   --folder: #e4e6f2;
@@ -335,9 +348,11 @@
   margin-top: calc(-1 * var(--overlap));
   filter: drop-shadow(0 -1px 0 #fff9);
 }
-.folder-copy h3 { color: #393359; font-size: 1.14rem; font-weight: 500; line-height: 1.2; letter-spacing: -.02em; }
+.folder-copy h3 { color: #393359; font-size: 1.14rem; font-weight: 600; line-height: 1.2; letter-spacing: -.02em; }
 .folder-copy p { font-size: .89rem; line-height: 1.4; margin: 4px 0 0; }
 .folder-body .food-pic { width: 100%; }
+.folder-body:not(:has(.food-pic)) { grid-template-columns: minmax(0, 1fr) minmax(100px, 30%); }
+.folder-lock svg { flex: none; }
 .stage-folder[data-state="locked"] .food-pic {
   filter: saturate(.45);
   opacity: .7;
@@ -365,7 +380,6 @@
   box-shadow: 0 3px #432676;
 }
 .folder-action:hover { text-decoration: underline; }
-.stage-folder + .section-stage { margin-top: 16px; }
 @media (max-width: 580px) {
   .folder-body {
     grid-template-columns: minmax(0, 1fr) 23%;
@@ -373,6 +387,7 @@
     gap: 10px 8px;
     padding: 11px 16px 18px;
   }
+  .folder-body:not(:has(.food-pic)) { grid-template-columns: minmax(0, 1fr); }
   .folder-tab { padding-left: 16px; }
   .folder-copy h3 { font-size: 1.05rem; }
   .folder-copy p { font-size: .85rem; }
@@ -382,7 +397,7 @@
   .stage-folder:not([data-state="active"]) .folder-body {
     gap: 6px 8px;
   }
-  .stage-folder[data-state="done"] .folder-action {
+  .stage-folder[data-state="done"] .folder-body:has(.food-pic) .folder-action {
     position: absolute;
     right: 10px;
     top: 38px;
