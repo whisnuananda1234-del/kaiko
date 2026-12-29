@@ -54,6 +54,19 @@ a {
   font: 1000 1.75rem/1 var(--font-ui);
   letter-spacing: -0.045em;
 }
+.brand-name {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .38em;
+  white-space: nowrap;
+}
+.brand-hanzi {
+  font-size: .55em;
+  letter-spacing: 0;
+}
+@media (max-width: 350px) {
+  .brand-name { align-items: flex-start; flex-direction: column; gap: .12em; }
+}
 .kicker {
   font-size: var(--label);
   font-weight: 800;

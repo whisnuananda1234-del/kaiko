@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Activity, Assignment, Illustration, Lesson, Phrase, Venue, Vocabulary } from "@/learning/model";
 import { stages, type CurriculumModule, type ModuleSummary } from "./catalog";
+import { modulePlacement } from "./sections";
 import { restaurant } from "./restaurant";
 
 type PhraseRow = [hanzi: string, pinyin: string, indonesian: string];
@@ -136,7 +137,15 @@ export function loadCurriculumCatalog(): CurriculumModule[] {
       (prior && prior.stageId > entry.stageId)
     ) throw Error("Invalid curriculum entry: " + entry.id);
     ids.add(entry.id);
-    return { ...entry, number: index + 1, prerequisite: prior?.id };
+    const placement = modulePlacement(entry.id);
+    if (!placement && entry.id !== "everyday-conversations")
+      throw Error("No BAMA catalog placement for " + entry.id);
+    const slot = placement?.lessons.indexOf(entry.id) ?? 0;
+    return {
+      ...entry, number: index + 1,
+      section: placement?.section ?? "social", access: placement?.access ?? "free",
+      prerequisite: slot > 0 ? placement?.lessons[slot - 1] : undefined,
+    };
   });
 }
 

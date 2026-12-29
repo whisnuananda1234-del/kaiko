@@ -25,9 +25,9 @@ enable_signup = true
 enable_confirmations = true
 
 [auth.email.template.confirmation]
-subject = "Verify your KAIKO email"
+subject = "Verify your San You Hao email"
 content_path = "./supabase/templates/confirmation.html"
 
 [auth.email.template.recovery]
-subject = "Reset your KAIKO password"
+subject = "Reset your San You Hao password"
 content_path = "./supabase/templates/recovery.html"

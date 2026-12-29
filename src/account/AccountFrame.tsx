@@ -1,3 +1,4 @@
+import { BrandName, brandName } from "@/components/BrandName";
 import Link from "next/link";
 import { Pengyou } from "@/components/Pengyou";
 import { profileFor, type PengyouId } from "@/pengyou/profiles";
@@ -10,7 +11,7 @@ export function AccountFrame({ title, children, companion = "qingqing", pose = "
 }) {
   return (
     <main className="account-page">
-      <Link className="wordmark" href="/" aria-label="KAIKO home">KAIKO</Link>
+      <Link className="wordmark" href="/" aria-label={brandName + " home"}><BrandName /></Link>
       <div className="account-frame">
         <header>
           <Pengyou profile={profileFor(companion)} pose={pose} decorative sizes="100px" />

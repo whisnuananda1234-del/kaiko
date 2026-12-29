@@ -1,13 +1,15 @@
+import { brandName } from "@/components/BrandName";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { CloudProvider } from "@/learning/CloudProgress";
 import { currentAccount } from "@/server/supabase/server";
 import "@fontsource-variable/nunito";
+import "@fontsource-variable/outfit";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "KAIKO",
-  description: "KAIKO Mandarin learning for adult beginners.",
+  title: brandName,
+  description: "Say Hello to Easy Mandarin.",
 };
 
 export default async function RootLayout({ children }: { children: ReactNode }) {

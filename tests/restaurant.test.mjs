@@ -299,26 +299,50 @@ test("Mandarin transcription receives no answer prompt, raw transcript retained,
   assert.equal(calls.length, n + 5);
 });
 const { stages } = await import("../src/content/catalog.ts");
+const { briefModules, sections, restaurantParts, restaurantPartAvailable, restaurantPartFor } = await import("../src/content/sections.ts");
 const { loadCurriculumCatalog, loadModule, loadModuleSummaries } = await import("../src/content/lessons.ts");
 const { matchesText } = await import("../src/learning/speech.ts");
 const { evaluate, emptyResult, resolveTask, validate } = await import("../src/learning/model.ts");
 const { canEnterModule } = await import("../src/learning/progress-data.ts");
 
-test("all five stages and ten module prerequisites are ordered and resumable", () => {
-  const summaries = loadModuleSummaries();
-  assert.equal(summaries.length, 10);
-  assert.deepEqual(stages.map(({ id }) => summaries.filter(({ stageId }) => stageId === id).length), [2, 2, 2, 2, 2]);
-  const progress = summaries.map(() => ({ cursor: 0, finished: 0, completed: false }));
-  for (const [i, module] of summaries.entries()) {
-    assert.equal(module.prerequisite, summaries[i - 1]?.id);
-    assert.ok(canEnterModule(summaries, progress, i));
-    if (i < 9) assert.equal(canEnterModule(summaries, progress, i + 1), false);
-    progress[i].completed = true;
+test("BAMA catalog has 24 modules with the planned free, tester and premium split", () => {
+  assert.equal(briefModules.length, 24);
+  assert.deepEqual([1, 2, 3, 4].map(phase => briefModules.filter(entry => entry.phase === phase).length), [6, 6, 6, 6]);
+  assert.deepEqual(["free", "tester", "premium"].map(access => briefModules.filter(entry => entry.access === access).length), [6, 3, 15]);
+  const ids = briefModules.flatMap(entry => entry.lessons);
+  assert.equal(new Set(ids).size, ids.length);
+  for (const entry of briefModules) assert.ok(Object.hasOwn(sections, entry.section));
+  for (const id of ids) assert.ok(loadModule(id), id);
+});
+
+test("the section entry points and preserved lesson records work independently", () => {
+  const modules = loadModuleSummaries();
+  const records = modules.map(() => ({ cursor: 0, finished: 0, completed: false }));
+  const index = id => modules.findIndex(module => module.id === id);
+  const open = id => canEnterModule(modules, records, index(id));
+  for (const id of ["greetings", "restaurant", "numbers-prices", "directions"]) assert.equal(open(id), true, id);
+  for (const id of ["customer-orders", "transportation", "hotel-check-in", "shopping"]) assert.equal(open(id), false, id);
+  records[index("directions")].completed = true;
+  assert.equal(open("transportation"), true);
+  assert.equal(open("customer-orders"), false);
+  records[index("shopping")].cursor = 4;
+  assert.equal(open("shopping"), true);
+  records[index("restaurant")].completed = true;
+  assert.equal(open("customer-orders"), true);
+});
+
+test("five Resto stage ranges cover every original activity and unlock on completion", () => {
+  const { lesson } = loadModule("restaurant");
+  assert.equal(restaurantParts.length, 5);
+  let previous = 0;
+  for (const part of restaurantParts) {
+    assert.equal(part.start, previous + 1);
+    assert.equal(restaurantPartAvailable(part, part.start - 2), false);
+    assert.equal(restaurantPartAvailable(part, previous), true);
+    assert.equal(restaurantPartFor(previous), part);
+    previous = part.end;
   }
-  const resumed = progress.map(() => ({ cursor: 0, finished: 0, completed: false }));
-  resumed[4].cursor = 4;
-  assert.ok(canEnterModule(summaries, resumed, 4));
-  assert.equal(canEnterModule(summaries, resumed, 5), false);
+  assert.equal(previous, lesson.activities.length);
 });
 
 for (const entry of loadCurriculumCatalog()) {

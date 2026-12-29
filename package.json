@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@fontsource-variable/nunito": "^5.3.1",
+    "@fontsource-variable/outfit": "^6.0.0",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.120.1",
     "lucide-react": "^1.91.0",

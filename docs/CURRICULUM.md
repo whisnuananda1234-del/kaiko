@@ -1,8 +1,16 @@
 # KAIKO Version 1 curriculum
 
-Step 8 contains five stages and ten illustrated Mandarin modules for absolute beginners. All new material and the restaurant prototype are pending professional Mandarin teacher validation. The course follows its own objectives and carries no certification.
+The earlier Step 8 prototype contains five stages and ten illustrated Mandarin modules for absolute beginners. All new material and the restaurant prototype are pending professional Mandarin teacher validation. The course follows its own objectives and carries no certification.
 
-## Stages and prerequisites
+## Section-based closed-beta prototype
+
+Journey now opens a section catalog. The 24 entries in `src/content/sections.ts` follow the BAMA workbook release phases and access labels (six free Daily Basics modules, three free testers and fifteen premium modules). Catalog entries without playable lessons are labeled unavailable. Existing lessons linked to a catalog entry are prototype material and may cover only part of its intended scope. The existing casual plans lesson is a supplemental activity in Social Life.
+
+Resto & Kuliner is the first section with a complete five-stage sequence. Eating Out uses the original restaurant lesson ID, activity numbering, selection slots and stored progress across the five ranges. New learners can start the first stage without another section. Completing each stage unlocks the next in Resto. Returning to a finished stage uses temporary Mock practice, so replay leaves the saved visit intact. The original restaurant link can still resume the whole lesson. Taking Customer Orders is a supplemental exercise after Eating Out.
+
+Free starters can open independently. Premium entries display their access label and block new starts. Previously started or completed lessons stay accessible. The Getting Around direction lesson can offer a link to the Shopping preview after completion. Payment and premium entitlements are outside this prototype. The account schema and stable lesson IDs stay unchanged.
+
+### Step 8 reference and legacy lesson inventory
 
 | Stage | Theme | Learning objective | Modules |
 | --- | --- | --- | --- |
@@ -12,7 +20,7 @@ Step 8 contains five stages and ten illustrated Mandarin modules for absolute be
 | 4. Hospitality | Teal | Confirm a booking and room information, then handle a guest request with a clear follow-up. | 07–08 |
 | 5. Practical Mandarin | Coral | Negotiate a market price respectfully, buy train tickets and confirm an itinerary. | 09–10 |
 
-The first module is available at the start. Each subsequent module requires completion of the earlier path. Learners can review completed modules at any time. Previously started or completed restaurant content remains available under its original ID. Completion and XP persist in the current browser. The Journey shows stage completion separately from module progress.
+In the earlier Step 8 path, each module required completion of the previous modules. The section catalog replaces that shared lock. Learners can review completed modules at any time. Previously started or completed restaurant content remains available under its original ID. Completion and XP persist in the current browser. The Journey shows stage completion separately from module progress.
 
 New modules have nine activities each. The original restaurant visit has sixteen. The course includes 32 Live AI-capable speaking or dialogue activities out of 97, approximately one third. In Mock mode these activities use guided replies or local speech practice. Speech recording in Mock checks local playback and produces no assessment. Live assessment uses only a configured scripted reference and never controls XP.
 

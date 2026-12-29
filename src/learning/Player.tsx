@@ -44,6 +44,8 @@ import {
 import { LessonSession, useLive } from "./Live";
 import { TutorHint, Feedback } from "./Feedback";
 import type { Reply } from "./interaction";
+import { restaurantHref, restaurantParts, type RestaurantPart } from "@/content/sections";
+import type { LessonProgress } from "./model";
 import "./player.css";
 
 function Next({
@@ -510,27 +512,64 @@ function Challenge({
   );
 }
 
-export function Player({
-  lesson,
-  stageId,
-  preview,
-  nextModule,
-  endsStage = false,
-}: {
+export function Player(props: PlayerProps) {
+  const [stored, save] = useLessonProgress(props.lesson, props.preview);
+  if (props.reviewPart && props.part)
+    return <RestaurantReview {...props} stored={stored} part={props.part} />;
+  return <LessonPlayer {...props} stored={stored} save={save} />;
+}
+
+type PlayerProps = {
   lesson: Lesson;
   stageId: StageId;
   preview?: boolean;
-  nextModule?: string;
-  endsStage?: boolean;
-}) {
-  const [progress, save] = useLessonProgress(lesson, preview);
-  const { cursor, results, selections, finished } = progress;
+  section?: string;
+  part?: RestaurantPart;
+  reviewPart?: boolean;
+};
+
+function RestaurantReview({ stored, part, ...props }: PlayerProps & { stored: LessonProgress; part: RestaurantPart }) {
+  const [practice, save] = useState(() => ({
+    ...stored,
+    cursor: part.start === 1 ? 0 : part.start,
+    finished: part.start - 1,
+    results: Object.fromEntries(Object.entries(stored.results).filter(([key]) =>
+      props.lesson.activities.slice(0, part.start - 1).some(step => {
+        const task = resolveTask(step, stored.selections);
+        return "key" in task && task.key === key;
+      }),
+    )),
+  }));
+  return <LessonPlayer {...props} part={part} stored={practice} save={save} />;
+}
+
+function LessonPlayer({
+  lesson,
+  stageId,
+  preview,
+  section,
+  part,
+  reviewPart,
+  stored,
+  save,
+}: PlayerProps & { stored: LessonProgress; save: (next: LessonProgress) => void }) {
+  const start = part && part.start > 1 ? part.start : 0;
+  const cursor = Math.max(start, stored.cursor);
+  const progress = { ...stored, cursor };
+  const { results, selections, finished } = progress;
   const count = lesson.activities.length;
   const step = lesson.activities[cursor - 1];
   const task = step && resolveTask(step, selections);
   const items = selectedItems(lesson, progress);
-  const end = cursor > count;
-  const title = end ? "Results" : (step?.title ?? lesson.intro.title);
+  const boundary = part?.end ?? count;
+  const end = cursor > boundary;
+  const stageSize = part ? part.end - part.start + 1 : count;
+  const shown = part ? Math.min(stageSize, Math.max(0, cursor - part.start + 1)) : Math.min(cursor, count);
+  const stageProgress = part ? Math.round(100 * Math.max(0, Math.min(stageSize, finished - part.start + 1)) / stageSize) : percent(lesson, progress);
+  const nextPart = part && restaurantParts.find((item) => item.number === part.number + 1);
+  const back = preview ? "/dev/curriculum" : section ?? "/";
+  const checkpoint = end && !!nextPart;
+  const title = end ? "Hasil" : (step?.title ?? lesson.intro.title);
   const main = useRef<HTMLElement>(null);
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -572,26 +611,26 @@ export function Player({
     review: finished >= cursor,
   };
   return (
-    <LessonSession lesson={lesson} progress={progress} preview={preview}>
+    <LessonSession lesson={lesson} progress={progress} preview={preview || reviewPart}>
       {(mode, enabled) => (
         <div className="player" data-stage={stageId}>
           <header>
-            <Link href={preview ? "/dev/curriculum" : "/"} aria-label={preview ? "Exit to curriculum preview" : "Exit to dashboard"}>
+            <Link href={back} aria-label={preview ? "Exit to curriculum preview" : section ? "Kembali ke section" : "Exit to dashboard"}>
               <X size={24} />
             </Link>
             <progress
               aria-label="Lesson progress"
               max={100}
-              value={percent(lesson, progress)}
+              value={stageProgress}
             />
             <b>
-              {Math.min(cursor, count)} / {count}
+              {shown} / {stageSize}
             </b>
             {mode}
           </header>
           <main tabIndex={-1} ref={main} aria-label={title}>
             <div className="step-bar">
-              {cursor > 0 && !end && (
+              {cursor > start && !end && (
                 <button
                   aria-label="Previous activity"
                   onClick={() => save({ ...progress, cursor: cursor - 1 })}
@@ -599,7 +638,7 @@ export function Player({
                   <ChevronLeft size={20} />
                 </button>
               )}
-              <strong>{title}</strong>
+              <strong>{part && "Stage " + part.number + " · "}{title}</strong>
               <small>{lesson.review}</small>
             </div>
             <div key={cursor + String(enabled)} className="step-frame">
@@ -625,6 +664,17 @@ export function Player({
                     {lesson.objective}
                   </Guide>
                 </Layout>
+              ) : checkpoint ? (
+                <Layout
+                  setting={<div className="setting finish"><Pengyou profile={companion(lesson.assignment.celebration)} pose="celebrating" /></div>}
+                  action={reviewPart || !nextPart
+                    ? <Link className="lesson-primary" href={back}>Kembali ke section <ArrowRight size={20} /></Link>
+                    : <Link className="lesson-primary" href={restaurantHref(nextPart)}>Lanjut ke Stage {nextPart.number} <ArrowRight size={20} /></Link>}
+                >
+                  <h1 className="visit-title">Stage {part?.number} selesai!</h1>
+                  <p lang="id">{part?.goal}</p>
+                  {!reviewPart && <Link className="ask" href={back}>Lihat semua stage</Link>}
+                </Layout>
               ) : end ? (
                 <Layout
                   setting={
@@ -636,13 +686,13 @@ export function Player({
                     </div>
                   }
                   action={
-                    <Link className="lesson-primary" href={preview ? "/dev/curriculum" : "/"}>
-                      {preview ? "Back to preview" : "Back to dashboard"} <ArrowRight size={20} />
+                    <Link className="lesson-primary" href={back}>
+                      {preview ? "Back to preview" : section ? "Kembali ke section" : "Back to dashboard"} <ArrowRight size={20} />
                     </Link>
                   }
                 >
                   <h1 className="visit-title">Lesson complete!</h1>
-                  {endsStage && <p className="stage-finish"><Check size={18} /> Stage {stageId} complete</p>}
+                  {part && <p className="stage-finish"><Check size={18} /> Stage {part.number} selesai</p>}
                   <p lang="id">{lesson.messages.complete}</p>
                   <div className="result-grid">
                     <span>
@@ -661,18 +711,18 @@ export function Player({
                   <p>
                     {scores.length} challenges solved · Pronunciation excluded
                   </p>
-                  {!preview && nextModule && (
-                    <Link className="ask" href={"/learn/" + nextModule}>
-                      Continue to the next module <ArrowRight size={18} />
+                  {!preview && lesson.id === "directions" && (
+                    <Link className="ask" href="/journey/shopping">
+                      Lihat Shop &amp; Bargain · Premium <ArrowRight size={18} />
                     </Link>
                   )}
-                  <button
+                  {!part && <button
                     className="ask"
                     onClick={() => save({ ...fresh, completed: true })}
                   >
                     <RotateCcw size={16} />
                     Practice again
-                  </button>
+                  </button>}
                 </Layout>
               ) : task.type === "select" || task.type === "explore" ? (
                 <Browse
@@ -687,7 +737,7 @@ export function Player({
                 <Exchange
                   {...props}
                   task={task}
-                  last={cursor === count}
+                  last={cursor === boundary}
                   review={
                     props.review ||
                     (task.type === "dialogue" && !!results[task.key]?.solved)
@@ -710,12 +760,12 @@ export function Player({
                   }}
                 />
               ) : task.type === "speak" ? (
-                <Speaking {...props} task={task} last={cursor === count} />
+                <Speaking {...props} task={task} last={cursor === boundary} />
               ) : (
                 <Challenge
                   {...props}
                   ex={task}
-                  last={cursor === count}
+                  last={cursor === boundary}
                   result={results[task.key] ?? emptyResult}
                   record={(score) =>
                     save({

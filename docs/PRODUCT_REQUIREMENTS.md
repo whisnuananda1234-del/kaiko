@@ -1,6 +1,6 @@
-# KAIKO product requirements
+# San You Hao product requirements
 
-KAIKO is a standalone, mobile-first consumer Mandarin learning platform for adult beginners with its own brand. One business objective is to generate qualified leads for Bali Mandarin Academy (BAMA) Mandarin courses. KAIKO is neither BAMA’s official application nor its institutional website. It is separate from MANCA LMS. The planned learning mix is 70% structured learning and 30% flexible AI interaction. How to measure that mix is still open.
+San You Hao (formerly KAIKO) is a standalone, mobile-first consumer Mandarin learning platform for adult beginners with its own brand. One business objective is to generate qualified leads for Bali Mandarin Academy (BAMA) Mandarin courses. San You Hao operates independently of BAMA’s institutional website and MANCA LMS. The planned learning mix is 70% structured learning and 30% flexible AI interaction. How to measure that mix is still open.
 
 ## Product direction
 
@@ -13,7 +13,7 @@ KAIKO is a standalone, mobile-first consumer Mandarin learning platform for adul
 
 ## Character sources and pending inputs
 
-The [character system](CHARACTER_SYSTEM.md) records the supplied profiles, artwork and Sān Yǒu philosophy. Detailed teaching behavior, voices, class assignments, learning materials and course offers remain pending. KAIKO uses its own provisional visual system and text wordmark.
+The [character system](CHARACTER_SYSTEM.md) records the supplied profiles, artwork and Sān Yǒu philosophy. Detailed teaching behavior, voices, class assignments, learning materials and course offers remain pending. The [closed-beta baseline](BASELINE.md) records the current visual system and its reference screens.
 
 ## Step 1 acceptance
 

@@ -30,7 +30,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
   const value = (await searchParams).status ?? "";
   const status = Object.hasOwn(messages, value) ? messages[value] : undefined;
   return (
-    <AccountFrame title="Your KAIKO profile" companion={pengyou} pose="happy">
+    <AccountFrame title="Your San You Hao profile" companion={pengyou} pose="happy">
       <div className="account-links">
         <Link href="/account/history">Learning history</Link>
         <Link href="/">Dashboard</Link>

@@ -1,4 +1,5 @@
 .dash {
+  font-family: "Outfit Variable", var(--font-ui);
   --rail: #edf0f6;
   --copy: var(--muted);
   --gap: 14px;
@@ -6,7 +7,7 @@
   min-height: 100dvh;
   background: var(--surface);
   padding-bottom: calc(98px + env(safe-area-inset-bottom));
-  font-weight: 700;
+  font-weight: 400;
 }
 .dash .bound {
   width: min(1100px, calc(100% - 36px));
@@ -43,13 +44,19 @@
 .unit-title {
   justify-content: space-between;
 }
+.dash:has(.journey) {
+  background: #f7f8fe;
+}
 .dash .bar {
+  background: white;
   border-bottom: 1px solid var(--rail);
 }
 .dash .bar .bound {
   min-height: 64px;
 }
 .dash .wordmark {
+  font-family: inherit;
+  font-weight: 740;
   font-size: 1.7rem;
   letter-spacing: -0.055em;
 }
@@ -57,7 +64,7 @@
   min-height: 44px;
   color: var(--accent-text);
   gap: 5px;
-  font-weight: 900;
+  font-weight: 600;
   font-size: 0.94rem;
 }
 .account-avatar {
@@ -91,7 +98,7 @@
   font-size: 0.72rem;
   min-height: 54px;
   min-width: 68px;
-  font-weight: 800;
+  font-weight: 500;
   border: 0;
   border-radius: 14px;
 }
@@ -105,15 +112,15 @@
 .dash h1,
 .dash h2,
 .dash h3 {
-  font-weight: 900;
+  font-weight: 600;
   line-height: 1.2;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.012em;
 }
 .dash h1 {
   font-size: clamp(1.35rem, 5.7vw, 1.95rem);
 }
 .dash h1 span {
-  font-weight: 800;
+  font-weight: 500;
 }
 .dash h2 {
   font-size: 1.22rem;
@@ -125,7 +132,7 @@
   gap: 6px;
   font-size: 0.81rem;
   color: var(--accent-text);
-  font-weight: 850;
+  font-weight: 500;
   min-height: 44px;
 }
 .level > i {
@@ -163,13 +170,15 @@
   border: 1px solid var(--accent-border);
 }
 .today .streak {
-  border-color: var(--line);
-  background: var(--accent-surface);
+  background: linear-gradient(115deg, #f0ebff, #e1d9fb);
+  border-color: transparent;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   min-height: 151px;
 }
+.streak p { --copy: #514575; }
+.streak .activity-week { --accent-selected: #ffffffac; }
 .streak h2 {
   color: var(--accent-text);
   gap: 7px;
@@ -184,7 +193,7 @@
 .resume p {
   color: var(--copy);
   font-size: 0.88rem;
-  font-weight: 650;
+  font-weight: 400;
   margin-top: 3px;
 }
 .flight {
@@ -221,7 +230,7 @@
   width: 14.285%;
   text-align: center;
   font-size: 0.72rem;
-  font-weight: 750;
+  font-weight: 500;
 }
 .activity-week b {
   display: grid;
@@ -265,7 +274,7 @@
 .dash .eyeline {
   font-size: 0.78rem;
   gap: 7px;
-  font-weight: 800;
+  font-weight: 500;
   color: var(--accent-text);
 }
 .resume h2 {
@@ -277,7 +286,8 @@
   color: var(--accent-text);
   font-size: 0.75rem;
   gap: 8px;
-  max-width: 160px;
+  max-width: 180px;
+  white-space: nowrap;
   margin: 12px 0;
 }
 .dash progress {
@@ -292,7 +302,7 @@
 }
 .resume-action {
   width: fit-content;
-  font-weight: 950;
+  font-weight: 600;
   background: var(--accent-primary);
   color: white;
   gap: 14px;
@@ -309,29 +319,54 @@
 .resume:active .resume-action {
   background: var(--accent-pressed);
 }
-.reception {
-  width: 55%;
-  position: absolute;
-  bottom: 0;
-  right: -5%;
-  aspect-ratio: 330/260;
-  z-index: -1;
-}
-.reception svg {
-  width: 100%;
+
+.reception,
+.reception > svg:not(.counter),
+.courtyard-view,
+.scene-haze {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
 }
-.reception .lobby {
-  height: 120%;
-  top: -20%;
+.reception {
+  z-index: -1;
+  pointer-events: none;
+}
+.courtyard-view {
+  background: url("/courtyard.svg") right center / cover no-repeat;
+}
+.reception > svg:not(.counter), .courtyard-view { filter: saturate(.72); }
+.scene-haze {
+  background: linear-gradient(100deg, #f2f1ffce 10%, #f4f3ffb8 44%, #ffffff40 74%);
+  backdrop-filter: blur(6px);
+  mask-image: linear-gradient(105deg, black 39%, #000e 50%, transparent 78%);
 }
 .reception .pengyou {
   position: absolute;
-  bottom: 6%;
-  width: 78%;
-  left: 7%;
+  bottom: 5%;
+  right: 2%;
+  width: 42%;
+  height: 82%;
+  object-position: center bottom;
+  filter: drop-shadow(0 5px 2px #611d3426);
 }
+.reception[data-venue="restaurant"] .pengyou {
+  bottom: 4%;
+}
+.reception .counter {
+  position: absolute;
+  bottom: -3%;
+  right: -2%;
+  width: min(53%, 302px);
+}
+.today .resume {
+  border: none;
+  background: #d4e6ff;
+}
+.resume p { color: #464262; }
+.resume .track { font-weight: 600; }
+.resume .track progress { background: #ffffffbd; }
 .dash-block {
   margin-top: 25px;
 }
@@ -342,7 +377,7 @@
 .dash .section-head a,
 .chat-view > a {
   gap: 3px;
-  font-weight: 850;
+  font-weight: 500;
   color: var(--accent-text);
   font-size: 0.9rem;
   min-height: 36px;
@@ -363,7 +398,7 @@
   line-height: 1.18;
 }
 .drill strong {
-  font-weight: 900;
+  font-weight: 500;
   font-size: 1.04rem;
   letter-spacing: -0.02em;
 }
@@ -371,7 +406,7 @@
   color: var(--copy);
   font-size: 0.79rem;
   margin-top: 5px;
-  font-weight: 650;
+  font-weight: 400;
 }
 .drill i {
   margin-top: auto;
@@ -383,6 +418,15 @@
   color: var(--accent-text);
   border-radius: 50%;
 }
+.today + .dash-block .drill {
+  --copy: #53516b;
+  background: linear-gradient(125deg, white 48%, #edeafb);
+  border-color: #e5e4ef;
+}
+
+.today + .dash-block .drill i { background: #ede8ff; }
+.today + .dash-block .drill:hover i { background: var(--accent-primary); color: white; }
+.today + .dash-block .drill:hover,
 .drill:hover {
   border-color: var(--accent-border);
 }
@@ -459,7 +503,7 @@
   align-items: center;
   text-align: left;
   gap: 14px;
-  font-weight: 850;
+  font-weight: 500;
   font-size: 0.95rem;
 }
 .trail i {
@@ -493,7 +537,7 @@
 .trail small {
   display: block;
   color: var(--copy);
-  font-weight: 600;
+  font-weight: 400;
   font-size: 0.84rem;
 }
 .trail b {
@@ -516,10 +560,6 @@
   }
   .today .resume {
     min-height: 244px;
-  }
-  .reception {
-    width: 280px;
-    right: 0;
   }
   .drill {
     min-height: 148px;
@@ -590,10 +630,6 @@
   .streak p,
   .resume p {
     font-size: 1rem;
-  }
-  .reception {
-    width: min(55%, 326px);
-    right: -3%;
   }
   .resume .track {
     font-size: 0.88rem;
@@ -694,14 +730,6 @@
   .dash nav a {
     font-size: 0.85rem;
     padding-inline: 9px;
-  }
-  .flight {
-    top: 17%;
-    width: 44%;
-  }
-  .reception {
-    bottom: 0;
-    width: 57%;
   }
   .today > section {
     padding: 20px;
@@ -815,7 +843,7 @@ body:has(.dash dialog[open]) {
 .dash .solid,
 .sound,
 .record {
-  font-weight: 850;
+  font-weight: 500;
   justify-content: center;
   gap: 8px;
   color: white;
@@ -855,7 +883,7 @@ body:has(.dash dialog[open]) {
   margin-top: 10px;
   min-height: 40px;
   color: var(--accent-text);
-  font-weight: 850;
+  font-weight: 500;
 }
 .sheet .week-detail {
   padding: 18px 10px;
@@ -882,7 +910,7 @@ body:has(.dash dialog[open]) {
 .answers button {
   padding: 13px 17px;
   border: 2px solid #e5e5f1;
-  font-weight: 800;
+  font-weight: 500;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -959,7 +987,7 @@ body:has(.dash dialog[open]) {
   font-size: 1.16rem;
 }
 .chat-view small {
-  font-weight: 600;
+  font-weight: 400;
   margin: 2px 0 0;
 }
 .chat-view > p {
@@ -1015,9 +1043,6 @@ body:has(.dash dialog[open]) {
     margin: 9px 0 12px;
     width: 94%;
   }
-  .reception {
-    width: min(222px, 54%);
-  }
   .resume-action {
     padding-inline: 12px;
     gap: 8px;
@@ -1058,9 +1083,7 @@ body:has(.dash dialog[open]) {
   .resume .track {
     width: 90%;
   }
-  .flight {
-    width: 106px;
-  }
+
   .drill strong {
     font-size: 0.9rem;
   }
@@ -1078,24 +1101,24 @@ body:has(.dash dialog[open]) {
   .dash .eyeline {
     font-size: 0.91rem;
   }
-  .reception {
-    width: min(54%, 302px);
-    right: -1%;
-  }
-  .reception .pengyou {
-    width: 74%;
-    left: 9%;
-  }
   .flight {
-    width: min(45%, 148px);
+    width: min(39%, 138px);
   }
 }
 @media (min-width: 800px) and (max-width: 1000px) {
+  .flight { top: 21%; width: min(36%, 110px); }
+  .dash .bar .bound { width: calc(100% - 40px); }
+  .dash .wordmark { font-size: 1.55rem; }
+  .dash .account { font-size: .9rem; white-space: nowrap; }
+  .dash nav a { gap: 5px; white-space: nowrap; }
+  .streak .activity-week b { width: 26px; height: 26px; }
+  .streak .activity-week li + li b::before {
+    width: calc(100cqi / 7 - 24px);
+    height: 5px;
+    top: 11px;
+  }
   .resume .track {
     width: 83%;
-  }
-  .reception {
-    right: -4%;
   }
 }
 @media (min-width: 540px) and (max-width: 799px) {
@@ -1110,51 +1133,16 @@ body:has(.dash dialog[open]) {
   }
 }
 
-.course-unit + .course-unit,
 .legacy-practice {
   margin-top: 14px;
 }
 .legacy-practice > summary {
   color: var(--accent-text);
-  font-weight: 850;
+  font-weight: 500;
   cursor: pointer;
 }
 .legacy-practice .unit-title {
   margin-top: 12px;
-}
-.dash .course-reception {
-  inset: 0 0 0 auto;
-  width: 45%;
-  overflow: hidden;
-  aspect-ratio: auto;
-}
-.course-reception .world-view {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  aspect-ratio: auto;
-  border-radius: 0;
-}
-.course-reception .world-view svg {
-  width: 100%;
-  height: 100%;
-}
-.course-reception .scene-cast > .cast-guide {
-  left: auto;
-  right: 4%;
-  width: 75%;
-  height: 80%;
-  bottom: 3%;
-}
-.course-unit .trail :is(button, a) {
-  gap: clamp(6px, 1.5vw, 14px);
-}
-.course-unit .path-companion {
-  width: clamp(45px, 12vw, 64px);
-  flex: none;
-}
-.course-unit .trail b {
-  flex: none;
 }
 .curriculum-preview {
   padding-top: 24px;
@@ -1172,7 +1160,7 @@ body:has(.dash dialog[open]) {
 }
 
 .dashboard-identity { display: flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; column-gap: 12px; }
-.dashboard-signin { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent-text); font-size: .86rem; font-weight: 850; }
+.dashboard-signin { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent-text); font-size: .86rem; font-weight: 500; }
 .dashboard-signin:hover { text-decoration: underline; }
 @media (max-width: 420px) {
   .dashboard-identity { gap: 0 6px; }

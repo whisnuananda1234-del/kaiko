@@ -45,19 +45,27 @@ function ObjectAt({ item, x, y }: { item: Vocabulary["image"]; x: number; y: num
   return <svg x={x} y={y} width="72" height="62" viewBox="0 0 160 140"><Food item={item} /></svg>;
 }
 
-export function WorldScene({ venue, cast, items }: {
-  venue: Venue; cast: SceneCast; items: Record<string, Vocabulary>;
+export function WorldBackdrop({ venue, items = {} }: {
+  venue: Venue; items?: Record<string, Vocabulary>;
 }) {
   const setup = worlds[venue];
   return (
+    <svg viewBox="0 0 480 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true" stroke="#55475b" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round">
+      <path d="M0 0h480v280H0Z" fill={setup.wall} stroke="none" />
+      <path d="M0 183h480v97H0Z" fill={setup.ground} stroke="none" />
+      <VenueDetails venue={venue} />
+      <path d="M300 197h153m-142 18h114" fill="none" stroke={setup.wall} opacity=".42" />
+      {Object.values(items).slice(0, 2).map((item, index) => <ObjectAt key={index} item={item.image} x={117 + index * 56} y={190} />)}
+    </svg>
+  );
+}
+
+export function WorldScene({ venue, cast, items }: {
+  venue: Venue; cast: SceneCast; items: Record<string, Vocabulary>;
+}) {
+  return (
     <div className="visit-view world-view" data-venue={venue} aria-hidden="true">
-      <svg viewBox="0 0 480 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true" stroke="#55475b" strokeWidth="3.5" strokeLinejoin="round" strokeLinecap="round">
-        <path d="M0 0h480v280H0Z" fill={setup.wall} stroke="none" />
-        <path d="M0 183h480v97H0Z" fill={setup.ground} stroke="none" />
-        <VenueDetails venue={venue} />
-        <path d="M300 197h153m-142 18h114" fill="none" stroke={setup.wall} opacity=".42" />
-        {Object.values(items).slice(0, 2).map((item, index) => <ObjectAt key={index} item={item.image} x={117 + index * 56} y={190} />)}
-      </svg>
+      <WorldBackdrop venue={venue} items={items} />
       <SceneCharacters cast={cast} />
     </div>
   );

@@ -155,7 +155,7 @@ function Storefront() {
     </>
   );
 }
-function Interior() {
+export function RestaurantInterior() {
   return (
     <>
       <path fill="#ffd184" d="M0 0H480V280H0Z" />
@@ -210,7 +210,7 @@ export function Scene({
         viewBox="0 0 480 280"
         preserveAspectRatio="xMidYMid slice"
       >
-        {outside ? <Storefront /> : <Interior />}
+        {outside ? <Storefront /> : <RestaurantInterior />}
         {!outside && (
           <>
             <path

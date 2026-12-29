@@ -1,30 +1,36 @@
-# KAIKO design system · Step 9
+# San You Hao · Design system
 
 [Dashboard](http://127.0.0.1:3000/) · [Components](http://127.0.0.1:3000/design-system) · [Pengyou](http://127.0.0.1:3000/characters) · [Local setup](../README.md)
 
 ## Character-led learning
 
-The dashboard leads with the current stage, the next module title, the assigned Pengyou, and progress. The current module card combines a recognizable part of the scenario with its companion. The streak follows, with Ping Ping celebrating above the seven-day tracker. Quick practice uses a shared white card with a context-specific portrait. Journey shows the five-stage path and keeps the existing hotel vocabulary review.
+Home leads with the next lesson and assigned Pengyou. The backdrop fills the entire card. Blur and tint it behind the text, keeping the guide and controls in focus. Home reports progress by activity. Keep the streak and quick practice in the same neutral and purple palette.
+
+Journey uses a two-column topic grid on phones, three columns on tablets and up to four on desktop. Each tile has a small illustration and a larger, partially faded topic motif. Use the topic hue to tint the dark title, progress and arrow. Always show a labeled progress bar, including at 0%. Resto counts completed stages out of five.
+
+Show up to three active topics as stacked files under Lanjut belajar, with a shallow centered notch. Leave these out of the eight-topic preview to avoid duplicates. Lihat semua, search and category filters use the full catalog in pages of twelve. Keep discovery available when no lesson has been started. Search and category selection work together.
+
+Use the same overlapping file edge for the five Eating Out stages. A check and Ulangi mark completed stages, a purple action highlights the active stage, and a lock with text identifies unavailable stages. Reserve space below the controls so the next tab never covers a target.
 
 Keep actions, counts, labels and Mandarin text in HTML. Dashboard activity names, XP and examples use local demo data where a real course record is unavailable. Feedback should describe the learner’s current action in plain language.
 
 ## Layout
 
-- At 390 px, allow 18 px side margins. Lead with the current lesson, then the streak. Use two columns of practice activities, followed by the vertical journey. Keep Home, Journey, Practice and AI Chat in the bottom bar, clear of device insets.
+- At 390 px, allow 18 px side margins. Lead with the current lesson, then the streak. Use two columns of practice activities, followed by the compact Journey preview. Keep Home, Journey, Practice and AI Chat in the bottom bar, clear of device insets.
 - Below 361 px, reduce card padding and title size. Wider phones can fit a larger character and illustration. Keep the main action free of overlap.
-- At 800 px, move navigation into the header. Give the current lesson the wider card beside the streak. Use four practice columns and a horizontal lesson path. Cap content width at 1100 px.
-- In the expanded Journey view, retain the vertical sequence so lesson descriptions can wrap. Mark completed, active and locked lessons with checks, play symbols and locks. Only completed and current lessons are selectable.
+- At 800 px, move navigation into the header. Give the current lesson the wider card beside the streak. Use four practice columns and keep the topic grid responsive. Cap content width at 1100 px.
+- In Resto detail, retain the vertical stage sequence so descriptions can wrap. Mark completed, active and locked lessons with checks, play symbols and locks. Only completed and current lessons are selectable.
 - Practice dialogs use a white surface, one prompt and one main follow-up action. Feedback includes text. The chat preview offers a choice of two replies and displays translations.
 
 ## Type and language
 
-Use the locally bundled Nunito variable family, including the provisional KAIKO wordmark. Use 1000 for the wordmark, 850–900 for short activity titles and buttons, and 600–750 for supporting copy. At 390 px, section titles are approximately 20 px, activity names 16 px and card details 12–14 px. Keep display headings compact.
+Use locally bundled Outfit Variable for dashboard and section pages, including the San You Hao wordmark. Use 400 for descriptions, 500 for card headings, 600 for page titles and primary actions, and 740 for the wordmark. Keep tracking close to the natural spacing of the face. Retain Nunito for the lesson player and as a fallback for extended Latin characters.
 
 Set Simplified Chinese in Microsoft YaHei, PingFang SC or Noto Sans CJK SC with a system fallback. Keep Hanzi, pinyin, Indonesian and English distinct. Use zh-Hans, zh-Latn, id and en language tags as appropriate. Check tone marks in phrases such as Nín hǎo and Wǒ yǒu yùdìng.
 
 ## Surfaces and colors
 
-Use KAIKO purple (`#6546B8`) for the dashboard, global navigation, profile, Pengyou gallery controls and primary actions outside learning. Use white (`#FFFFFF`) for the canvas and sheets, light neutral paper (`#F6F7FB`) for supporting surfaces and ink (`#24243E`) for body text. Let the practice illustrations distinguish activities on a shared white card surface. Keep interface surfaces flat.
+Use purple (`#6546B8`) for the dashboard, global navigation, profile, Pengyou gallery controls and primary actions outside learning. Use white (`#FFFFFF`) for sheets and navigation, light neutral paper for Home and Journey, and ink (`#24243E`) for general body text. Keep gradients subtle on illustrated surfaces.
 
 | Learning stage | Primary | Secondary | Light surface | Pressed | Selected | Border | Text |
 | --- | --- | --- | --- | --- | --- | --- | --- |

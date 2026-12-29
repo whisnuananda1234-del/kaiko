@@ -50,7 +50,7 @@ export function Header() {
     <header>
       <div className="wrap">
         <Link className="wordmark" href="/">
-          KAIKO
+          San You Hao
         </Link>
         <Navigation
           links={sections}

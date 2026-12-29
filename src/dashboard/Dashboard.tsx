@@ -3,10 +3,8 @@
 import Link from "next/link";
 import type { streakFor } from "@/account/streak";
 import type { ModuleSummary } from "@/content/catalog";
-import { useCurriculumProgress } from "@/learning/progress";
-import { WorldScene } from "@/learning/WorldScene";
+import { canEnterModule, useCurriculumProgress } from "@/learning/progress";
 import { profileFor } from "@/pengyou/profiles";
-import { venuePose } from "@/pengyou/casting";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import {
   House,
@@ -32,7 +30,9 @@ import {
   type Activity,
 } from "./demo";
 import { ActivityPanel, Chat, Dialog, Profile } from "./activities";
-import { CoursePath } from "./CoursePath";
+import { BrandName, brandName } from "@/components/BrandName";
+import { SectionCatalog } from "./SectionCatalog";
+import { sections, sectionHref } from "@/content/sections";
 import "./dashboard.css";
 
 const pages = [
@@ -141,15 +141,17 @@ export function Dashboard({ modules, learnerName, accountState, streakData }: {
   }
   const done = stats.completed === lessons.length;
   const { records } = useCurriculumProgress(modules);
-  const activeIndex = records.findIndex((entry) => !entry.completed);
+  const available = (index:number) => canEnterModule(modules, records, index);
+  const resumed = records.findIndex((entry, index) => !entry.completed && entry.cursor > 0 && available(index));
+  const activeIndex = resumed >= 0 ? resumed : records.findIndex((entry, index) => !entry.completed && available(index));
   const courseComplete = activeIndex < 0;
-  const featuredIndex = courseComplete ? modules.length - 1 : activeIndex;
+  const featuredIndex = courseComplete ? Math.max(0, records.findLastIndex((entry) => entry.completed)) : activeIndex;
   const featured = modules[featuredIndex];
   const sample = records[featuredIndex];
   const progressInLesson = courseComplete ? 100 : Math.round((100 * sample.finished) / featured.activityCount);
   const guide = profileFor(featured.assignment.guide);
   const xp = (signedIn ? 0 : stats.xp) + modules.reduce((total, module, index) => total + (records[index].completed ? module.xp : 0), 0);
-  const href = "/learn/" + featured.id;
+  const href = sectionHref(featured.section);
   const progress = done ? 100 : stats.step * 20;
   const level = (
     <button className="level" onClick={() => open("profile")}>
@@ -158,7 +160,7 @@ export function Dashboard({ modules, learnerName, accountState, streakData }: {
         <i />
         <i />
       </i>
-      {signedIn ? "Stage " + featured.stageId : learner.stage + " · Level " + learner.level}
+      {signedIn ? sections[featured.section].title : learner.stage + " · Level " + learner.level}
       <ChevronDown size={16} strokeWidth={3} />
     </button>
   );
@@ -166,8 +168,8 @@ export function Dashboard({ modules, learnerName, accountState, streakData }: {
     <div className="dash">
       <header className="bar">
         <div className="bound">
-          <a className="wordmark" href="#home" aria-label="KAIKO home">
-            KAIKO
+          <a className="wordmark" href="#home" aria-label={brandName + " home"}>
+            <BrandName />
           </a>
           <nav aria-label="Learning">
             {pages.map(([id, label, Icon]) => (
@@ -207,36 +209,28 @@ export function Dashboard({ modules, learnerName, accountState, streakData }: {
             </div>
             <div className="today">
               <section className="resume" aria-label="Continue learning">
-                {featured.venue ? (
-                  <div className="reception course-reception">
-                    <WorldScene
-                      venue={featured.venue}
-                      cast={{ guide: { profile: guide, pose: venuePose(featured.venue) } }}
-                      items={{}}
-                    />
-                  </div>
-                ) : <Reception guide={guide} />}
+                <Reception guide={guide} venue={featured.venue} />
                 <div className="resume-text">
                   <div className="eyeline">
                     <BookOpen size={18} strokeWidth={2.6} />
-                    Stage {featured.stageId} · Module {String(featured.number).padStart(2, "0")}
+                    {sections[featured.section].title}
                   </div>
                   <h2>{featured.shortTitle}</h2>
-                  <p>{courseComplete ? "Course complete" : "with " + guide.name}</p>
-                  <div className="track" data-stage={featured.stageId}>
+                  <p>{courseComplete ? "Latihan tersedia untuk review" : "with " + guide.name}</p>
+                  <div className="track">
                     <progress
                       max="100"
                       value={progressInLesson}
                       aria-label="Current lesson progress"
                     />
-                    {progressInLesson}%
+                    {progressInLesson}%{sample.finished > 0 && " aktivitas"}
                   </div>
                   <Link className="resume-action" href={href}>
                     {courseComplete
-                      ? "Review module"
+                      ? "Lihat section"
                       : sample.cursor
                         ? "Continue"
-                        : "Start lesson"}
+                        : "Pilih stage"}
                     <ArrowRight size={19} strokeWidth={3} />
                   </Link>
                 </div>
@@ -313,12 +307,7 @@ export function Dashboard({ modules, learnerName, accountState, streakData }: {
                 </>
               )}
             </div>
-            <CoursePath
-              modules={modules}
-              records={records}
-              activeStage={featured.stageId}
-              expanded={page === "journey"}
-            />
+            <SectionCatalog modules={modules} records={records} compact={page === "home"} />
             {page === "journey" && (
               <details className="unit legacy-practice">
                 <summary>Hotel vocabulary review</summary>

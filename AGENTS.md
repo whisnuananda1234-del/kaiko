@@ -1,8 +1,8 @@
-# Working on KAIKO
+# Working on San You Hao
 
-Read [product requirements](docs/PRODUCT_REQUIREMENTS.md), [AI architecture](docs/AI_ARCHITECTURE.md) and the [roadmap](docs/DEVELOPMENT_ROADMAP.md) before changing scope.
+Read the [closed-beta baseline](docs/BASELINE.md) for the current design and architecture. Read [product requirements](docs/PRODUCT_REQUIREMENTS.md), [AI architecture](docs/AI_ARCHITECTURE.md) and the [roadmap](docs/DEVELOPMENT_ROADMAP.md) before changing scope.
 
-- Work only on the requested step. Follow [the design system](docs/DESIGN_SYSTEM.md). Preserve the independent KAIKO consumer identity. Keep BAMA corporate and MANCA LMS branding out of the UI. Preview fixtures stay outside learning content.
+- Work only on the requested step. Follow [the design system](docs/DESIGN_SYSTEM.md). Preserve the independent San You Hao consumer identity. Keep BAMA corporate and MANCA LMS branding out of the UI. Preview fixtures stay outside learning content.
 - Use npm and commit package-lock.json with dependency changes. Keep TypeScript strict and prefer App Router server components unless browser behavior is needed.
 - Keep learning content, reusable assessment logic and Pengyou configuration independent of routes and provider SDKs. Preserve Hanzi, tone marks and both translation languages.
 - Use only BAMA-approved characters, philosophy, instructions and learning materials. Leave missing information pending.

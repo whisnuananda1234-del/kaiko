@@ -7,7 +7,7 @@ const messages: Record<string, string> = {
   invalid: "Check your details. New passwords need 8 to 72 characters.",
   failed: "We couldn’t use those details. Check them and try again.",
   limited: "Too many attempts. Try again in a moment.",
-  "check-email": "Check your inbox for a link from KAIKO. It will open this app.",
+  "check-email": "Check your inbox for a link from San You Hao. It will open this app.",
   "confirm-first": "Verify your email with the link in your inbox before signing in.",
   expired: "This link is invalid or has expired. Request a new link and try again.",
   unavailable: "The account service is unavailable. Try again, or continue as a guest.",
@@ -18,7 +18,7 @@ export default async function AuthPage({ searchParams }: {
 }) {
   const query = await searchParams;
   const mode = query.mode === "register" || query.mode === "reset" ? query.mode : "login";
-  const title = { login: "Sign in to KAIKO", register: "Create an account", reset: "Reset your password" }[mode];
+  const title = { login: "Sign in to San You Hao", register: "Create an account", reset: "Reset your password" }[mode];
   const configured = !!supabaseConfig();
   const status = configured ? query.status ?? "" : "unavailable";
   const message = Object.hasOwn(messages, status) ? messages[status] : undefined;

@@ -10,7 +10,7 @@ import {
 import { Header, Palette, Practice, StagePreview } from "./examples";
 import "./preview.css";
 
-export const metadata = { title: "Design system · KAIKO" };
+export const metadata = { title: "Design system · San You Hao" };
 
 function Heading({ number, children }: { number: string; children: string }) {
   return (

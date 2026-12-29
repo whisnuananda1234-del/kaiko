@@ -1,4 +1,5 @@
 import type { StageId } from "@/theme/stages";
+import type { Access, SectionId } from "./sections";
 import type { Venue } from "@/learning/model";
 
 export const stages: readonly { id: StageId; title: string; objective: string }[] = [
@@ -15,6 +16,8 @@ export type CurriculumModule = {
   title: string;
   number: number;
   prerequisite?: string;
+  section: SectionId;
+  access: Access;
 };
 export type ModuleSummary = CurriculumModule & {
   shortTitle: string;

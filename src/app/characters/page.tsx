@@ -1,8 +1,9 @@
+import { BrandName, brandName } from "@/components/BrandName";
 import Link from "next/link";
 import { Gallery } from "./gallery";
 import "./characters.css";
 
-export const metadata = { title: "Pengyou · KAIKO" };
+export const metadata = { title: "Pengyou · " + brandName };
 
 const principles = [
   ["Openness in Mind", "Explore other perspectives and learn across cultures."],
@@ -22,7 +23,7 @@ export default function Characters() {
       <header>
         <div className="frame">
           <Link className="wordmark" href="/">
-            KAIKO
+            <BrandName />
           </Link>
           <nav aria-label="Preview navigation">
             <a href="#sanyou">Sān Yǒu</a>

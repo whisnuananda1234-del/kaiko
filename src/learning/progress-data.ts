@@ -58,14 +58,16 @@ export function progressDetails(lesson: Lesson, state: LessonProgress) {
 type SummaryProgress = Pick<LessonProgress, "cursor" | "finished" | "completed">;
 
 export function canEnterModule(
-  modules: readonly { id: string }[],
+  modules: readonly { id: string; access?: "free" | "tester" | "premium"; prerequisite?: string }[],
   records: readonly SummaryProgress[],
   index: number,
 ) {
+  const entry = modules[index];
+  if (!entry) return false;
   const progress = records[index];
-  return (
-    records.slice(0, index).every((entry) => entry.completed) ||
-    progress?.completed === true ||
-    (modules[index]?.id === "restaurant" && (progress?.cursor ?? 0) > 0)
-  );
+  if (progress?.completed || (progress?.cursor ?? 0) > 0 || (progress?.finished ?? 0) > 0)
+    return true;
+  if (entry.access === "premium") return false;
+  if (!entry.prerequisite) return true;
+  return records[modules.findIndex((candidate) => candidate.id === entry.prerequisite)]?.completed === true;
 }
