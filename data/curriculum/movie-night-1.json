@@ -1,0 +1,105 @@
+{
+  "shortTitle": "Tiket dan kursi",
+  "objective": "Beli dua tiket, pilih kursi tengah, dan tanyakan jam mulai.",
+  "outcome": "Latihan selesai. Coba gunakan kembali ungkapan ini dalam situasi yang serupa.",
+  "venue": "street",
+  "role": "Pelajar yang berlatih percakapan",
+  "partner": "Teman nonton",
+  "scenario": "Beli dua tiket, pilih kursi tengah, dan tanyakan jam mulai.",
+  "intro": "Tiket dan kursi",
+  "guide": "qingqing",
+  "coach": "mingming",
+  "phrases": {
+    "phrase-1": [
+      "我想买两张电影票。",
+      "Wǒ xiǎng mǎi liǎng zhāng diànyǐngpiào.",
+      "Saya mau beli dua tiket film."
+    ],
+    "phrase-2": [
+      "还有中间的座位吗？",
+      "Hái yǒu zhōngjiān de zuòwèi ma?",
+      "Masih ada kursi di tengah?"
+    ],
+    "phrase-3": [
+      "电影几点开始？",
+      "Diànyǐng jǐ diǎn kāishǐ?",
+      "Film mulai pukul berapa?"
+    ]
+  },
+  "cards": {
+    "phrase-1": [
+      "phrase-1",
+      "book",
+      "Arti: Saya mau beli dua tiket film."
+    ],
+    "phrase-2": [
+      "phrase-2",
+      "book",
+      "Arti: Masih ada kursi di tengah?"
+    ],
+    "phrase-3": [
+      "phrase-3",
+      "book",
+      "Arti: Film mulai pukul berapa?"
+    ]
+  },
+  "activities": [
+    {
+      "key": "expressions",
+      "type": "explore",
+      "title": "Ungkapan kunci",
+      "prompt": "Kenali tiga ungkapan",
+      "cards": [
+        "phrase-1",
+        "phrase-2",
+        "phrase-3"
+      ],
+      "detail": "Beli dua tiket, pilih kursi tengah, dan tanyakan jam mulai."
+    },
+    {
+      "key": "practice-1",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Pesan dua tiket.",
+      "options": [
+        "phrase-2",
+        "phrase-1",
+        "phrase-3"
+      ],
+      "answer": 1,
+      "support": "full",
+      "hint": "Cari ungkapan yang artinya: Saya mau beli dua tiket film.",
+      "feedback": "我想买两张电影票。 · Saya mau beli dua tiket film."
+    },
+    {
+      "key": "practice-2",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Pilih ungkapan untuk pesan ini: Masih ada kursi di tengah?",
+      "options": [
+        "phrase-3",
+        "phrase-1",
+        "phrase-2"
+      ],
+      "answer": 2,
+      "support": "pinyin",
+      "hint": "Cari ungkapan yang artinya: Masih ada kursi di tengah?",
+      "feedback": "还有中间的座位吗？ · Masih ada kursi di tengah?"
+    },
+    {
+      "key": "practice-3",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Pilih ungkapan untuk pesan ini: Film mulai pukul berapa?",
+      "options": [
+        "phrase-3",
+        "phrase-2",
+        "phrase-1"
+      ],
+      "answer": 0,
+      "support": "pinyin",
+      "hint": "Cari ungkapan yang artinya: Film mulai pukul berapa?",
+      "feedback": "电影几点开始？ · Film mulai pukul berapa?"
+    }
+  ]
+}

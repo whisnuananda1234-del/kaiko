@@ -1,0 +1,105 @@
+{
+  "shortTitle": "Makan bersama keluarga",
+  "objective": "Sapa orang tua pasangan dan balas sambutan dengan sopan.",
+  "outcome": "Latihan selesai. Coba gunakan kembali ungkapan ini dalam situasi yang serupa.",
+  "venue": "courtyard",
+  "role": "Pelajar yang berlatih percakapan",
+  "partner": "Keluarga pasangan",
+  "scenario": "Sapa orang tua pasangan dan balas sambutan dengan sopan.",
+  "intro": "Makan bersama keluarga",
+  "guide": "mingming",
+  "coach": "pingping",
+  "phrases": {
+    "phrase-1": [
+      "叔叔、阿姨，你们好。",
+      "Shūshu, āyí, nǐmen hǎo.",
+      "Halo, Om dan Tante."
+    ],
+    "phrase-2": [
+      "很高兴见到您。",
+      "Hěn gāoxìng jiàndào nín.",
+      "Senang bertemu dengan Anda."
+    ],
+    "phrase-3": [
+      "谢谢你们请我来吃饭。",
+      "Xièxie nǐmen qǐng wǒ lái chīfàn.",
+      "Terima kasih sudah mengundang saya makan."
+    ]
+  },
+  "cards": {
+    "phrase-1": [
+      "phrase-1",
+      "book",
+      "Arti: Halo, Om dan Tante."
+    ],
+    "phrase-2": [
+      "phrase-2",
+      "book",
+      "Arti: Senang bertemu dengan Anda."
+    ],
+    "phrase-3": [
+      "phrase-3",
+      "book",
+      "Arti: Terima kasih sudah mengundang saya makan."
+    ]
+  },
+  "activities": [
+    {
+      "key": "expressions",
+      "type": "explore",
+      "title": "Ungkapan kunci",
+      "prompt": "Kenali tiga ungkapan",
+      "cards": [
+        "phrase-1",
+        "phrase-2",
+        "phrase-3"
+      ],
+      "detail": "Sapa orang tua pasangan dan balas sambutan dengan sopan."
+    },
+    {
+      "key": "practice-1",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Sapa orang tua pasangan.",
+      "options": [
+        "phrase-3",
+        "phrase-2",
+        "phrase-1"
+      ],
+      "answer": 2,
+      "support": "full",
+      "hint": "Cari ungkapan yang artinya: Halo, Om dan Tante.",
+      "feedback": "叔叔、阿姨，你们好。 · Halo, Om dan Tante."
+    },
+    {
+      "key": "practice-2",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Pilih ungkapan untuk pesan ini: Senang bertemu dengan Anda.",
+      "options": [
+        "phrase-1",
+        "phrase-3",
+        "phrase-2"
+      ],
+      "answer": 2,
+      "support": "pinyin",
+      "hint": "Cari ungkapan yang artinya: Senang bertemu dengan Anda.",
+      "feedback": "很高兴见到您。 · Senang bertemu dengan Anda."
+    },
+    {
+      "key": "practice-3",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Pilih ungkapan untuk pesan ini: Terima kasih sudah mengundang saya makan.",
+      "options": [
+        "phrase-1",
+        "phrase-2",
+        "phrase-3"
+      ],
+      "answer": 2,
+      "support": "pinyin",
+      "hint": "Cari ungkapan yang artinya: Terima kasih sudah mengundang saya makan.",
+      "feedback": "谢谢你们请我来吃饭。 · Terima kasih sudah mengundang saya makan."
+    }
+  ]
+}

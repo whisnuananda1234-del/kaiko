@@ -1,0 +1,105 @@
+{
+  "shortTitle": "Pujian dan bersulang",
+  "objective": "Beri pujian atau bersulang dengan sopan, termasuk memilih minuman nonalkohol.",
+  "outcome": "Latihan selesai. Coba gunakan kembali ungkapan ini dalam situasi yang serupa.",
+  "venue": "courtyard",
+  "role": "Pelajar yang berlatih percakapan",
+  "partner": "Tamu pesta",
+  "scenario": "Beri pujian atau bersulang dengan sopan, termasuk memilih minuman nonalkohol.",
+  "intro": "Pujian dan bersulang",
+  "guide": "mingming",
+  "coach": "qingqing",
+  "phrases": {
+    "phrase-1": [
+      "祝你生日快乐，干杯！",
+      "Zhù nǐ shēngrì kuàilè, gānbēi!",
+      "Selamat ulang tahun, mari bersulang!"
+    ],
+    "phrase-2": [
+      "你挑的音乐真好听。",
+      "Nǐ tiāo de yīnyuè zhēn hǎotīng.",
+      "Musik pilihanmu enak banget didengar."
+    ],
+    "phrase-3": [
+      "我用果汁敬大家。",
+      "Wǒ yòng guǒzhī jìng dàjiā.",
+      "Aku ikut bersulang dengan jus."
+    ]
+  },
+  "cards": {
+    "phrase-1": [
+      "phrase-1",
+      "book",
+      "Arti: Selamat ulang tahun, mari bersulang!"
+    ],
+    "phrase-2": [
+      "phrase-2",
+      "book",
+      "Arti: Musik pilihanmu enak banget didengar."
+    ],
+    "phrase-3": [
+      "phrase-3",
+      "book",
+      "Arti: Aku ikut bersulang dengan jus."
+    ]
+  },
+  "activities": [
+    {
+      "key": "expressions",
+      "type": "explore",
+      "title": "Ungkapan kunci",
+      "prompt": "Kenali tiga ungkapan",
+      "cards": [
+        "phrase-1",
+        "phrase-2",
+        "phrase-3"
+      ],
+      "detail": "Beri pujian atau bersulang dengan sopan, termasuk memilih minuman nonalkohol."
+    },
+    {
+      "key": "practice-1",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Ucapkan selamat ulang tahun saat bersulang.",
+      "options": [
+        "phrase-1",
+        "phrase-2",
+        "phrase-3"
+      ],
+      "answer": 0,
+      "support": "full",
+      "hint": "Cari ungkapan yang artinya: Selamat ulang tahun, mari bersulang!",
+      "feedback": "祝你生日快乐，干杯！ · Selamat ulang tahun, mari bersulang!"
+    },
+    {
+      "key": "practice-2",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Pilih ungkapan untuk pesan ini: Musik pilihanmu enak banget didengar.",
+      "options": [
+        "phrase-2",
+        "phrase-3",
+        "phrase-1"
+      ],
+      "answer": 0,
+      "support": "pinyin",
+      "hint": "Cari ungkapan yang artinya: Musik pilihanmu enak banget didengar.",
+      "feedback": "你挑的音乐真好听。 · Musik pilihanmu enak banget didengar."
+    },
+    {
+      "key": "practice-3",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Pilih ungkapan untuk pesan ini: Aku ikut bersulang dengan jus.",
+      "options": [
+        "phrase-2",
+        "phrase-1",
+        "phrase-3"
+      ],
+      "answer": 2,
+      "support": "pinyin",
+      "hint": "Cari ungkapan yang artinya: Aku ikut bersulang dengan jus.",
+      "feedback": "我用果汁敬大家。 · Aku ikut bersulang dengan jus."
+    }
+  ]
+}

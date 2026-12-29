@@ -1,0 +1,105 @@
+{
+  "shortTitle": "Ajak kencan dengan sopan",
+  "objective": "Sampaikan ajakan dengan ruang bagi lawan bicara untuk menolak.",
+  "outcome": "Latihan selesai. Coba gunakan kembali ungkapan ini dalam situasi yang serupa.",
+  "venue": "cafe-counter",
+  "role": "Pelajar yang berlatih percakapan",
+  "partner": "Teman kencan",
+  "scenario": "Berikan ruang bagi lawan bicara untuk menolak atau mengganti waktu. Sampaikan ajakan dengan ruang bagi lawan bicara untuk menolak.",
+  "intro": "Ajak kencan dengan sopan",
+  "guide": "mingming",
+  "coach": "qingqing",
+  "phrases": {
+    "phrase-1": [
+      "这个周末你愿意一起吃个饭吗？",
+      "Zhège zhōumò nǐ yuànyì yìqǐ chī ge fàn ma?",
+      "Akhir pekan ini kamu mau makan bareng?"
+    ],
+    "phrase-2": [
+      "如果你不方便，我们改天也可以。",
+      "Rúguǒ nǐ bù fāngbiàn, wǒmen gǎitiān yě kěyǐ.",
+      "Kalau kamu tidak bisa, lain hari juga boleh."
+    ],
+    "phrase-3": [
+      "你想去哪里？",
+      "Nǐ xiǎng qù nǎli?",
+      "Kamu ingin pergi ke mana?"
+    ]
+  },
+  "cards": {
+    "phrase-1": [
+      "phrase-1",
+      "book",
+      "Arti: Akhir pekan ini kamu mau makan bareng?"
+    ],
+    "phrase-2": [
+      "phrase-2",
+      "book",
+      "Arti: Kalau kamu tidak bisa, lain hari juga boleh."
+    ],
+    "phrase-3": [
+      "phrase-3",
+      "book",
+      "Arti: Kamu ingin pergi ke mana?"
+    ]
+  },
+  "activities": [
+    {
+      "key": "expressions",
+      "type": "explore",
+      "title": "Ungkapan kunci",
+      "prompt": "Kenali tiga ungkapan",
+      "cards": [
+        "phrase-1",
+        "phrase-2",
+        "phrase-3"
+      ],
+      "detail": "Berikan ruang bagi lawan bicara untuk menolak atau mengganti waktu."
+    },
+    {
+      "key": "practice-1",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Ajak dia makan bersama akhir pekan ini.",
+      "options": [
+        "phrase-1",
+        "phrase-2",
+        "phrase-3"
+      ],
+      "answer": 0,
+      "support": "full",
+      "hint": "Cari ungkapan yang artinya: Akhir pekan ini kamu mau makan bareng?",
+      "feedback": "这个周末你愿意一起吃个饭吗？ · Akhir pekan ini kamu mau makan bareng?"
+    },
+    {
+      "key": "practice-2",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Pilih ungkapan untuk pesan ini: Kalau kamu tidak bisa, lain hari juga boleh.",
+      "options": [
+        "phrase-2",
+        "phrase-3",
+        "phrase-1"
+      ],
+      "answer": 0,
+      "support": "pinyin",
+      "hint": "Cari ungkapan yang artinya: Kalau kamu tidak bisa, lain hari juga boleh.",
+      "feedback": "如果你不方便，我们改天也可以。 · Kalau kamu tidak bisa, lain hari juga boleh."
+    },
+    {
+      "key": "practice-3",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Pilih ungkapan untuk pesan ini: Kamu ingin pergi ke mana?",
+      "options": [
+        "phrase-2",
+        "phrase-1",
+        "phrase-3"
+      ],
+      "answer": 2,
+      "support": "pinyin",
+      "hint": "Cari ungkapan yang artinya: Kamu ingin pergi ke mana?",
+      "feedback": "你想去哪里？ · Kamu ingin pergi ke mana?"
+    }
+  ]
+}

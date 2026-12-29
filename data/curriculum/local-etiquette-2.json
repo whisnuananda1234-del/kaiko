@@ -1,0 +1,105 @@
+{
+  "shortTitle": "Sopan di meja makan",
+  "objective": "Persilakan tuan rumah dan tanggapi kekeliruan dengan cara yang menjaga muka.",
+  "outcome": "Latihan selesai. Coba gunakan kembali ungkapan ini dalam situasi yang serupa.",
+  "venue": "courtyard",
+  "role": "Pelajar yang berlatih percakapan",
+  "partner": "Tuan rumah",
+  "scenario": "Mianzi berarti muka atau martabat sosial dalam konteks ini. Jika ada kekeliruan, tawarkan untuk membahasnya secara pribadi. Persilakan tuan rumah dan tanggapi kekeliruan dengan cara yang menjaga muka.",
+  "intro": "Sopan di meja makan",
+  "guide": "mingming",
+  "coach": "qingqing",
+  "phrases": {
+    "phrase-1": [
+      "您先请。",
+      "Nín xiān qǐng.",
+      "Silakan Anda dulu."
+    ],
+    "phrase-2": [
+      "谢谢您请我吃饭。",
+      "Xièxie nín qǐng wǒ chīfàn.",
+      "Terima kasih sudah mengundang saya makan."
+    ],
+    "phrase-3": [
+      "没关系，我们私下再聊吧。",
+      "Méi guānxi, wǒmen sīxià zài liáo ba.",
+      "Tidak apa-apa, nanti kita bicarakan berdua saja."
+    ]
+  },
+  "cards": {
+    "phrase-1": [
+      "phrase-1",
+      "book",
+      "Arti: Silakan Anda dulu."
+    ],
+    "phrase-2": [
+      "phrase-2",
+      "book",
+      "Arti: Terima kasih sudah mengundang saya makan."
+    ],
+    "phrase-3": [
+      "phrase-3",
+      "book",
+      "Arti: Tidak apa-apa, nanti kita bicarakan berdua saja."
+    ]
+  },
+  "activities": [
+    {
+      "key": "expressions",
+      "type": "explore",
+      "title": "Ungkapan kunci",
+      "prompt": "Kenali tiga ungkapan",
+      "cards": [
+        "phrase-1",
+        "phrase-2",
+        "phrase-3"
+      ],
+      "detail": "Mianzi berarti muka atau martabat sosial dalam konteks ini. Jika ada kekeliruan, tawarkan untuk membahasnya secara pribadi."
+    },
+    {
+      "key": "practice-1",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Persilakan tuan rumah mulai makan.",
+      "options": [
+        "phrase-1",
+        "phrase-2",
+        "phrase-3"
+      ],
+      "answer": 0,
+      "support": "full",
+      "hint": "Cari ungkapan yang artinya: Silakan Anda dulu.",
+      "feedback": "您先请。 · Silakan Anda dulu."
+    },
+    {
+      "key": "practice-2",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Pilih ungkapan untuk pesan ini: Terima kasih sudah mengundang saya makan.",
+      "options": [
+        "phrase-2",
+        "phrase-3",
+        "phrase-1"
+      ],
+      "answer": 0,
+      "support": "pinyin",
+      "hint": "Cari ungkapan yang artinya: Terima kasih sudah mengundang saya makan.",
+      "feedback": "谢谢您请我吃饭。 · Terima kasih sudah mengundang saya makan."
+    },
+    {
+      "key": "practice-3",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Pilih ungkapan untuk pesan ini: Tidak apa-apa, nanti kita bicarakan berdua saja.",
+      "options": [
+        "phrase-2",
+        "phrase-1",
+        "phrase-3"
+      ],
+      "answer": 2,
+      "support": "pinyin",
+      "hint": "Cari ungkapan yang artinya: Tidak apa-apa, nanti kita bicarakan berdua saja.",
+      "feedback": "没关系，我们私下再聊吧。 · Tidak apa-apa, nanti kita bicarakan berdua saja."
+    }
+  ]
+}

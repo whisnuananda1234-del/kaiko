@@ -1,0 +1,136 @@
+{
+  "shortTitle": "Kenali empat nada",
+  "objective": "Bedakan bentuk tanda empat nada dasar dan baca contoh suku katanya.",
+  "outcome": "Kamu sudah mengenali tanda empat nada dasar.",
+  "venue": "courtyard",
+  "role": "Pelajar Mandarin",
+  "partner": "Teman belajar",
+  "scenario": "Bandingkan bunyi ma dengan empat tanda nada dalam contoh kata tunggal.",
+  "intro": "Kenali empat nada",
+  "guide": "qingqing",
+  "coach": "mingming",
+  "phrases": {
+    "ma1": [
+      "妈",
+      "mā",
+      "ibu"
+    ],
+    "ma2": [
+      "麻",
+      "má",
+      "rami"
+    ],
+    "ma3": [
+      "马",
+      "mǎ",
+      "kuda"
+    ],
+    "ma4": [
+      "骂",
+      "mà",
+      "memarahi"
+    ]
+  },
+  "cards": {
+    "ma1": [
+      "ma1",
+      "book",
+      "Nada 1, garis datar. Mulai tinggi dan tahan rata."
+    ],
+    "ma2": [
+      "ma2",
+      "book",
+      "Nada 2, tanda naik. Mulai di tengah lalu naik."
+    ],
+    "ma3": [
+      "ma3",
+      "book",
+      "Nada 3, tanda cekung. Jika diucapkan sendiri, turun rendah lalu naik. Dalam percakapan bentuknya bisa berubah."
+    ],
+    "ma4": [
+      "ma4",
+      "book",
+      "Nada 4, tanda turun. Mulai tinggi lalu turun dengan tegas."
+    ]
+  },
+  "activities": [
+    {
+      "key": "tones-first-pair",
+      "type": "explore",
+      "title": "Nada datar dan naik",
+      "prompt": "Nada datar dan naik",
+      "cards": [
+        "ma1",
+        "ma2"
+      ],
+      "detail": "Lihat tanda di atas a. Putar contoh jika audio tersedia."
+    },
+    {
+      "key": "tones-rising",
+      "type": "choice",
+      "title": "Mana yang bertanda nada kedua?",
+      "prompt": "Mana yang bertanda nada kedua?",
+      "options": [
+        "ma2",
+        "ma1",
+        "ma4"
+      ],
+      "answer": 0,
+      "hint": "Cari tanda yang arahnya naik ke kanan.",
+      "feedback": "má memakai tanda naik."
+    },
+    {
+      "key": "tones-last-pair",
+      "type": "explore",
+      "title": "Nada rendah dan turun",
+      "prompt": "Nada rendah dan turun",
+      "cards": [
+        "ma3",
+        "ma4"
+      ],
+      "detail": "Latihan ini mengenali tanda nada. Coba tirukan contohnya pelan-pelan jika tersedia."
+    },
+    {
+      "key": "tones-low",
+      "type": "choice",
+      "title": "Mana yang bertanda nada ketiga?",
+      "prompt": "Mana yang bertanda nada ketiga?",
+      "options": [
+        "ma1",
+        "ma4",
+        "ma3"
+      ],
+      "answer": 2,
+      "hint": "Cari tanda berbentuk cekungan.",
+      "feedback": "mǎ memakai tanda nada ketiga."
+    },
+    {
+      "key": "tones-falling",
+      "type": "choice",
+      "title": "Mana yang bertanda nada keempat?",
+      "prompt": "Mana yang bertanda nada keempat?",
+      "options": [
+        "ma3",
+        "ma4",
+        "ma2"
+      ],
+      "answer": 1,
+      "hint": "Cari tanda yang menurun dari kiri ke kanan.",
+      "feedback": "mà memakai tanda turun."
+    },
+    {
+      "key": "tones-flat",
+      "type": "choice",
+      "title": "Mana yang bertanda nada pertama?",
+      "prompt": "Mana yang bertanda nada pertama?",
+      "options": [
+        "ma4",
+        "ma1",
+        "ma2"
+      ],
+      "answer": 1,
+      "hint": "Cari garis datar.",
+      "feedback": "mā memakai garis datar untuk nada pertama."
+    }
+  ]
+}

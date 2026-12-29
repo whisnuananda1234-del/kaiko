@@ -1,0 +1,105 @@
+{
+  "shortTitle": "Tangkap reaksi kaget",
+  "objective": "Kenali ungkapan kaget dan ekspresi santai dalam obrolan.",
+  "outcome": "Latihan selesai. Coba gunakan kembali ungkapan ini dalam situasi yang serupa.",
+  "venue": "park",
+  "role": "Pelajar yang berlatih percakapan",
+  "partner": "Teman ngobrol",
+  "scenario": "吃瓜 adalah slang untuk mengikuti gosip sebagai penonton. Gunakan contoh santai dan tokoh fiktif. Kenali ungkapan kaget dan ekspresi santai dalam obrolan.",
+  "intro": "Tangkap reaksi kaget",
+  "guide": "qingqing",
+  "coach": "mingming",
+  "phrases": {
+    "phrase-1": [
+      "真的吗？",
+      "Zhēn de ma?",
+      "Serius?"
+    ],
+    "phrase-2": [
+      "我没想到会这样。",
+      "Wǒ méi xiǎngdào huì zhèyàng.",
+      "Aku tidak menyangka bakal begini."
+    ],
+    "phrase-3": [
+      "这个瓜我没吃过。",
+      "Zhège guā wǒ méi chīguo.",
+      "Aku belum pernah dengar gosip ini. (Slang)"
+    ]
+  },
+  "cards": {
+    "phrase-1": [
+      "phrase-1",
+      "book",
+      "Arti: Serius?"
+    ],
+    "phrase-2": [
+      "phrase-2",
+      "book",
+      "Arti: Aku tidak menyangka bakal begini."
+    ],
+    "phrase-3": [
+      "phrase-3",
+      "book",
+      "Arti: Aku belum pernah dengar gosip ini. (Slang)"
+    ]
+  },
+  "activities": [
+    {
+      "key": "expressions",
+      "type": "explore",
+      "title": "Ungkapan kunci",
+      "prompt": "Kenali tiga ungkapan",
+      "cards": [
+        "phrase-1",
+        "phrase-2",
+        "phrase-3"
+      ],
+      "detail": "吃瓜 adalah slang untuk mengikuti gosip sebagai penonton. Gunakan contoh santai dan tokoh fiktif."
+    },
+    {
+      "key": "practice-1",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Tanggapi kabar dengan bertanya, “Masa, benarkah?”",
+      "options": [
+        "phrase-2",
+        "phrase-1",
+        "phrase-3"
+      ],
+      "answer": 1,
+      "support": "full",
+      "hint": "Cari ungkapan yang artinya: Serius?",
+      "feedback": "真的吗？ · Serius?"
+    },
+    {
+      "key": "practice-2",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Pilih ungkapan untuk pesan ini: Aku tidak menyangka bakal begini.",
+      "options": [
+        "phrase-3",
+        "phrase-1",
+        "phrase-2"
+      ],
+      "answer": 2,
+      "support": "pinyin",
+      "hint": "Cari ungkapan yang artinya: Aku tidak menyangka bakal begini.",
+      "feedback": "我没想到会这样。 · Aku tidak menyangka bakal begini."
+    },
+    {
+      "key": "practice-3",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Pilih ungkapan untuk pesan ini: Aku belum pernah dengar gosip ini. (Slang)",
+      "options": [
+        "phrase-3",
+        "phrase-2",
+        "phrase-1"
+      ],
+      "answer": 0,
+      "support": "pinyin",
+      "hint": "Cari ungkapan yang artinya: Aku belum pernah dengar gosip ini. (Slang)",
+      "feedback": "这个瓜我没吃过。 · Aku belum pernah dengar gosip ini. (Slang)"
+    }
+  ]
+}

@@ -345,7 +345,9 @@ test("five Resto stage ranges cover every original activity and unlock on comple
   assert.equal(previous, lesson.activities.length);
 });
 
-for (const entry of loadCurriculumCatalog()) {
+const workbookFollowUps = new Set(["first-meet-background", "morning-bites-hot", "grocery-run-aisles"]);
+
+for (const entry of loadCurriculumCatalog().filter(({ id }) => !id.startsWith("mandarin-101-") && !id.startsWith("morning-bites-") && !/-[12]$/.test(id) && !workbookFollowUps.has(id))) {
   test(`Module ${entry.number} ${entry.title} has valid activities and a bounded mocked AI turn`, async () => {
     const { lesson } = loadModule(entry.id);
     assert.equal(lesson.review, "Pending teacher validation");
@@ -450,4 +452,149 @@ test("route quota rejects a recording before any additional speech charge", asyn
   const n = calls.length;
   assert.equal((await post(spoken)).status, 429);
   assert.equal(calls.length, n);
+});
+
+const { summarizeLearning } = await import("../src/account/learning-progress.ts");
+
+test("profile progress counts saved activities and resumes the next Resto stage", () => {
+  const modules = loadModuleSummaries();
+  const empty = modules.map(() => ({ cursor: 0, finished: 0, completed: false }));
+  const baseline = summarizeLearning(modules, empty);
+  assert.equal(baseline.started, false);
+  assert.equal(baseline.xp, 0);
+  assert.equal(baseline.resume, undefined);
+  assert.equal(baseline.topics.some(({ id }) => id === "hotel"), false);
+
+  const index = modules.findIndex(({ id }) => id === "restaurant");
+  const current = [...empty];
+  current[index] = { cursor: 3, finished: 2, completed: false };
+  const progress = summarizeLearning(modules, current);
+  assert.equal(progress.started, true);
+  assert.equal(progress.completed, 0);
+  assert.equal(progress.restoStages, 1);
+  assert.equal(progress.resume.href, "/learn/restaurant?part=2");
+
+  current[index] = { cursor: 0, finished: 0, completed: true };
+  const complete = summarizeLearning(modules, current);
+  assert.equal(complete.completed, 1);
+  assert.equal(complete.xp, modules[index].xp);
+  assert.equal(complete.restoStages, 5);
+  assert.equal(complete.resume, undefined);
+  assert.equal(complete.topics.find(({ id }) => id === "restaurant").finished, modules[index].activityCount);
+});
+
+test("Mandarin 101 is independently available, with ordered stages and written-mark practice", () => {
+  const entry = briefModules.find(({ title }) => title === "Mandarin 101");
+  assert.equal(entry.access, "free");
+  assert.deepEqual(entry.lessons, ["mandarin-101-pinyin", "mandarin-101-tones", "mandarin-101-numbers"]);
+
+  const modules = loadModuleSummaries();
+  const records = modules.map(() => ({ cursor: 0, finished: 0, completed: false }));
+  const indices = entry.lessons.map(id => modules.findIndex(module => module.id === id));
+  const accessible = () => indices.map(index => canEnterModule(modules, records, index));
+  assert.deepEqual(accessible(), [true, false, false]);
+  records[indices[0]].completed = true;
+  assert.deepEqual(accessible(), [true, true, false]);
+  records[indices[1]].completed = true;
+  assert.deepEqual(accessible(), [true, true, true]);
+
+  for (const id of entry.lessons) {
+    const { lesson } = loadModule(id);
+    assert.equal(lesson.review, "Pending teacher validation");
+    assert.ok(lesson.activities.some(activity => activity.type === "explore"));
+    for (const activity of lesson.activities) {
+      assert.ok(activity.type === "explore" || activity.type === "choice");
+      if (activity.type === "choice") {
+        assert.ok(activity.choices[activity.answer]);
+        assert.equal(validate(activity, [activity.answer]), true);
+        assert.equal(validate(activity, [(activity.answer + 1) % activity.choices.length]), false);
+      }
+    }
+  }
+  assert.ok(loadModule("mandarin-101-numbers").lesson.scenario.vocabulary.some(word => word.zh === "一百"));
+});
+
+test("Morning Bites starts independently of Eating Out and unlocks flavor practice in order", () => {
+  const modules = loadModuleSummaries();
+  const records = modules.map(() => ({ cursor: 0, finished: 0, completed: false }));
+  const menu = modules.findIndex(({ id }) => id === "morning-bites-menu");
+  const flavors = modules.findIndex(({ id }) => id === "morning-bites-flavors");
+  assert.equal(modules[menu].access, "free");
+  assert.equal(canEnterModule(modules, records, menu), true);
+  assert.equal(canEnterModule(modules, records, flavors), false);
+  records[menu].completed = true;
+  assert.equal(canEnterModule(modules, records, flavors), true);
+  for (const index of [menu, flavors]) {
+    const { lesson } = loadModule(modules[index].id);
+    assert.equal(lesson.review, "Pending teacher validation");
+    assert.equal(lesson.activities.length, 5);
+    for (const activity of lesson.activities) {
+      if (activity.type === "explore") assert.ok(activity.items.length > 1);
+      if (activity.type === "choice") {
+        assert.equal(validate(activity, [activity.answer]), true);
+        assert.equal(validate(activity, [(activity.answer + 1) % activity.choices.length]), false);
+      }
+    }
+  }
+});
+
+test("all workbook modules are connected and the 32 new drafts preserve access and stage order", () => {
+  const modules = loadModuleSummaries();
+  const empty = { cursor: 0, finished: 0, completed: false };
+  const newEntries = briefModules.filter(entry => entry.lessons[0]?.endsWith("-1"));
+  assert.ok(briefModules.every(entry => entry.lessons.length > 0));
+  assert.equal(newEntries.length, 16);
+  assert.deepEqual(["free", "tester", "premium"].map(access =>
+    newEntries.filter(entry => entry.access === access).length), [1, 2, 13]);
+  for (const entry of newEntries) {
+    const [first, second] = entry.lessons.map(id => modules.findIndex(module => module.id === id));
+    const records = modules.map(() => ({ ...empty }));
+    assert.equal(entry.lessons.length, 2);
+    assert.equal(canEnterModule(modules, records, first), entry.access !== "premium", entry.title);
+    assert.equal(canEnterModule(modules, records, second), false, entry.title);
+    records[first].completed = true;
+    assert.equal(canEnterModule(modules, records, second), entry.access !== "premium", entry.title);
+    for (const index of [first, second]) {
+      const { lesson } = loadModule(modules[index].id);
+      assert.equal(lesson.review, "Pending teacher validation");
+      assert.equal(lesson.activities.length, 4);
+      for (const task of lesson.activities) {
+        if (task.type === "explore") assert.equal(task.items.length, 3);
+        else {
+          assert.equal(task.type, "choice");
+          assert.equal(validate(task, [task.answer]), true);
+          assert.equal(validate(task, [(task.answer + 1) % 3]), false);
+          assert.ok(task.choices.every(phrase => [phrase.zh, phrase.py, phrase.id].every(value => value.trim())));
+        }
+      }
+    }
+  }
+});
+
+test("workbook follow-ups unlock from existing free lesson completion", () => {
+  const modules = loadModuleSummaries();
+  const records = modules.map(() => ({ cursor: 0, finished: 0, completed: false }));
+  const expected = {
+    "first-meet-background": "greetings",
+    "morning-bites-hot": "morning-bites-flavors",
+    "grocery-run-aisles": "numbers-prices",
+  };
+  for (const [id, prerequisite] of Object.entries(expected)) {
+    const index = modules.findIndex(module => module.id === id);
+    const previous = modules.findIndex(module => module.id === prerequisite);
+    assert.equal(modules[index].prerequisite, prerequisite);
+    assert.equal(canEnterModule(modules, records, index), false);
+    records[previous].completed = true;
+    assert.equal(canEnterModule(modules, records, index), true);
+    const { lesson } = loadModule(id);
+    assert.equal(lesson.review, "Pending teacher validation");
+    for (const activity of lesson.activities) {
+      if (activity.type === "explore") assert.ok(activity.items.length >= 2);
+      else {
+        assert.equal(activity.type, "choice");
+        assert.equal(validate(activity, [activity.answer]), true);
+        assert.equal(validate(activity, [(activity.answer + 1) % activity.choices.length]), false);
+      }
+    }
+  }
 });

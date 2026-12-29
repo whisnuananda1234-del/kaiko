@@ -1,0 +1,105 @@
+{
+  "shortTitle": "Pujian dan perhatian",
+  "objective": "Beri pujian yang wajar dan tunjukkan perhatian setelah bertemu.",
+  "outcome": "Latihan selesai. Coba gunakan kembali ungkapan ini dalam situasi yang serupa.",
+  "venue": "cafe-counter",
+  "role": "Pelajar yang berlatih percakapan",
+  "partner": "Teman kencan",
+  "scenario": "Beri pujian yang wajar dan tunjukkan perhatian setelah bertemu.",
+  "intro": "Pujian dan perhatian",
+  "guide": "mingming",
+  "coach": "qingqing",
+  "phrases": {
+    "phrase-1": [
+      "跟你聊天，我很开心。",
+      "Gēn nǐ liáotiān, wǒ hěn kāixīn.",
+      "Aku senang ngobrol sama kamu."
+    ],
+    "phrase-2": [
+      "到家以后给我发个消息，好吗？",
+      "Dào jiā yǐhòu gěi wǒ fā ge xiāoxi, hǎo ma?",
+      "Kalau sudah sampai rumah, kabari aku ya?"
+    ],
+    "phrase-3": [
+      "路上小心。",
+      "Lùshang xiǎoxīn.",
+      "Hati-hati di jalan."
+    ]
+  },
+  "cards": {
+    "phrase-1": [
+      "phrase-1",
+      "book",
+      "Arti: Aku senang ngobrol sama kamu."
+    ],
+    "phrase-2": [
+      "phrase-2",
+      "book",
+      "Arti: Kalau sudah sampai rumah, kabari aku ya?"
+    ],
+    "phrase-3": [
+      "phrase-3",
+      "book",
+      "Arti: Hati-hati di jalan."
+    ]
+  },
+  "activities": [
+    {
+      "key": "expressions",
+      "type": "explore",
+      "title": "Ungkapan kunci",
+      "prompt": "Kenali tiga ungkapan",
+      "cards": [
+        "phrase-1",
+        "phrase-2",
+        "phrase-3"
+      ],
+      "detail": "Beri pujian yang wajar dan tunjukkan perhatian setelah bertemu."
+    },
+    {
+      "key": "practice-1",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Sampaikan bahwa kamu senang mengobrol dengannya.",
+      "options": [
+        "phrase-1",
+        "phrase-3",
+        "phrase-2"
+      ],
+      "answer": 0,
+      "support": "full",
+      "hint": "Cari ungkapan yang artinya: Aku senang ngobrol sama kamu.",
+      "feedback": "跟你聊天，我很开心。 · Aku senang ngobrol sama kamu."
+    },
+    {
+      "key": "practice-2",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Pilih ungkapan untuk pesan ini: Kalau sudah sampai rumah, kabari aku ya?",
+      "options": [
+        "phrase-1",
+        "phrase-2",
+        "phrase-3"
+      ],
+      "answer": 1,
+      "support": "pinyin",
+      "hint": "Cari ungkapan yang artinya: Kalau sudah sampai rumah, kabari aku ya?",
+      "feedback": "到家以后给我发个消息，好吗？ · Kalau sudah sampai rumah, kabari aku ya?"
+    },
+    {
+      "key": "practice-3",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Pilih ungkapan untuk pesan ini: Hati-hati di jalan.",
+      "options": [
+        "phrase-2",
+        "phrase-3",
+        "phrase-1"
+      ],
+      "answer": 1,
+      "support": "pinyin",
+      "hint": "Cari ungkapan yang artinya: Hati-hati di jalan.",
+      "feedback": "路上小心。 · Hati-hati di jalan."
+    }
+  ]
+}

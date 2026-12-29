@@ -1,0 +1,105 @@
+{
+  "shortTitle": "Bahas film dan drama",
+  "objective": "Sebutkan genre dan beri pendapat singkat tentang drama fiktif.",
+  "outcome": "Latihan selesai. Coba gunakan kembali ungkapan ini dalam situasi yang serupa.",
+  "venue": "street",
+  "role": "Pelajar yang berlatih percakapan",
+  "partner": "Teman nonton",
+  "scenario": "Sebutkan genre dan beri pendapat singkat tentang drama fiktif.",
+  "intro": "Bahas film dan drama",
+  "guide": "qingqing",
+  "coach": "mingming",
+  "phrases": {
+    "phrase-1": [
+      "我喜欢看喜剧片。",
+      "Wǒ xǐhuan kàn xǐjùpiàn.",
+      "Aku suka nonton film komedi."
+    ],
+    "phrase-2": [
+      "这部国产剧的节奏有点慢。",
+      "Zhè bù guóchǎnjù de jiézòu yǒudiǎn màn.",
+      "Alur drama Tiongkok ini agak lambat."
+    ],
+    "phrase-3": [
+      "我觉得结局很有意思。",
+      "Wǒ juéde jiéjú hěn yǒuyìsi.",
+      "Menurutku akhirnya menarik."
+    ]
+  },
+  "cards": {
+    "phrase-1": [
+      "phrase-1",
+      "book",
+      "Arti: Aku suka nonton film komedi."
+    ],
+    "phrase-2": [
+      "phrase-2",
+      "book",
+      "Arti: Alur drama Tiongkok ini agak lambat."
+    ],
+    "phrase-3": [
+      "phrase-3",
+      "book",
+      "Arti: Menurutku akhirnya menarik."
+    ]
+  },
+  "activities": [
+    {
+      "key": "expressions",
+      "type": "explore",
+      "title": "Ungkapan kunci",
+      "prompt": "Kenali tiga ungkapan",
+      "cards": [
+        "phrase-1",
+        "phrase-2",
+        "phrase-3"
+      ],
+      "detail": "Sebutkan genre dan beri pendapat singkat tentang drama fiktif."
+    },
+    {
+      "key": "practice-1",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Katakan bahwa kamu suka film komedi.",
+      "options": [
+        "phrase-2",
+        "phrase-3",
+        "phrase-1"
+      ],
+      "answer": 2,
+      "support": "full",
+      "hint": "Cari ungkapan yang artinya: Aku suka nonton film komedi.",
+      "feedback": "我喜欢看喜剧片。 · Aku suka nonton film komedi."
+    },
+    {
+      "key": "practice-2",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Pilih ungkapan untuk pesan ini: Alur drama Tiongkok ini agak lambat.",
+      "options": [
+        "phrase-2",
+        "phrase-1",
+        "phrase-3"
+      ],
+      "answer": 0,
+      "support": "pinyin",
+      "hint": "Cari ungkapan yang artinya: Alur drama Tiongkok ini agak lambat.",
+      "feedback": "这部国产剧的节奏有点慢。 · Alur drama Tiongkok ini agak lambat."
+    },
+    {
+      "key": "practice-3",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Pilih ungkapan untuk pesan ini: Menurutku akhirnya menarik.",
+      "options": [
+        "phrase-3",
+        "phrase-1",
+        "phrase-2"
+      ],
+      "answer": 0,
+      "support": "pinyin",
+      "hint": "Cari ungkapan yang artinya: Menurutku akhirnya menarik.",
+      "feedback": "我觉得结局很有意思。 · Menurutku akhirnya menarik."
+    }
+  ]
+}

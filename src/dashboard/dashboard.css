@@ -1138,17 +1138,6 @@ body:has(.dash dialog[open]) {
   }
 }
 
-.legacy-practice {
-  margin-top: 14px;
-}
-.legacy-practice > summary {
-  color: var(--accent-text);
-  font-weight: 500;
-  cursor: pointer;
-}
-.legacy-practice .unit-title {
-  margin-top: 12px;
-}
 .curriculum-preview {
   padding-top: 24px;
 }

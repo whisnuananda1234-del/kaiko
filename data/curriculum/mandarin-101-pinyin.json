@@ -1,0 +1,144 @@
+{
+  "shortTitle": "Kenali pinyin",
+  "objective": "Kenali bagian awal dan bagian akhir suku kata, serta fungsi tanda nada.",
+  "outcome": "Kamu sudah bisa membaca struktur pinyin dasar.",
+  "venue": "courtyard",
+  "role": "Pelajar Mandarin",
+  "partner": "Teman belajar",
+  "scenario": "Baca kartu suku kata bersama Qing Qing dan perhatikan bagian awal dan akhirnya.",
+  "intro": "Kenali pinyin",
+  "guide": "qingqing",
+  "coach": "mingming",
+  "phrases": {
+    "ma": [
+      "妈",
+      "mā",
+      "ibu"
+    ],
+    "ba": [
+      "爸",
+      "bà",
+      "ayah"
+    ],
+    "ni": [
+      "你",
+      "nǐ",
+      "kamu"
+    ],
+    "li": [
+      "里",
+      "lǐ",
+      "di dalam"
+    ],
+    "mi": [
+      "米",
+      "mǐ",
+      "beras"
+    ],
+    "hao": [
+      "好",
+      "hǎo",
+      "baik"
+    ]
+  },
+  "cards": {
+    "ma": [
+      "ma",
+      "book",
+      "Dalam mā, m adalah bunyi awal, a adalah bunyi akhir, dan garis di atas a menunjukkan nada pertama."
+    ],
+    "ba": [
+      "ba",
+      "book",
+      "Dalam bà, b adalah bunyi awal dan a adalah bunyi akhir. Tanda di atas a menunjukkan nada keempat."
+    ],
+    "ni": [
+      "ni",
+      "book",
+      "Dalam nǐ, n adalah bunyi awal dan i adalah bunyi akhir."
+    ],
+    "li": [
+      "li",
+      "book",
+      "Dalam lǐ, bunyi akhir i sama dengan nǐ, tetapi bunyi awalnya berbeda."
+    ],
+    "mi": [
+      "mi",
+      "book",
+      "mǐ berawal dengan m seperti mā. Bunyi akhirnya i, bukan a."
+    ],
+    "hao": [
+      "hao",
+      "book",
+      "hǎo berawal dengan h dan berakhir dengan ao. Tanda nada diletakkan pada a."
+    ]
+  },
+  "activities": [
+    {
+      "key": "pinyin-anatomy",
+      "type": "explore",
+      "title": "Bedah satu suku kata",
+      "prompt": "Bedah satu suku kata",
+      "cards": [
+        "ma",
+        "ba",
+        "ni"
+      ],
+      "detail": "Pinyin memakai huruf Latin untuk menulis bunyi Mandarin. Tanda nada biasanya berada di atas huruf vokal."
+    },
+    {
+      "key": "pinyin-final-a",
+      "type": "choice",
+      "title": "Mana yang bunyi akhirnya a?",
+      "prompt": "Mana yang bunyi akhirnya a?",
+      "options": [
+        "ni",
+        "ba",
+        "li"
+      ],
+      "answer": 1,
+      "hint": "Abaikan tanda nada saat mencari bunyi akhir.",
+      "feedback": "bà berakhir dengan a."
+    },
+    {
+      "key": "pinyin-compare",
+      "type": "explore",
+      "title": "Bandingkan bunyi awal dan akhir",
+      "prompt": "Bandingkan bunyi awal dan akhir",
+      "cards": [
+        "li",
+        "mi",
+        "hao"
+      ],
+      "detail": "Bunyi akhir bisa terdiri dari lebih dari satu huruf, seperti ao."
+    },
+    {
+      "key": "pinyin-initial",
+      "type": "choice",
+      "title": "Mana yang bunyi awalnya sama dengan mā?",
+      "prompt": "Mana yang bunyi awalnya sama dengan mā?",
+      "options": [
+        "mi",
+        "li",
+        "hao"
+      ],
+      "answer": 0,
+      "hint": "Lihat huruf sebelum bagian vokal.",
+      "feedback": "mǐ dan mā sama-sama berawal dengan m."
+    },
+    {
+      "key": "pinyin-final-ao",
+      "type": "choice",
+      "title": "Mana yang bunyi akhirnya ao?",
+      "prompt": "Mana yang bunyi akhirnya ao?",
+      "options": [
+        "ma",
+        "ni",
+        "hao"
+      ],
+      "answer": 2,
+      "hint": "Cari gabungan huruf a dan o.",
+      "feedback": "hǎo terdiri dari h dan ao, dengan tanda nada ketiga di atas a."
+    }
+  ]
+}

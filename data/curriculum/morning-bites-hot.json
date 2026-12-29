@@ -1,0 +1,134 @@
+{
+  "shortTitle": "Pesan jianbing dan tanya suhu",
+  "objective": "Pesan satu jianbing dan bedakan panas, agak panas, dan terlalu panas.",
+  "outcome": "Latihan selesai. Coba ulangi ungkapannya dalam percakapan singkat.",
+  "venue": "cafe-counter",
+  "role": "Pelajar Mandarin",
+  "partner": "Penjual sarapan",
+  "scenario": "Kamu melihat penjual sarapan menyiapkan jianbing. Tanyakan suhu dan beri tahu penjual jika makanannya terlalu panas.",
+  "intro": "Pesan jianbing dan tanya suhu",
+  "guide": "mingming",
+  "coach": "qingqing",
+  "phrases": {
+    "pancake": [
+      "煎饼",
+      "jiānbǐng",
+      "panekuk tipis Tiongkok"
+    ],
+    "order": [
+      "我要一份煎饼。",
+      "Wǒ yào yí fèn jiānbǐng.",
+      "Saya mau satu porsi jianbing."
+    ],
+    "ask": [
+      "煎饼是热的吗？",
+      "Jiānbǐng shì rè de ma?",
+      "Apakah jianbing-nya panas?"
+    ],
+    "warm": [
+      "还有点热。",
+      "Hái yǒudiǎn rè.",
+      "Masih agak panas."
+    ],
+    "hot": [
+      "太烫了。",
+      "Tài tàng le.",
+      "Terlalu panas."
+    ]
+  },
+  "cards": {
+    "pancake": [
+      "pancake",
+      "book",
+      "Arti: panekuk tipis Tiongkok"
+    ],
+    "order": [
+      "order",
+      "book",
+      "Arti: Saya mau satu porsi jianbing."
+    ],
+    "ask": [
+      "ask",
+      "book",
+      "Arti: Apakah jianbing-nya panas?"
+    ],
+    "warm": [
+      "warm",
+      "book",
+      "Arti: Masih agak panas."
+    ],
+    "hot": [
+      "hot",
+      "book",
+      "Arti: Terlalu panas."
+    ]
+  },
+  "activities": [
+    {
+      "key": "discover-1",
+      "type": "explore",
+      "title": "Kenali jianbing dan cara memesannya",
+      "prompt": "Kenali jianbing dan cara memesannya",
+      "cards": [
+        "pancake",
+        "order"
+      ]
+    },
+    {
+      "key": "practice-2",
+      "type": "choice",
+      "title": "Pesan satu porsi jianbing",
+      "prompt": "Pesan satu porsi jianbing",
+      "options": [
+        "ask",
+        "warm",
+        "order"
+      ],
+      "answer": 2,
+      "hint": "一份 menunjuk satu porsi.",
+      "support": "pinyin",
+      "feedback": "我要一份煎饼。 · Saya mau satu porsi jianbing."
+    },
+    {
+      "key": "discover-3",
+      "type": "explore",
+      "title": "Bedakan panas dan terlalu panas",
+      "prompt": "Bedakan panas dan terlalu panas",
+      "cards": [
+        "ask",
+        "warm",
+        "hot"
+      ]
+    },
+    {
+      "key": "practice-4",
+      "type": "choice",
+      "title": "Tanyakan apakah jianbing-nya panas",
+      "prompt": "Tanyakan apakah jianbing-nya panas",
+      "options": [
+        "ask",
+        "hot",
+        "order"
+      ],
+      "answer": 0,
+      "hint": "是热的吗？ dipakai untuk bertanya apakah makanannya panas.",
+      "support": "pinyin",
+      "feedback": "煎饼是热的吗？ · Apakah jianbing-nya panas?"
+    },
+    {
+      "key": "practice-5",
+      "type": "choice",
+      "title": "Katakan makanannya terlalu panas untuk langsung dimakan",
+      "prompt": "Katakan makanannya terlalu panas untuk langsung dimakan",
+      "options": [
+        "warm",
+        "hot",
+        "order"
+      ],
+      "answer": 1,
+      "hint": "烫 menggambarkan suhu panas yang bisa menyengat.",
+      "support": "pinyin",
+      "feedback": "太烫了。 · Terlalu panas."
+    }
+  ]
+}

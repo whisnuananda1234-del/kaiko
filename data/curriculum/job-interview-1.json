@@ -1,0 +1,105 @@
+{
+  "shortTitle": "Perkenalkan pengalaman",
+  "objective": "Jelaskan jurusan dan pengalaman kerja fiktif dengan satu kalimat yang jelas.",
+  "outcome": "Latihan selesai. Coba gunakan kembali ungkapan ini dalam situasi yang serupa.",
+  "venue": "hotel-desk",
+  "role": "Pelajar yang berlatih percakapan",
+  "partner": "Pewawancara",
+  "scenario": "Jelaskan jurusan dan pengalaman kerja fiktif dengan satu kalimat yang jelas.",
+  "intro": "Perkenalkan pengalaman",
+  "guide": "qingqing",
+  "coach": "pingping",
+  "phrases": {
+    "phrase-1": [
+      "我有两年客户服务的经验。",
+      "Wǒ yǒu liǎng nián kèhù fúwù de jīngyàn.",
+      "Saya punya dua tahun pengalaman layanan pelanggan."
+    ],
+    "phrase-2": [
+      "我大学学的是旅游管理。",
+      "Wǒ dàxué xué de shì lǚyóu guǎnlǐ.",
+      "Jurusan kuliah saya manajemen pariwisata."
+    ],
+    "phrase-3": [
+      "我以前在酒店工作。",
+      "Wǒ yǐqián zài jiǔdiàn gōngzuò.",
+      "Saya dulu bekerja di hotel."
+    ]
+  },
+  "cards": {
+    "phrase-1": [
+      "phrase-1",
+      "book",
+      "Arti: Saya punya dua tahun pengalaman layanan pelanggan."
+    ],
+    "phrase-2": [
+      "phrase-2",
+      "book",
+      "Arti: Jurusan kuliah saya manajemen pariwisata."
+    ],
+    "phrase-3": [
+      "phrase-3",
+      "book",
+      "Arti: Saya dulu bekerja di hotel."
+    ]
+  },
+  "activities": [
+    {
+      "key": "expressions",
+      "type": "explore",
+      "title": "Ungkapan kunci",
+      "prompt": "Kenali tiga ungkapan",
+      "cards": [
+        "phrase-1",
+        "phrase-2",
+        "phrase-3"
+      ],
+      "detail": "Jelaskan jurusan dan pengalaman kerja fiktif dengan satu kalimat yang jelas."
+    },
+    {
+      "key": "practice-1",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Sampaikan bahwa kamu punya dua tahun pengalaman layanan pelanggan.",
+      "options": [
+        "phrase-2",
+        "phrase-1",
+        "phrase-3"
+      ],
+      "answer": 1,
+      "support": "full",
+      "hint": "Cari ungkapan yang artinya: Saya punya dua tahun pengalaman layanan pelanggan.",
+      "feedback": "我有两年客户服务的经验。 · Saya punya dua tahun pengalaman layanan pelanggan."
+    },
+    {
+      "key": "practice-2",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Pilih ungkapan untuk pesan ini: Jurusan kuliah saya manajemen pariwisata.",
+      "options": [
+        "phrase-3",
+        "phrase-1",
+        "phrase-2"
+      ],
+      "answer": 2,
+      "support": "pinyin",
+      "hint": "Cari ungkapan yang artinya: Jurusan kuliah saya manajemen pariwisata.",
+      "feedback": "我大学学的是旅游管理。 · Jurusan kuliah saya manajemen pariwisata."
+    },
+    {
+      "key": "practice-3",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Pilih ungkapan untuk pesan ini: Saya dulu bekerja di hotel.",
+      "options": [
+        "phrase-3",
+        "phrase-2",
+        "phrase-1"
+      ],
+      "answer": 0,
+      "support": "pinyin",
+      "hint": "Cari ungkapan yang artinya: Saya dulu bekerja di hotel.",
+      "feedback": "我以前在酒店工作。 · Saya dulu bekerja di hotel."
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "shortTitle": "Alamat dan deklarasi",
+  "objective": "Tunjukkan alamat penginapan dan sampaikan barang deklarasi dengan jujur.",
+  "outcome": "Latihan selesai. Coba gunakan kembali ungkapan ini dalam situasi yang serupa.",
+  "venue": "transit",
+  "role": "Pelajar yang berlatih percakapan",
+  "partner": "Petugas imigrasi",
+  "scenario": "Tunjukkan alamat penginapan dan sampaikan barang deklarasi dengan jujur.",
+  "intro": "Alamat dan deklarasi",
+  "guide": "pingping",
+  "coach": "qingqing",
+  "phrases": {
+    "phrase-1": [
+      "这是我住的酒店的地址。",
+      "Zhè shì wǒ zhù de jiǔdiàn de dìzhǐ.",
+      "Ini alamat hotel tempat saya menginap."
+    ],
+    "phrase-2": [
+      "我有东西需要申报。",
+      "Wǒ yǒu dōngxi xūyào shēnbào.",
+      "Saya punya barang yang perlu dideklarasikan."
+    ],
+    "phrase-3": [
+      "这是我的返程机票。",
+      "Zhè shì wǒ de fǎnchéng jīpiào.",
+      "Ini tiket penerbangan pulang saya."
+    ]
+  },
+  "cards": {
+    "phrase-1": [
+      "phrase-1",
+      "book",
+      "Arti: Ini alamat hotel tempat saya menginap."
+    ],
+    "phrase-2": [
+      "phrase-2",
+      "book",
+      "Arti: Saya punya barang yang perlu dideklarasikan."
+    ],
+    "phrase-3": [
+      "phrase-3",
+      "book",
+      "Arti: Ini tiket penerbangan pulang saya."
+    ]
+  },
+  "activities": [
+    {
+      "key": "expressions",
+      "type": "explore",
+      "title": "Ungkapan kunci",
+      "prompt": "Kenali tiga ungkapan",
+      "cards": [
+        "phrase-1",
+        "phrase-2",
+        "phrase-3"
+      ],
+      "detail": "Tunjukkan alamat penginapan dan sampaikan barang deklarasi dengan jujur."
+    },
+    {
+      "key": "practice-1",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Tunjukkan alamat hotel.",
+      "options": [
+        "phrase-2",
+        "phrase-3",
+        "phrase-1"
+      ],
+      "answer": 2,
+      "support": "full",
+      "hint": "Cari ungkapan yang artinya: Ini alamat hotel tempat saya menginap.",
+      "feedback": "这是我住的酒店的地址。 · Ini alamat hotel tempat saya menginap."
+    },
+    {
+      "key": "practice-2",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Pilih ungkapan untuk pesan ini: Saya punya barang yang perlu dideklarasikan.",
+      "options": [
+        "phrase-2",
+        "phrase-1",
+        "phrase-3"
+      ],
+      "answer": 0,
+      "support": "pinyin",
+      "hint": "Cari ungkapan yang artinya: Saya punya barang yang perlu dideklarasikan.",
+      "feedback": "我有东西需要申报。 · Saya punya barang yang perlu dideklarasikan."
+    },
+    {
+      "key": "practice-3",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Pilih ungkapan untuk pesan ini: Ini tiket penerbangan pulang saya.",
+      "options": [
+        "phrase-3",
+        "phrase-1",
+        "phrase-2"
+      ],
+      "answer": 0,
+      "support": "pinyin",
+      "hint": "Cari ungkapan yang artinya: Ini tiket penerbangan pulang saya.",
+      "feedback": "这是我的返程机票。 · Ini tiket penerbangan pulang saya."
+    }
+  ]
+}

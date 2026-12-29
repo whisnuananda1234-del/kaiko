@@ -30,7 +30,7 @@ export default async function HistoryPage() {
   const complete = new Set(completion.data?.map((row) => row.module_id) ?? []);
   return (
     <AccountFrame title="Learning history" companion="mingming" pose="reading">
-      <div className="account-links"><Link href="/account">Profile</Link><Link href="/#journey">Learning journey</Link></div>
+      <div className="account-links"><Link href="/account">Profile</Link><Link href="/account/progress">Progres Belajar</Link><Link href="/#journey">Learning journey</Link></div>
       {[sessions, completion, vocabulary, assessments, streak, usage].some((response) => response.error) &&
         <p role="status" className="account-message">Some learning records are temporarily unavailable.</p>}
       <div className="account-history-summary">

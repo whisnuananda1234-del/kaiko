@@ -1,0 +1,148 @@
+{
+  "shortTitle": "Ceritakan rasa sarapan",
+  "objective": "Tanya rasa dan jelaskan apakah minuman atau makanan terasa manis, asin, atau ringan.",
+  "outcome": "Kamu sudah bisa bertanya dan menyebutkan rasa sarapan dengan kalimat pendek.",
+  "venue": "cafe-counter",
+  "role": "Pelanggan kedai sarapan",
+  "partner": "Penjual sarapan",
+  "scenario": "Kamu dan temanmu mencicipi pesanan di kedai. Deskripsikan rasa sesuai situasi latihan.",
+  "intro": "Ceritakan rasa sarapan",
+  "guide": "qingqing",
+  "coach": "mingming",
+  "phrases": {
+    "sweet": [
+      "甜",
+      "tián",
+      "manis"
+    ],
+    "salty": [
+      "咸",
+      "xián",
+      "asin"
+    ],
+    "bland": [
+      "淡",
+      "dàn",
+      "hambar atau tidak kuat rasanya"
+    ],
+    "how": [
+      "味道怎么样？",
+      "Wèidào zěnmeyàng?",
+      "Bagaimana rasanya?"
+    ],
+    "replySweet": [
+      "豆浆有点甜。",
+      "Dòujiāng yǒudiǎn tián.",
+      "Susu kedelainya agak manis."
+    ],
+    "replySalty": [
+      "粥有点咸。",
+      "Zhōu yǒudiǎn xián.",
+      "Buburnya agak asin."
+    ],
+    "replyMild": [
+      "粥比较淡。",
+      "Zhōu bǐjiào dàn.",
+      "Rasa buburnya cukup ringan."
+    ],
+    "noSugar": [
+      "豆浆不加糖，谢谢。",
+      "Dòujiāng bù jiā táng, xièxie.",
+      "Susu kedelainya tanpa tambahan gula, terima kasih."
+    ],
+    "askOrder": [
+      "您要点什么？",
+      "Nín yào diǎn shénme?",
+      "Anda mau pesan apa?"
+    ]
+  },
+  "cards": {
+    "sweet": [
+      "sweet",
+      "menu",
+      "甜 berarti manis. 有点甜 berarti agak manis."
+    ],
+    "salty": [
+      "salty",
+      "menu",
+      "咸 berarti asin. 有点咸 berarti agak asin."
+    ],
+    "bland": [
+      "bland",
+      "menu",
+      "淡 berarti rasanya ringan atau hambar, tergantung konteks."
+    ]
+  },
+  "activities": [
+    {
+      "key": "flavors-three",
+      "type": "explore",
+      "title": "Bandingkan tiga rasa",
+      "prompt": "Bandingkan tiga rasa",
+      "cards": [
+        "sweet",
+        "salty",
+        "bland"
+      ]
+    },
+    {
+      "key": "flavors-question",
+      "type": "choice",
+      "title": "Tanya bagaimana rasanya",
+      "prompt": "Tanya bagaimana rasanya",
+      "options": [
+        "noSugar",
+        "how",
+        "replySweet"
+      ],
+      "answer": 1,
+      "hint": "怎么样 dipakai untuk menanyakan bagaimana sesuatu.",
+      "feedback": "味道怎么样？ berarti bagaimana rasanya?"
+    },
+    {
+      "key": "flavors-soy",
+      "type": "choice",
+      "title": "Katakan bahwa susu kedelainya agak manis",
+      "prompt": "Katakan bahwa susu kedelainya agak manis",
+      "options": [
+        "replyMild",
+        "replySalty",
+        "replySweet"
+      ],
+      "answer": 2,
+      "hint": "豆浆 adalah susu kedelai, dan 甜 berarti manis.",
+      "feedback": "豆浆有点甜 berarti susu kedelainya agak manis.",
+      "line": "how"
+    },
+    {
+      "key": "flavors-porridge",
+      "type": "choice",
+      "title": "Katakan bahwa buburnya agak asin",
+      "prompt": "Katakan bahwa buburnya agak asin",
+      "options": [
+        "replySalty",
+        "replyMild",
+        "replySweet"
+      ],
+      "answer": 0,
+      "hint": "粥 adalah bubur, dan 咸 berarti asin.",
+      "feedback": "粥有点咸 berarti buburnya agak asin.",
+      "line": "how"
+    },
+    {
+      "key": "flavors-no-sugar",
+      "type": "choice",
+      "title": "Pesan susu kedelai tanpa tambahan gula",
+      "prompt": "Pesan susu kedelai tanpa tambahan gula",
+      "options": [
+        "replySweet",
+        "noSugar",
+        "replySalty"
+      ],
+      "answer": 1,
+      "hint": "不加糖 berarti tanpa tambahan gula.",
+      "feedback": "豆浆不加糖，谢谢 adalah permintaan yang sopan.",
+      "line": "askOrder"
+    }
+  ]
+}

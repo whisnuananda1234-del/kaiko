@@ -1,0 +1,105 @@
+{
+  "shortTitle": "Minta bantuan aplikasi",
+  "objective": "Minta bantuan menyiapkan WeChat atau Alipay memakai akun latihan.",
+  "outcome": "Latihan selesai. Coba gunakan kembali ungkapan ini dalam situasi yang serupa.",
+  "venue": "street",
+  "role": "Pelajar yang berlatih percakapan",
+  "partner": "Petugas konter",
+  "scenario": "Minta bantuan menyiapkan WeChat atau Alipay memakai akun latihan.",
+  "intro": "Minta bantuan aplikasi",
+  "guide": "qingqing",
+  "coach": "pingping",
+  "phrases": {
+    "phrase-1": [
+      "您能教我怎么用微信吗？",
+      "Nín néng jiāo wǒ zěnme yòng Wēixìn ma?",
+      "Bisakah Anda mengajari saya cara memakai WeChat?"
+    ],
+    "phrase-2": [
+      "我找不到支付宝的设置。",
+      "Wǒ zhǎo bu dào Zhīfùbǎo de shèzhì.",
+      "Saya tidak menemukan pengaturan Alipay."
+    ],
+    "phrase-3": [
+      "我手机连不上无线网。",
+      "Wǒ shǒujī lián bu shàng wúxiànwǎng.",
+      "Ponsel saya tidak bisa tersambung ke Wi-Fi."
+    ]
+  },
+  "cards": {
+    "phrase-1": [
+      "phrase-1",
+      "book",
+      "Arti: Bisakah Anda mengajari saya cara memakai WeChat?"
+    ],
+    "phrase-2": [
+      "phrase-2",
+      "book",
+      "Arti: Saya tidak menemukan pengaturan Alipay."
+    ],
+    "phrase-3": [
+      "phrase-3",
+      "book",
+      "Arti: Ponsel saya tidak bisa tersambung ke Wi-Fi."
+    ]
+  },
+  "activities": [
+    {
+      "key": "expressions",
+      "type": "explore",
+      "title": "Ungkapan kunci",
+      "prompt": "Kenali tiga ungkapan",
+      "cards": [
+        "phrase-1",
+        "phrase-2",
+        "phrase-3"
+      ],
+      "detail": "Minta bantuan menyiapkan WeChat atau Alipay memakai akun latihan."
+    },
+    {
+      "key": "practice-1",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Minta ditunjukkan cara menggunakan WeChat.",
+      "options": [
+        "phrase-2",
+        "phrase-1",
+        "phrase-3"
+      ],
+      "answer": 1,
+      "support": "full",
+      "hint": "Cari ungkapan yang artinya: Bisakah Anda mengajari saya cara memakai WeChat?",
+      "feedback": "您能教我怎么用微信吗？ · Bisakah Anda mengajari saya cara memakai WeChat?"
+    },
+    {
+      "key": "practice-2",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Pilih ungkapan untuk pesan ini: Saya tidak menemukan pengaturan Alipay.",
+      "options": [
+        "phrase-3",
+        "phrase-1",
+        "phrase-2"
+      ],
+      "answer": 2,
+      "support": "pinyin",
+      "hint": "Cari ungkapan yang artinya: Saya tidak menemukan pengaturan Alipay.",
+      "feedback": "我找不到支付宝的设置。 · Saya tidak menemukan pengaturan Alipay."
+    },
+    {
+      "key": "practice-3",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Pilih ungkapan untuk pesan ini: Ponsel saya tidak bisa tersambung ke Wi-Fi.",
+      "options": [
+        "phrase-3",
+        "phrase-2",
+        "phrase-1"
+      ],
+      "answer": 0,
+      "support": "pinyin",
+      "hint": "Cari ungkapan yang artinya: Ponsel saya tidak bisa tersambung ke Wi-Fi.",
+      "feedback": "我手机连不上无线网。 · Ponsel saya tidak bisa tersambung ke Wi-Fi."
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "shortTitle": "Wi-Fi dan SIM",
+  "objective": "Tanya kata sandi Wi-Fi dan pilih paket data lokal.",
+  "outcome": "Latihan selesai. Coba gunakan kembali ungkapan ini dalam situasi yang serupa.",
+  "venue": "street",
+  "role": "Pelajar yang berlatih percakapan",
+  "partner": "Petugas konter",
+  "scenario": "Tanya kata sandi Wi-Fi dan pilih paket data lokal.",
+  "intro": "Wi-Fi dan SIM",
+  "guide": "qingqing",
+  "coach": "pingping",
+  "phrases": {
+    "phrase-1": [
+      "请问，无线网的密码是什么？",
+      "Qǐngwèn, wúxiànwǎng de mìmǎ shì shénme?",
+      "Permisi, apa kata sandi Wi-Fi?"
+    ],
+    "phrase-2": [
+      "我想买一张本地手机卡。",
+      "Wǒ xiǎng mǎi yì zhāng běndì shǒujīkǎ.",
+      "Saya mau beli kartu SIM lokal."
+    ],
+    "phrase-3": [
+      "这个套餐有多少流量？",
+      "Zhège tàocān yǒu duōshao liúliàng?",
+      "Berapa kuota data paket ini?"
+    ]
+  },
+  "cards": {
+    "phrase-1": [
+      "phrase-1",
+      "book",
+      "Arti: Permisi, apa kata sandi Wi-Fi?"
+    ],
+    "phrase-2": [
+      "phrase-2",
+      "book",
+      "Arti: Saya mau beli kartu SIM lokal."
+    ],
+    "phrase-3": [
+      "phrase-3",
+      "book",
+      "Arti: Berapa kuota data paket ini?"
+    ]
+  },
+  "activities": [
+    {
+      "key": "expressions",
+      "type": "explore",
+      "title": "Ungkapan kunci",
+      "prompt": "Kenali tiga ungkapan",
+      "cards": [
+        "phrase-1",
+        "phrase-2",
+        "phrase-3"
+      ],
+      "detail": "Tanya kata sandi Wi-Fi dan pilih paket data lokal."
+    },
+    {
+      "key": "practice-1",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Tanyakan kata sandi Wi-Fi.",
+      "options": [
+        "phrase-3",
+        "phrase-1",
+        "phrase-2"
+      ],
+      "answer": 1,
+      "support": "full",
+      "hint": "Cari ungkapan yang artinya: Permisi, apa kata sandi Wi-Fi?",
+      "feedback": "请问，无线网的密码是什么？ · Permisi, apa kata sandi Wi-Fi?"
+    },
+    {
+      "key": "practice-2",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Pilih ungkapan untuk pesan ini: Saya mau beli kartu SIM lokal.",
+      "options": [
+        "phrase-3",
+        "phrase-2",
+        "phrase-1"
+      ],
+      "answer": 1,
+      "support": "pinyin",
+      "hint": "Cari ungkapan yang artinya: Saya mau beli kartu SIM lokal.",
+      "feedback": "我想买一张本地手机卡。 · Saya mau beli kartu SIM lokal."
+    },
+    {
+      "key": "practice-3",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Pilih ungkapan untuk pesan ini: Berapa kuota data paket ini?",
+      "options": [
+        "phrase-1",
+        "phrase-3",
+        "phrase-2"
+      ],
+      "answer": 1,
+      "support": "pinyin",
+      "hint": "Cari ungkapan yang artinya: Berapa kuota data paket ini?",
+      "feedback": "这个套餐有多少流量？ · Berapa kuota data paket ini?"
+    }
+  ]
+}

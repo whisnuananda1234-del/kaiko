@@ -414,3 +414,28 @@
   .stage-folder[data-state="done"] .folder-copy { align-self: start; }
   .stage-folder[data-state="done"] .folder-body { grid-template-rows: auto; }
 }
+
+/* Premium previews keep the same title, description and stage folders. */
+.section-module[data-access="premium"] .module-heading {
+  background: linear-gradient(113deg, #fffaf1 18%, #f4e4c8);
+  border: 1px solid #ead8b8;
+}
+.section-meta .module-premium-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border: 1px solid #dec594;
+  border-radius: 8px;
+  background: #fff9ee;
+  color: #714714;
+  font-weight: 600;
+}
+.section-meta span + .module-premium-badge::before { content: none; }
+.module-preview-label {
+  margin: 0 0 -4px;
+  padding-inline: 3px;
+  color: #5b4d44;
+  font-size: .86rem;
+  font-weight: 600;
+}

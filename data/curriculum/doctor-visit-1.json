@@ -1,0 +1,105 @@
+{
+  "shortTitle": "Bagian tubuh dan gejala",
+  "objective": "Jelaskan lokasi nyeri, demam, dan durasi dalam konsultasi latihan.",
+  "outcome": "Latihan selesai. Coba gunakan kembali ungkapan ini dalam situasi yang serupa.",
+  "venue": "street",
+  "role": "Pelajar yang berlatih percakapan",
+  "partner": "Petugas kesehatan",
+  "scenario": "Gunakan informasi fiktif untuk latihan bahasa. Jelaskan lokasi nyeri, demam, dan durasi dalam konsultasi latihan.",
+  "intro": "Bagian tubuh dan gejala",
+  "guide": "pingping",
+  "coach": "qingqing",
+  "phrases": {
+    "phrase-1": [
+      "我嗓子疼。",
+      "Wǒ sǎngzi téng.",
+      "Tenggorokan saya sakit."
+    ],
+    "phrase-2": [
+      "我发烧了。",
+      "Wǒ fāshāo le.",
+      "Saya demam."
+    ],
+    "phrase-3": [
+      "我头疼两天了。",
+      "Wǒ tóuténg liǎng tiān le.",
+      "Saya sudah sakit kepala dua hari."
+    ]
+  },
+  "cards": {
+    "phrase-1": [
+      "phrase-1",
+      "book",
+      "Arti: Tenggorokan saya sakit."
+    ],
+    "phrase-2": [
+      "phrase-2",
+      "book",
+      "Arti: Saya demam."
+    ],
+    "phrase-3": [
+      "phrase-3",
+      "book",
+      "Arti: Saya sudah sakit kepala dua hari."
+    ]
+  },
+  "activities": [
+    {
+      "key": "expressions",
+      "type": "explore",
+      "title": "Ungkapan kunci",
+      "prompt": "Kenali tiga ungkapan",
+      "cards": [
+        "phrase-1",
+        "phrase-2",
+        "phrase-3"
+      ],
+      "detail": "Gunakan informasi fiktif untuk latihan bahasa."
+    },
+    {
+      "key": "practice-1",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Katakan bahwa tenggorokanmu sakit.",
+      "options": [
+        "phrase-2",
+        "phrase-1",
+        "phrase-3"
+      ],
+      "answer": 1,
+      "support": "full",
+      "hint": "Cari ungkapan yang artinya: Tenggorokan saya sakit.",
+      "feedback": "我嗓子疼。 · Tenggorokan saya sakit."
+    },
+    {
+      "key": "practice-2",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Pilih ungkapan untuk pesan ini: Saya demam.",
+      "options": [
+        "phrase-3",
+        "phrase-1",
+        "phrase-2"
+      ],
+      "answer": 2,
+      "support": "pinyin",
+      "hint": "Cari ungkapan yang artinya: Saya demam.",
+      "feedback": "我发烧了。 · Saya demam."
+    },
+    {
+      "key": "practice-3",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Pilih ungkapan untuk pesan ini: Saya sudah sakit kepala dua hari.",
+      "options": [
+        "phrase-3",
+        "phrase-2",
+        "phrase-1"
+      ],
+      "answer": 0,
+      "support": "pinyin",
+      "hint": "Cari ungkapan yang artinya: Saya sudah sakit kepala dua hari.",
+      "feedback": "我头疼两天了。 · Saya sudah sakit kepala dua hari."
+    }
+  ]
+}

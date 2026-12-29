@@ -1,0 +1,105 @@
+{
+  "shortTitle": "Minta bantuan segera",
+  "objective": "Bedakan meminta polisi, ambulans, dan menyampaikan lokasi dalam simulasi.",
+  "outcome": "Latihan selesai. Coba gunakan kembali ungkapan ini dalam situasi yang serupa.",
+  "venue": "street",
+  "role": "Pelajar yang berlatih percakapan",
+  "partner": "Petugas layanan darurat",
+  "scenario": "Ini simulasi memilih ungkapan dan menyebut lokasi. Tidak ada panggilan darurat yang dilakukan. Bedakan meminta polisi, ambulans, dan menyampaikan lokasi dalam simulasi.",
+  "intro": "Minta bantuan segera",
+  "guide": "pingping",
+  "coach": "qingqing",
+  "phrases": {
+    "phrase-1": [
+      "请帮我叫救护车。",
+      "Qǐng bāng wǒ jiào jiùhùchē.",
+      "Tolong panggilkan ambulans."
+    ],
+    "phrase-2": [
+      "请帮我报警。",
+      "Qǐng bāng wǒ bàojǐng.",
+      "Tolong hubungi polisi untuk saya."
+    ],
+    "phrase-3": [
+      "我在车站门口。",
+      "Wǒ zài chēzhàn ménkǒu.",
+      "Saya berada di pintu masuk stasiun."
+    ]
+  },
+  "cards": {
+    "phrase-1": [
+      "phrase-1",
+      "book",
+      "Arti: Tolong panggilkan ambulans."
+    ],
+    "phrase-2": [
+      "phrase-2",
+      "book",
+      "Arti: Tolong hubungi polisi untuk saya."
+    ],
+    "phrase-3": [
+      "phrase-3",
+      "book",
+      "Arti: Saya berada di pintu masuk stasiun."
+    ]
+  },
+  "activities": [
+    {
+      "key": "expressions",
+      "type": "explore",
+      "title": "Ungkapan kunci",
+      "prompt": "Kenali tiga ungkapan",
+      "cards": [
+        "phrase-1",
+        "phrase-2",
+        "phrase-3"
+      ],
+      "detail": "Ini simulasi memilih ungkapan dan menyebut lokasi. Tidak ada panggilan darurat yang dilakukan."
+    },
+    {
+      "key": "practice-1",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Minta seseorang memanggil ambulans.",
+      "options": [
+        "phrase-2",
+        "phrase-3",
+        "phrase-1"
+      ],
+      "answer": 2,
+      "support": "full",
+      "hint": "Cari ungkapan yang artinya: Tolong panggilkan ambulans.",
+      "feedback": "请帮我叫救护车。 · Tolong panggilkan ambulans."
+    },
+    {
+      "key": "practice-2",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Pilih ungkapan untuk pesan ini: Tolong hubungi polisi untuk saya.",
+      "options": [
+        "phrase-2",
+        "phrase-1",
+        "phrase-3"
+      ],
+      "answer": 0,
+      "support": "pinyin",
+      "hint": "Cari ungkapan yang artinya: Tolong hubungi polisi untuk saya.",
+      "feedback": "请帮我报警。 · Tolong hubungi polisi untuk saya."
+    },
+    {
+      "key": "practice-3",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Pilih ungkapan untuk pesan ini: Saya berada di pintu masuk stasiun.",
+      "options": [
+        "phrase-3",
+        "phrase-1",
+        "phrase-2"
+      ],
+      "answer": 0,
+      "support": "pinyin",
+      "hint": "Cari ungkapan yang artinya: Saya berada di pintu masuk stasiun.",
+      "feedback": "我在车站门口。 · Saya berada di pintu masuk stasiun."
+    }
+  ]
+}

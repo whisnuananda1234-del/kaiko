@@ -1,0 +1,105 @@
+{
+  "shortTitle": "Ajak teman",
+  "objective": "Temukan kesukaan bersama dan ajak teman membuat rencana.",
+  "outcome": "Latihan selesai. Coba gunakan kembali ungkapan ini dalam situasi yang serupa.",
+  "venue": "park",
+  "role": "Pelajar yang berlatih percakapan",
+  "partner": "Teman baru",
+  "scenario": "Temukan kesukaan bersama dan ajak teman membuat rencana.",
+  "intro": "Ajak teman",
+  "guide": "mingming",
+  "coach": "pingping",
+  "phrases": {
+    "phrase-1": [
+      "周末一起喝咖啡吧！",
+      "Zhōumò yìqǐ hē kāfēi ba!",
+      "Akhir pekan ini ngopi bareng, yuk!"
+    ],
+    "phrase-2": [
+      "我也喜欢听音乐。",
+      "Wǒ yě xǐhuan tīng yīnyuè.",
+      "Aku juga suka mendengarkan musik."
+    ],
+    "phrase-3": [
+      "你想一起看电影吗？",
+      "Nǐ xiǎng yìqǐ kàn diànyǐng ma?",
+      "Mau nonton film bareng?"
+    ]
+  },
+  "cards": {
+    "phrase-1": [
+      "phrase-1",
+      "book",
+      "Arti: Akhir pekan ini ngopi bareng, yuk!"
+    ],
+    "phrase-2": [
+      "phrase-2",
+      "book",
+      "Arti: Aku juga suka mendengarkan musik."
+    ],
+    "phrase-3": [
+      "phrase-3",
+      "book",
+      "Arti: Mau nonton film bareng?"
+    ]
+  },
+  "activities": [
+    {
+      "key": "expressions",
+      "type": "explore",
+      "title": "Ungkapan kunci",
+      "prompt": "Kenali tiga ungkapan",
+      "cards": [
+        "phrase-1",
+        "phrase-2",
+        "phrase-3"
+      ],
+      "detail": "Temukan kesukaan bersama dan ajak teman membuat rencana."
+    },
+    {
+      "key": "practice-1",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Ajak teman ngopi akhir pekan ini.",
+      "options": [
+        "phrase-2",
+        "phrase-3",
+        "phrase-1"
+      ],
+      "answer": 2,
+      "support": "full",
+      "hint": "Cari ungkapan yang artinya: Akhir pekan ini ngopi bareng, yuk!",
+      "feedback": "周末一起喝咖啡吧！ · Akhir pekan ini ngopi bareng, yuk!"
+    },
+    {
+      "key": "practice-2",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Pilih ungkapan untuk pesan ini: Aku juga suka mendengarkan musik.",
+      "options": [
+        "phrase-2",
+        "phrase-1",
+        "phrase-3"
+      ],
+      "answer": 0,
+      "support": "pinyin",
+      "hint": "Cari ungkapan yang artinya: Aku juga suka mendengarkan musik.",
+      "feedback": "我也喜欢听音乐。 · Aku juga suka mendengarkan musik."
+    },
+    {
+      "key": "practice-3",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Pilih ungkapan untuk pesan ini: Mau nonton film bareng?",
+      "options": [
+        "phrase-3",
+        "phrase-1",
+        "phrase-2"
+      ],
+      "answer": 0,
+      "support": "pinyin",
+      "hint": "Cari ungkapan yang artinya: Mau nonton film bareng?",
+      "feedback": "你想一起看电影吗？ · Mau nonton film bareng?"
+    }
+  ]
+}

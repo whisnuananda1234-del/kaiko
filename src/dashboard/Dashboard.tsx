@@ -5,7 +5,7 @@ import type { streakFor } from "@/account/streak";
 import type { ModuleSummary } from "@/content/catalog";
 import { canEnterModule, useCurriculumProgress } from "@/learning/progress";
 import { profileFor } from "@/pengyou/profiles";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import {
   House,
   Map,
@@ -17,8 +17,6 @@ import {
   ChevronDown,
   ArrowRight,
   Check,
-  LockKeyhole,
-  Play,
   BookOpen,
   RotateCcw,
 } from "lucide-react";
@@ -34,6 +32,7 @@ import {
 import { ActivityPanel, Chat, Dialog, Profile } from "./activities";
 import { BrandName, brandName } from "@/components/BrandName";
 import { SectionCatalog } from "./SectionCatalog";
+import { WelcomeTour } from "./WelcomeTour";
 import { sections, sectionHref } from "@/content/sections";
 import "./dashboard.css";
 
@@ -100,6 +99,8 @@ export function Dashboard({ modules, learnerName, accountState, streakData }: {
   const streak = streakData ?? (signedIn ? { count: 0, weekday: -1, practiced: week.map(() => false) } : undefined);
   const page = useSyncExternalStore(subscribe, route, initial);
   const [panel, open] = useState<Panel | null>(null);
+  const root = useRef<HTMLDivElement>(null);
+  const [replay, setReplay] = useState(0);
   const [stats, update] = useState(baseline);
   useEffect(() => {
     try {
@@ -143,7 +144,6 @@ export function Dashboard({ modules, learnerName, accountState, streakData }: {
       finished: isLesson ? stats.finished : [...stats.finished, id],
     });
   }
-  const done = stats.completed === lessons.length;
   const { records } = useCurriculumProgress(modules);
   const available = (index:number) => canEnterModule(modules, records, index);
   const resumed = records.findIndex((entry, index) => !entry.completed && entry.cursor > 0 && available(index));
@@ -156,7 +156,6 @@ export function Dashboard({ modules, learnerName, accountState, streakData }: {
   const guide = profileFor(featured.assignment.guide);
   const xp = (signedIn ? 0 : stats.xp) + modules.reduce((total, module, index) => total + (records[index].completed ? module.xp : 0), 0);
   const href = sectionHref(featured.section);
-  const progress = done ? 100 : stats.step * 20;
   const level = (
     <button className="level" onClick={() => open("profile")}>
       <i aria-hidden="true">
@@ -169,7 +168,7 @@ export function Dashboard({ modules, learnerName, accountState, streakData }: {
     </button>
   );
   return (
-    <div className="dash" data-page={page}>
+    <div className="dash" data-page={page} ref={root}>
       <header className="bar">
         <div className="bound">
           <a className="wordmark" href="#home" aria-label={brandName + " home"}>
@@ -180,6 +179,7 @@ export function Dashboard({ modules, learnerName, accountState, streakData }: {
               <a
                 key={id}
                 href={"#" + id}
+                data-tour={id}
                 aria-current={page === id ? "page" : undefined}
               >
                 <Icon strokeWidth={2.5} size={22} />
@@ -189,6 +189,7 @@ export function Dashboard({ modules, learnerName, accountState, streakData }: {
           </nav>
           <button
             className="account"
+            data-tour="profile"
             onClick={() => open("profile")}
             aria-label={"View " + name + "'s progress, " + xp + " XP"}
           >
@@ -316,73 +317,6 @@ export function Dashboard({ modules, learnerName, accountState, streakData }: {
               )}
             </div>
             <SectionCatalog modules={modules} records={records} compact={page === "home"} />
-            {page === "journey" && (
-              <details className="unit legacy-practice">
-                <summary>Hotel vocabulary review</summary>
-                <div data-stage={learner.stageId}>
-                  <div className="unit-title">
-                    <h3>Unit 2 · At the hotel</h3>
-                    <span>
-                      {stats.completed} / {lessons.length} lessons
-                    </span>
-                  </div>
-                  <ol className="trail expanded">
-                    {lessons.map(({ title, hint }, i) => {
-                      const locked = i > stats.completed,
-                        complete = i < stats.completed;
-                      const Icon = locked ? LockKeyhole : complete ? Check : Play;
-                      return (
-                        <li
-                          key={title}
-                          className={
-                            locked ? "locked" : complete ? "complete" : "now"
-                          }
-                        >
-                          <button
-                            disabled={locked}
-                            onClick={() => open(i)}
-                            aria-label={
-                              title +
-                              (locked
-                                ? ", locked"
-                                : complete
-                                  ? ", review"
-                                  : ", continue")
-                            }
-                          >
-                            <i>
-                              <Icon
-                                size={19}
-                                strokeWidth={complete ? 3.7 : 2.6}
-                                fill={
-                                  !complete && !locked ? "currentColor" : "none"
-                                }
-                              />
-                            </i>
-                            <span>
-                              {title}
-                              <small>{hint}</small>
-                            </span>
-                              <b>
-                                {locked
-                                  ? "Locked"
-                                  : complete
-                                    ? "Review"
-                                    : progress + "%"}
-                              </b>
-                          </button>
-                        </li>
-                      );
-                    })}
-                  </ol>
-                </div>
-                  <p className="unit-note">
-                    {done
-                      ? "Unit complete. Review any lesson to keep practicing."
-                      : "Finish the current lesson to unlock the next one."}
-                  </p>
-              </details>
-            )}
           </section>
         )}
         {page === "chat" && (
@@ -392,6 +326,7 @@ export function Dashboard({ modules, learnerName, accountState, streakData }: {
           />
         )}
       </main>
+      <WelcomeTour root={root} page={page} replay={replay} busy={panel !== null} />
       {panel !== null && (
         <Dialog
           close={() => open(null)}
@@ -412,6 +347,7 @@ export function Dashboard({ modules, learnerName, accountState, streakData }: {
               completed={records.filter((record) => record.completed).length}
               total={modules.length}
               week={<Week streak={streak} />}
+              onTour={() => { open(null); setReplay((previous) => previous + 1); }}
             />
           ) : (
             <ActivityPanel

@@ -120,17 +120,20 @@ export function SectionJourney({ section, modules }: { section: SectionId; modul
       <h1>{topic.title}</h1>
       <ol className="section-modules">
         {entries.map((entry) => (
-          <li className="section-module" data-availability={entry.lessons.length ? "available" : "planned"} key={entry.title}>
+          <li className="section-module" data-availability={entry.lessons.length ? "available" : "planned"} data-access={entry.access} key={entry.title}>
             <div className="module-heading">
               {entry.lessons.includes("restaurant") ? <Food item="noodles" /> : <JourneyArt section={section} />}
               <div className="section-meta">
                 <span>{phases[entry.phase - 1]}</span>
-                <span>{entry.access === "premium" ? "Premium" : entry.access === "tester" ? "Tester gratis" : "Gratis"}</span>
+                {entry.access === "premium" ? (
+                  <span className="module-premium-badge"><LockKeyhole size={14} aria-hidden="true" /> Premium</span>
+                ) : <span>{entry.access === "tester" ? "Tester gratis" : "Gratis"}</span>}
               </div>
               <h2>{entry.title}</h2>
               <p>{entry.goal}</p>
               {!entry.lessons.length && <p className="section-soon">Materi belum tersedia.</p>}
             </div>
+            {entry.access === "premium" && entry.lessons.length > 0 && <p className="module-preview-label">Isi materi</p>}
             {!!entry.lessons.length && (
               <ol className="section-stages" aria-label={"Stage " + entry.title}>
                 {entry.lessons.flatMap((id, indexInModule) => {

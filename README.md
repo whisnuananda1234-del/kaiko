@@ -6,7 +6,7 @@ San You Hao is a standalone, mobile-first consumer Mandarin learning platform fo
 
 ## Learning and practice
 
-Guests can explore with Ayu’s sample dashboard and browser-local progress. Sign in to sync lesson progress across devices, review learning history, and manage a profile. Use **Profile → Import guest progress** to copy your own existing browser progress. The legacy hotel review and four quick practice activities remain accessible through Journey and Practice.
+Guests can explore with Ayu’s sample dashboard and browser-local progress. Sign in to sync lesson progress across devices, review learning history, and manage a profile. Use **Profile → Import guest progress** to copy your own existing browser progress. The four quick practice activities live in Practice. Journey displays the current topic catalog.
 
 Lessons start in Mock mode. Local recording and typed practice work without provider credentials. Optional Live AI is available to verified accounts when providers and durable account quotas are configured. It sends submitted recordings or text to configured providers. See [AI setup and limits](docs/AI_ARCHITECTURE.md). Café quick practice uses scripted choices.
 

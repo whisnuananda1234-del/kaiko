@@ -4,7 +4,7 @@
 
 Paste this into a new Codex chat to bring it up to speed.
 
-> Open https://github.com/whisnuananda1234-del/kaiko on branch main. Clone it if needed, or fast-forward the existing checkout. Set up Node.js 24 and npm, install from the lockfile, and start the app. Read AGENTS.md, docs/BASELINE.md and docs/HANDOFF.md before editing. Begin with Progres Belajar in the profile.
+> Open https://github.com/whisnuananda1234-del/kaiko on branch main. Clone it if needed, or fast-forward the existing checkout. Set up Node.js 24 and npm, install from the lockfile, and start the app. Read AGENTS.md, docs/BASELINE.md and docs/HANDOFF.md before editing. Review Progres Belajar in the profile, then continue with first-run onboarding.
 
 For a first checkout, open Terminal and run these commands individually. Use a GitHub account with access if GitHub prompts. The same commands work in the VS Code terminal.
 
@@ -30,15 +30,27 @@ For an existing checkout, check for local changes with `git status --short`, pre
 
 ## 3. Continue toward closed beta
 
-1. Build **Progres Belajar** in the profile. Reuse actual lesson and activity records. Show real completion, supported stage and topic progress, and a resume link. Show vocabulary, XP, streak and weekly activity only when the corresponding records support them. Handle empty, loading and unavailable data.
-2. Add the first-run introduction and initial questions. Provide a short, skippable and replayable tour that highlights Home, Journey, Practice and profile controls. Check keyboard and mobile behavior.
+1. Review [Progres Belajar](http://localhost:3000/account/progress) with a fresh browser and after completing a Resto stage. Verify guest progress, resume and signed-in metrics when the account service is configured.
+2. Verify the first-run introduction and optional questions in a fresh browser. Skip or finish the tour, reload Home, and replay it from the dashboard profile menu. The answers and completion marker stay in that browser. The tour currently highlights Home, Journey, Practice and the profile.
 3. Extend the section → stage → lesson structure to the other topics. Follow the BAMA workbook's 24 entries and free, tester and premium split. Keep free starters independent and stage difficulty ordered within each topic. Preserve stable progress keys. Use Resto as the completed reference.
 4. Complete and validate the remaining learning content with a Mandarin teacher. Label unreviewed material. Keep suggested additions such as anatomy, fruit and family vocabulary in planning until placed in the curriculum.
 5. Review account sync and the optional Live AI and voice flows in a configured test environment. Verify real provider behavior and quotas before enabling live access. Treat transcription and pronunciation assessment as separate signals.
 6. Review retention and upgrade flows against the approved access plan. Confirm how premium entitlements, course referrals and any payments should work before shipping them.
 7. Before inviting testers, run the checks below, walk through onboarding and at least one full learning journey, and test returning users, account sync and locked content. Record which content, account services and provider paths were exercised.
 
-## 4. Verify and share an update
+## 4. Closed-beta readiness
+
+The workbook catalog has 24 entries. All 24 now link to prototype lessons. See [the workbook review](WORKBOOK_REVIEW.md) for the draft mapping and coverage gaps. Social Life also has a standalone conversation exercise. Existing lessons can cover only part of a workbook objective. Review each objective with BAMA before marking a module complete. Start with the free and tester entries so testers can try a complete path.
+
+| Area | Release work |
+| --- | --- |
+| Curriculum | Fill the missing entries, check difficulty progression within each topic and have a Mandarin teacher verify the learning content. |
+| Accounts | Configure the closed-beta Supabase project and verify sign-in, guest import, cross-device progress and private history. |
+| Live practice | Verify the enabled providers, quotas and speech quality in an authorized test environment. Mock is available for rehearsal. |
+| Premium and referral | Confirm what beta testers can access, what a real upgrade grants and how learners reach BAMA courses. |
+| Final regression | Check the full first-run and return journeys, Resto through results, independent free starters, locked content and account recovery. |
+
+## 5. Verify and share an update
 
 Run these commands from the project directory.
 

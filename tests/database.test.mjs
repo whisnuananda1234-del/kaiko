@@ -49,7 +49,7 @@ async function count(table) {
   return (await db.query("select count(*)::integer as count from public." + table)).rows[0].count;
 }
 
-test("catalog seeds match all ten curriculum IDs and stages", async () => {
+test("catalog seeds match the curriculum IDs, order and stage counts", async () => {
   const entries = JSON.parse(await readFile(new URL("../data/curriculum/index.json", import.meta.url), "utf8"));
   const { rows } = await as("anon", null, () => db.query("select id, stage_id, activity_count from public.modules order by ordinal"));
   assert.deepEqual(rows.map((row) => [row.id, row.stage_id]), entries.map((entry) => [entry.id, entry.stageId]));

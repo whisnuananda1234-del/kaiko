@@ -1,0 +1,153 @@
+{
+  "shortTitle": "Cari lorong, timbang, lalu ke kasir",
+  "objective": "Cari lorong barang, beli buah dengan satuan jīn, dan minta kantong plastik di kasir.",
+  "outcome": "Latihan selesai. Coba ulangi ungkapannya dalam percakapan singkat.",
+  "venue": "produce-stall",
+  "role": "Pelajar Mandarin",
+  "partner": "Petugas supermarket",
+  "scenario": "Kamu sedang belanja di supermarket. Cari buah, sebutkan berapa jīn yang kamu mau, lalu bayar sambil meminta kantong.",
+  "intro": "Cari lorong, timbang, lalu ke kasir",
+  "guide": "pingping",
+  "coach": "qingqing",
+  "phrases": {
+    "aisle": [
+      "请问，水果在哪条过道？",
+      "Qǐngwèn, shuǐguǒ zài nǎ tiáo guòdào?",
+      "Permisi, buah ada di lorong mana?"
+    ],
+    "third": [
+      "在第三条过道。",
+      "Zài dì sān tiáo guòdào.",
+      "Di lorong ketiga."
+    ],
+    "price": [
+      "苹果多少钱一斤？",
+      "Píngguǒ duōshao qián yì jīn?",
+      "Apel berapa harganya per jīn?"
+    ],
+    "half": [
+      "我要半斤苹果。",
+      "Wǒ yào bàn jīn píngguǒ.",
+      "Saya mau setengah jīn apel."
+    ],
+    "bag": [
+      "请给我一个塑料袋。",
+      "Qǐng gěi wǒ yí ge sùliàodài.",
+      "Tolong beri saya satu kantong plastik."
+    ],
+    "pay": [
+      "请问，在哪儿结账？",
+      "Qǐngwèn, zài nǎr jiézhàng?",
+      "Permisi, di mana saya harus bayar?"
+    ]
+  },
+  "cards": {
+    "aisle": [
+      "aisle",
+      "book",
+      "Arti: Permisi, buah ada di lorong mana?"
+    ],
+    "third": [
+      "third",
+      "book",
+      "Arti: Di lorong ketiga."
+    ],
+    "price": [
+      "price",
+      "book",
+      "Arti: Apel berapa harganya per jīn?"
+    ],
+    "half": [
+      "half",
+      "book",
+      "Arti: Saya mau setengah jīn apel."
+    ],
+    "bag": [
+      "bag",
+      "book",
+      "Arti: Tolong beri saya satu kantong plastik."
+    ],
+    "pay": [
+      "pay",
+      "book",
+      "Arti: Permisi, di mana saya harus bayar?"
+    ]
+  },
+  "activities": [
+    {
+      "key": "discover-1",
+      "type": "explore",
+      "title": "Cari lorong buah",
+      "prompt": "Cari lorong buah",
+      "cards": [
+        "aisle",
+        "third"
+      ]
+    },
+    {
+      "key": "practice-2",
+      "type": "choice",
+      "title": "Tanya petugas buah ada di lorong mana",
+      "prompt": "Tanya petugas buah ada di lorong mana",
+      "options": [
+        "pay",
+        "aisle",
+        "price"
+      ],
+      "answer": 1,
+      "hint": "过道 berarti lorong.",
+      "support": "pinyin",
+      "feedback": "请问，水果在哪条过道？ · Permisi, buah ada di lorong mana?"
+    },
+    {
+      "key": "discover-3",
+      "type": "explore",
+      "title": "Gunakan jīn saat membeli apel",
+      "prompt": "Gunakan jīn saat membeli apel",
+      "cards": [
+        "price",
+        "half"
+      ]
+    },
+    {
+      "key": "practice-4",
+      "type": "choice",
+      "title": "Minta setengah jīn apel",
+      "prompt": "Minta setengah jīn apel",
+      "options": [
+        "price",
+        "pay",
+        "half"
+      ],
+      "answer": 2,
+      "hint": "半斤 berarti setengah jīn.",
+      "support": "pinyin",
+      "feedback": "我要半斤苹果。 · Saya mau setengah jīn apel."
+    },
+    {
+      "key": "discover-5",
+      "type": "explore",
+      "title": "Siap bayar di kasir",
+      "prompt": "Siap bayar di kasir",
+      "cards": [
+        "bag",
+        "pay"
+      ]
+    },
+    {
+      "key": "practice-6",
+      "type": "choice",
+      "title": "Minta satu kantong plastik",
+      "prompt": "Minta satu kantong plastik",
+      "options": [
+        "bag",
+        "half",
+        "pay"
+      ],
+      "answer": 0,
+      "hint": "塑料袋 berarti kantong plastik.",
+      "support": "pinyin",
+      "feedback": "请给我一个塑料袋。 · Tolong beri saya satu kantong plastik."
+    }
+  ]
+}

@@ -21,3 +21,74 @@
 .account-frame time { color: var(--muted); }
 .account-history-summary { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 12px; }
 .account-history-summary span { padding: 9px 12px; border-radius: var(--control); background: var(--accent-surface); color: var(--accent-text); font-weight: 500; }
+
+.account-frame .learning-progress-stats {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0 16px;
+}
+.learning-progress-stats > div {
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--accent-surface);
+  color: var(--accent-text);
+}
+.learning-progress-stats dt, .learning-progress-note {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: .9rem;
+  font-weight: 500;
+}
+.learning-progress-stats svg { flex: none; }
+.learning-progress-stats dd { margin: 3px 0 0; font-size: 1.65rem; font-weight: 600; line-height: 1.15; }
+.learning-progress-empty, .learning-progress-resume { margin-bottom: 8px; }
+.learning-progress-resume { font-weight: 500; }
+.learning-progress .account-button { gap: 8px; }
+.learning-progress-note { color: var(--muted); margin: 6px 0; }
+.learning-progress-topics li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 10px;
+  align-items: center;
+}
+.learning-progress-topics a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  color: var(--accent-text);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.learning-progress-topics span { color: var(--muted); font-size: .85rem; }
+.learning-progress-topics progress {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 7px;
+  background: var(--accent-selected);
+  color: var(--accent-primary);
+}
+.learning-progress-week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 8px;
+}
+.account-frame .learning-progress-week li {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  border: 0;
+  background: var(--paper);
+  border-radius: 8px;
+  padding: 5px 0;
+  font-size: .76rem;
+}
+.account-frame .learning-progress-week li[data-practiced="true"] {
+  background: var(--accent-selected);
+  color: var(--accent-text);
+}
+.learning-progress-week li[aria-current="date"] { outline: 1px solid var(--accent-border); }
+.learning-progress button { text-decoration: underline; margin-left: 4px; }

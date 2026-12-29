@@ -10,6 +10,24 @@ Resto & Kuliner is the first section with a complete five-stage sequence. Eating
 
 Free starters can open independently. Premium entries display their access label and block new starts. Previously started or completed lessons stay accessible. The Getting Around direction lesson can offer a link to the Shopping preview after completion. Payment and premium entitlements are outside this prototype. The account schema and stable lesson IDs stay unchanged.
 
+### Mandarin 101
+
+Mandarin 101 is a free Daily Basics module with three sequential stages. The first stage introduces initials, finals and tone marks in pinyin. The second compares the four written tone marks and offers optional example playback. The third teaches number patterns from 1 to 100 with example cards and selection exercises. The player labels all three stages Pending teacher validation. The tone exercises assess identification of written marks only.
+
+The first stage opens independently. The remaining stages unlock in order using saved completion. Apply the Mandarin 101 catalog migration to enable account sync for the new lesson IDs.
+
+### Morning Bites
+
+Morning Bites is a free Daily Basics module in Resto & Kuliner. It opens independently of Eating Out. Stage 1 introduces four menu items and basic ordering. Stage 2 practices asking about flavor, describing a sample order and requesting soy milk with no added sugar. Stage 3 introduces jianbing and how to ask about temperature. The existing player marks all three stages Pending teacher validation. Apply the Morning Bites catalog migration to sync their progress for signed-in learners.
+
+### First Meet and Grocery Run follow-ups
+
+First Meet adds asking about country of origin and work after Greetings & Introductions. Grocery Run adds finding an aisle, weighing fruit in jīn, and asking for a bag and the checkout location after Numbers & Prices. Existing lesson IDs and progress remain stable. Apply the free module coverage migration to sync the new stages for signed-in learners.
+
+### Workbook drafts
+
+All 24 workbook entries now link to prototype practice. The [workbook review](WORKBOOK_REVIEW.md) maps the 16 new drafts to their 32 stages and records remaining coverage and validation work.
+
 ### Step 8 reference and legacy lesson inventory
 
 | Stage | Theme | Learning objective | Modules |

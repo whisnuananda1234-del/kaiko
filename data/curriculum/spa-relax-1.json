@@ -1,0 +1,105 @@
+{
+  "shortTitle": "Pilih layanan dan durasi",
+  "objective": "Pilih pijat kaki dan periksa durasi sesi.",
+  "outcome": "Latihan selesai. Coba gunakan kembali ungkapan ini dalam situasi yang serupa.",
+  "venue": "hotel-desk",
+  "role": "Pelajar yang berlatih percakapan",
+  "partner": "Terapis",
+  "scenario": "Pilih pijat kaki dan periksa durasi sesi.",
+  "intro": "Pilih layanan dan durasi",
+  "guide": "mingming",
+  "coach": "qingqing",
+  "phrases": {
+    "phrase-1": [
+      "我想做足底按摩。",
+      "Wǒ xiǎng zuò zúdǐ ànmó.",
+      "Saya ingin pijat telapak kaki."
+    ],
+    "phrase-2": [
+      "这个项目要多长时间？",
+      "Zhège xiàngmù yào duō cháng shíjiān?",
+      "Berapa lama layanan ini?"
+    ],
+    "phrase-3": [
+      "半个小时就好。",
+      "Bàn ge xiǎoshí jiù hǎo.",
+      "Setengah jam saja."
+    ]
+  },
+  "cards": {
+    "phrase-1": [
+      "phrase-1",
+      "book",
+      "Arti: Saya ingin pijat telapak kaki."
+    ],
+    "phrase-2": [
+      "phrase-2",
+      "book",
+      "Arti: Berapa lama layanan ini?"
+    ],
+    "phrase-3": [
+      "phrase-3",
+      "book",
+      "Arti: Setengah jam saja."
+    ]
+  },
+  "activities": [
+    {
+      "key": "expressions",
+      "type": "explore",
+      "title": "Ungkapan kunci",
+      "prompt": "Kenali tiga ungkapan",
+      "cards": [
+        "phrase-1",
+        "phrase-2",
+        "phrase-3"
+      ],
+      "detail": "Pilih pijat kaki dan periksa durasi sesi."
+    },
+    {
+      "key": "practice-1",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Katakan kamu ingin pijat kaki.",
+      "options": [
+        "phrase-2",
+        "phrase-1",
+        "phrase-3"
+      ],
+      "answer": 1,
+      "support": "full",
+      "hint": "Cari ungkapan yang artinya: Saya ingin pijat telapak kaki.",
+      "feedback": "我想做足底按摩。 · Saya ingin pijat telapak kaki."
+    },
+    {
+      "key": "practice-2",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Pilih ungkapan untuk pesan ini: Berapa lama layanan ini?",
+      "options": [
+        "phrase-3",
+        "phrase-1",
+        "phrase-2"
+      ],
+      "answer": 2,
+      "support": "pinyin",
+      "hint": "Cari ungkapan yang artinya: Berapa lama layanan ini?",
+      "feedback": "这个项目要多长时间？ · Berapa lama layanan ini?"
+    },
+    {
+      "key": "practice-3",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Pilih ungkapan untuk pesan ini: Setengah jam saja.",
+      "options": [
+        "phrase-3",
+        "phrase-2",
+        "phrase-1"
+      ],
+      "answer": 0,
+      "support": "pinyin",
+      "hint": "Cari ungkapan yang artinya: Setengah jam saja.",
+      "feedback": "半个小时就好。 · Setengah jam saja."
+    }
+  ]
+}

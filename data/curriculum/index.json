@@ -5,9 +5,34 @@
     "title": "Greetings & Introductions"
   },
   {
+    "id": "first-meet-background",
+    "title": "Tanya asal dan pekerjaan",
+    "stageId": 1
+  },
+  {
     "id": "numbers-prices",
     "stageId": 1,
     "title": "Numbers & Prices"
+  },
+  {
+    "id": "grocery-run-aisles",
+    "title": "Cari lorong, timbang, lalu ke kasir",
+    "stageId": 1
+  },
+  {
+    "id": "mandarin-101-pinyin",
+    "stageId": 1,
+    "title": "Kenali pinyin"
+  },
+  {
+    "id": "mandarin-101-tones",
+    "stageId": 1,
+    "title": "Kenali empat nada"
+  },
+  {
+    "id": "mandarin-101-numbers",
+    "stageId": 1,
+    "title": "Angka 1–100"
   },
   {
     "id": "everyday-conversations",
@@ -20,6 +45,76 @@
     "title": "Asking for Directions"
   },
   {
+    "id": "my-hobbies-1",
+    "stageId": 2,
+    "title": "Kesukaan sehari-hari"
+  },
+  {
+    "id": "my-hobbies-2",
+    "stageId": 2,
+    "title": "Ajak teman"
+  },
+  {
+    "id": "local-etiquette-1",
+    "stageId": 2,
+    "title": "Memberi hadiah"
+  },
+  {
+    "id": "local-etiquette-2",
+    "stageId": 2,
+    "title": "Sopan di meja makan"
+  },
+  {
+    "id": "movie-night-1",
+    "stageId": 2,
+    "title": "Tiket dan kursi"
+  },
+  {
+    "id": "movie-night-2",
+    "stageId": 2,
+    "title": "Bahas film dan drama"
+  },
+  {
+    "id": "party-time-1",
+    "stageId": 2,
+    "title": "Buka obrolan"
+  },
+  {
+    "id": "party-time-2",
+    "stageId": 2,
+    "title": "Pujian dan bersulang"
+  },
+  {
+    "id": "date-night-1",
+    "stageId": 2,
+    "title": "Ajak kencan dengan sopan"
+  },
+  {
+    "id": "date-night-2",
+    "stageId": 2,
+    "title": "Pujian dan perhatian"
+  },
+  {
+    "id": "gossip-time-1",
+    "stageId": 2,
+    "title": "Tangkap reaksi kaget"
+  },
+  {
+    "id": "gossip-time-2",
+    "stageId": 2,
+    "title": "Ceritakan kejadian fiktif"
+  },
+  {
+    "id": "meet-the-family-1",
+    "stageId": 2,
+    "title": "Panggilan keluarga"
+  },
+  {
+    "id": "meet-the-family-2",
+    "stageId": 2,
+    "title": "Makan bersama keluarga"
+  },
+  {
     "id": "restaurant",
     "stageId": 3,
     "title": "Ordering Food & Drinks"
@@ -28,6 +123,21 @@
     "id": "customer-orders",
     "stageId": 3,
     "title": "Taking Customer Orders"
+  },
+  {
+    "id": "morning-bites-menu",
+    "stageId": 3,
+    "title": "Kenali menu sarapan"
+  },
+  {
+    "id": "morning-bites-flavors",
+    "stageId": 3,
+    "title": "Ceritakan rasa sarapan"
+  },
+  {
+    "id": "morning-bites-hot",
+    "title": "Pesan jianbing dan tanya suhu",
+    "stageId": 3
   },
   {
     "id": "hotel-check-in",
@@ -40,6 +150,16 @@
     "title": "Handling Guest Requests"
   },
   {
+    "id": "spa-relax-1",
+    "stageId": 4,
+    "title": "Pilih layanan dan durasi"
+  },
+  {
+    "id": "spa-relax-2",
+    "stageId": 4,
+    "title": "Sampaikan kenyamanan"
+  },
+  {
     "id": "shopping",
     "stageId": 5,
     "title": "Shopping & Negotiating"
@@ -48,5 +168,85 @@
     "id": "transportation",
     "stageId": 5,
     "title": "Transportation & Travel"
+  },
+  {
+    "id": "daily-tech-1",
+    "stageId": 5,
+    "title": "Wi-Fi dan SIM"
+  },
+  {
+    "id": "daily-tech-2",
+    "stageId": 5,
+    "title": "Minta bantuan aplikasi"
+  },
+  {
+    "id": "at-the-airport-1",
+    "stageId": 5,
+    "title": "Check-in dan bagasi"
+  },
+  {
+    "id": "at-the-airport-2",
+    "stageId": 5,
+    "title": "Gate dan perubahan jadwal"
+  },
+  {
+    "id": "passport-check-1",
+    "stageId": 5,
+    "title": "Jawab tujuan dan durasi"
+  },
+  {
+    "id": "passport-check-2",
+    "stageId": 5,
+    "title": "Alamat dan deklarasi"
+  },
+  {
+    "id": "bank-money-1",
+    "stageId": 5,
+    "title": "Rekening dan tukar uang"
+  },
+  {
+    "id": "bank-money-2",
+    "stageId": 5,
+    "title": "Transfer dan kendala kartu"
+  },
+  {
+    "id": "doctor-visit-1",
+    "stageId": 5,
+    "title": "Bagian tubuh dan gejala"
+  },
+  {
+    "id": "doctor-visit-2",
+    "stageId": 5,
+    "title": "Alergi dan pertanyaan obat"
+  },
+  {
+    "id": "emergency-sos-1",
+    "stageId": 5,
+    "title": "Lapor kehilangan"
+  },
+  {
+    "id": "emergency-sos-2",
+    "stageId": 5,
+    "title": "Minta bantuan segera"
+  },
+  {
+    "id": "job-interview-1",
+    "stageId": 5,
+    "title": "Perkenalkan pengalaman"
+  },
+  {
+    "id": "job-interview-2",
+    "stageId": 5,
+    "title": "Jawab pertanyaan HR"
+  },
+  {
+    "id": "office-meeting-1",
+    "stageId": 5,
+    "title": "Sampaikan ide dan tanggapan"
+  },
+  {
+    "id": "office-meeting-2",
+    "stageId": 5,
+    "title": "Tutup rapat dan tindak lanjut"
   }
 ]

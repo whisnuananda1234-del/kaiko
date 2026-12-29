@@ -1,0 +1,105 @@
+{
+  "shortTitle": "Check-in dan bagasi",
+  "objective": "Minta check-in, sebutkan bagasi, dan tanyakan biaya jika kelebihan berat.",
+  "outcome": "Latihan selesai. Coba gunakan kembali ungkapan ini dalam situasi yang serupa.",
+  "venue": "transit",
+  "role": "Pelajar yang berlatih percakapan",
+  "partner": "Petugas bandara",
+  "scenario": "Minta check-in, sebutkan bagasi, dan tanyakan biaya jika kelebihan berat.",
+  "intro": "Check-in dan bagasi",
+  "guide": "qingqing",
+  "coach": "pingping",
+  "phrases": {
+    "phrase-1": [
+      "您好，我想办理登机手续。",
+      "Nínhǎo, wǒ xiǎng bànlǐ dēngjī shǒuxù.",
+      "Halo, saya mau check-in untuk penerbangan."
+    ],
+    "phrase-2": [
+      "我有一件行李要托运。",
+      "Wǒ yǒu yí jiàn xíngli yào tuōyùn.",
+      "Saya punya satu koper untuk masuk bagasi."
+    ],
+    "phrase-3": [
+      "行李超重，怎么收费？",
+      "Xíngli chāozhòng, zěnme shōufèi?",
+      "Bagasi kelebihan berat, bagaimana biayanya?"
+    ]
+  },
+  "cards": {
+    "phrase-1": [
+      "phrase-1",
+      "book",
+      "Arti: Halo, saya mau check-in untuk penerbangan."
+    ],
+    "phrase-2": [
+      "phrase-2",
+      "book",
+      "Arti: Saya punya satu koper untuk masuk bagasi."
+    ],
+    "phrase-3": [
+      "phrase-3",
+      "book",
+      "Arti: Bagasi kelebihan berat, bagaimana biayanya?"
+    ]
+  },
+  "activities": [
+    {
+      "key": "expressions",
+      "type": "explore",
+      "title": "Ungkapan kunci",
+      "prompt": "Kenali tiga ungkapan",
+      "cards": [
+        "phrase-1",
+        "phrase-2",
+        "phrase-3"
+      ],
+      "detail": "Minta check-in, sebutkan bagasi, dan tanyakan biaya jika kelebihan berat."
+    },
+    {
+      "key": "practice-1",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Katakan kamu mau check-in.",
+      "options": [
+        "phrase-1",
+        "phrase-2",
+        "phrase-3"
+      ],
+      "answer": 0,
+      "support": "full",
+      "hint": "Cari ungkapan yang artinya: Halo, saya mau check-in untuk penerbangan.",
+      "feedback": "您好，我想办理登机手续。 · Halo, saya mau check-in untuk penerbangan."
+    },
+    {
+      "key": "practice-2",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Pilih ungkapan untuk pesan ini: Saya punya satu koper untuk masuk bagasi.",
+      "options": [
+        "phrase-2",
+        "phrase-3",
+        "phrase-1"
+      ],
+      "answer": 0,
+      "support": "pinyin",
+      "hint": "Cari ungkapan yang artinya: Saya punya satu koper untuk masuk bagasi.",
+      "feedback": "我有一件行李要托运。 · Saya punya satu koper untuk masuk bagasi."
+    },
+    {
+      "key": "practice-3",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Pilih ungkapan untuk pesan ini: Bagasi kelebihan berat, bagaimana biayanya?",
+      "options": [
+        "phrase-2",
+        "phrase-1",
+        "phrase-3"
+      ],
+      "answer": 2,
+      "support": "pinyin",
+      "hint": "Cari ungkapan yang artinya: Bagasi kelebihan berat, bagaimana biayanya?",
+      "feedback": "行李超重，怎么收费？ · Bagasi kelebihan berat, bagaimana biayanya?"
+    }
+  ]
+}

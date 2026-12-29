@@ -1,0 +1,105 @@
+{
+  "shortTitle": "Jawab pertanyaan HR",
+  "objective": "Sebut kelebihan dengan contoh dan tanyakan tentang lingkup peran.",
+  "outcome": "Latihan selesai. Coba gunakan kembali ungkapan ini dalam situasi yang serupa.",
+  "venue": "hotel-desk",
+  "role": "Pelajar yang berlatih percakapan",
+  "partner": "Pewawancara",
+  "scenario": "Sebut kelebihan dengan contoh dan tanyakan tentang lingkup peran.",
+  "intro": "Jawab pertanyaan HR",
+  "guide": "qingqing",
+  "coach": "pingping",
+  "phrases": {
+    "phrase-1": [
+      "我擅长处理客人的投诉。",
+      "Wǒ shàncháng chǔlǐ kèrén de tóusù.",
+      "Saya terampil menangani keluhan tamu."
+    ],
+    "phrase-2": [
+      "我会先听清楚客人的需求。",
+      "Wǒ huì xiān tīng qīngchu kèrén de xūqiú.",
+      "Saya akan memahami kebutuhan tamu terlebih dahulu."
+    ],
+    "phrase-3": [
+      "请问，这个岗位的主要职责是什么？",
+      "Qǐngwèn, zhège gǎngwèi de zhǔyào zhízé shì shénme?",
+      "Permisi, apa tanggung jawab utama posisi ini?"
+    ]
+  },
+  "cards": {
+    "phrase-1": [
+      "phrase-1",
+      "book",
+      "Arti: Saya terampil menangani keluhan tamu."
+    ],
+    "phrase-2": [
+      "phrase-2",
+      "book",
+      "Arti: Saya akan memahami kebutuhan tamu terlebih dahulu."
+    ],
+    "phrase-3": [
+      "phrase-3",
+      "book",
+      "Arti: Permisi, apa tanggung jawab utama posisi ini?"
+    ]
+  },
+  "activities": [
+    {
+      "key": "expressions",
+      "type": "explore",
+      "title": "Ungkapan kunci",
+      "prompt": "Kenali tiga ungkapan",
+      "cards": [
+        "phrase-1",
+        "phrase-2",
+        "phrase-3"
+      ],
+      "detail": "Sebut kelebihan dengan contoh dan tanyakan tentang lingkup peran."
+    },
+    {
+      "key": "practice-1",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Sebutkan bahwa kamu paham cara menangani keluhan tamu.",
+      "options": [
+        "phrase-2",
+        "phrase-3",
+        "phrase-1"
+      ],
+      "answer": 2,
+      "support": "full",
+      "hint": "Cari ungkapan yang artinya: Saya terampil menangani keluhan tamu.",
+      "feedback": "我擅长处理客人的投诉。 · Saya terampil menangani keluhan tamu."
+    },
+    {
+      "key": "practice-2",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Pilih ungkapan untuk pesan ini: Saya akan memahami kebutuhan tamu terlebih dahulu.",
+      "options": [
+        "phrase-2",
+        "phrase-1",
+        "phrase-3"
+      ],
+      "answer": 0,
+      "support": "pinyin",
+      "hint": "Cari ungkapan yang artinya: Saya akan memahami kebutuhan tamu terlebih dahulu.",
+      "feedback": "我会先听清楚客人的需求。 · Saya akan memahami kebutuhan tamu terlebih dahulu."
+    },
+    {
+      "key": "practice-3",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Pilih ungkapan untuk pesan ini: Permisi, apa tanggung jawab utama posisi ini?",
+      "options": [
+        "phrase-3",
+        "phrase-1",
+        "phrase-2"
+      ],
+      "answer": 0,
+      "support": "pinyin",
+      "hint": "Cari ungkapan yang artinya: Permisi, apa tanggung jawab utama posisi ini?",
+      "feedback": "请问，这个岗位的主要职责是什么？ · Permisi, apa tanggung jawab utama posisi ini?"
+    }
+  ]
+}

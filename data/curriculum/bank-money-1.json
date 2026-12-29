@@ -1,0 +1,105 @@
+{
+  "shortTitle": "Rekening dan tukar uang",
+  "objective": "Tanyakan cara buka rekening, kurs dan biaya menggunakan data latihan.",
+  "outcome": "Latihan selesai. Coba gunakan kembali ungkapan ini dalam situasi yang serupa.",
+  "venue": "street",
+  "role": "Pelajar yang berlatih percakapan",
+  "partner": "Petugas bank",
+  "scenario": "Tanyakan cara buka rekening, kurs dan biaya menggunakan data latihan.",
+  "intro": "Rekening dan tukar uang",
+  "guide": "pingping",
+  "coach": "qingqing",
+  "phrases": {
+    "phrase-1": [
+      "我想开一个银行账户。",
+      "Wǒ xiǎng kāi yí ge yínháng zhànghù.",
+      "Saya ingin membuka rekening bank."
+    ],
+    "phrase-2": [
+      "今天的汇率是多少？",
+      "Jīntiān de huìlǜ shì duōshao?",
+      "Berapa kurs hari ini?"
+    ],
+    "phrase-3": [
+      "请问，换钱要手续费吗？",
+      "Qǐngwèn, huàn qián yào shǒuxùfèi ma?",
+      "Permisi, apakah penukaran uang ada biaya?"
+    ]
+  },
+  "cards": {
+    "phrase-1": [
+      "phrase-1",
+      "book",
+      "Arti: Saya ingin membuka rekening bank."
+    ],
+    "phrase-2": [
+      "phrase-2",
+      "book",
+      "Arti: Berapa kurs hari ini?"
+    ],
+    "phrase-3": [
+      "phrase-3",
+      "book",
+      "Arti: Permisi, apakah penukaran uang ada biaya?"
+    ]
+  },
+  "activities": [
+    {
+      "key": "expressions",
+      "type": "explore",
+      "title": "Ungkapan kunci",
+      "prompt": "Kenali tiga ungkapan",
+      "cards": [
+        "phrase-1",
+        "phrase-2",
+        "phrase-3"
+      ],
+      "detail": "Tanyakan cara buka rekening, kurs dan biaya menggunakan data latihan."
+    },
+    {
+      "key": "practice-1",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Katakan kamu ingin membuka rekening.",
+      "options": [
+        "phrase-2",
+        "phrase-1",
+        "phrase-3"
+      ],
+      "answer": 1,
+      "support": "full",
+      "hint": "Cari ungkapan yang artinya: Saya ingin membuka rekening bank.",
+      "feedback": "我想开一个银行账户。 · Saya ingin membuka rekening bank."
+    },
+    {
+      "key": "practice-2",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Pilih ungkapan untuk pesan ini: Berapa kurs hari ini?",
+      "options": [
+        "phrase-3",
+        "phrase-1",
+        "phrase-2"
+      ],
+      "answer": 2,
+      "support": "pinyin",
+      "hint": "Cari ungkapan yang artinya: Berapa kurs hari ini?",
+      "feedback": "今天的汇率是多少？ · Berapa kurs hari ini?"
+    },
+    {
+      "key": "practice-3",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Pilih ungkapan untuk pesan ini: Permisi, apakah penukaran uang ada biaya?",
+      "options": [
+        "phrase-3",
+        "phrase-2",
+        "phrase-1"
+      ],
+      "answer": 0,
+      "support": "pinyin",
+      "hint": "Cari ungkapan yang artinya: Permisi, apakah penukaran uang ada biaya?",
+      "feedback": "请问，换钱要手续费吗？ · Permisi, apakah penukaran uang ada biaya?"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+.dash .welcome-tour {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  background: transparent;
+  overflow: hidden;
+  border-radius: 0;
+}
+.dash .welcome-tour::backdrop { background: transparent; }
+.dash .welcome-tour:not(:has(.welcome-spotlight)) { background: #21173580; }
+.welcome-spotlight {
+  position: fixed;
+  border-radius: 15px;
+  border: 2px solid #e0ceff;
+  box-shadow: 0 0 0 150vmax #211735a6;
+  pointer-events: none;
+}
+.welcome-panel {
+  position: absolute;
+  inset-inline: 0;
+  width: min(420px, calc(100% - 32px));
+  margin-inline: auto;
+  padding: clamp(14px, 4vw, 22px);
+  max-height: min(72dvh, 520px);
+  overflow: auto;
+  border: 1px solid #e6def4;
+  border-radius: 20px;
+  background: #fbf8ff;
+  color: var(--ink);
+}
+.welcome-panel[data-position="center"] { top: 50%; transform: translateY(-50%); max-height: calc(100% - 32px); }
+.welcome-panel[data-position="top"] { top: max(16px, env(safe-area-inset-top)); }
+.welcome-panel[data-position="bottom"] { bottom: max(16px, env(safe-area-inset-bottom)); }
+.welcome-panel h2 { color: var(--accent-text); outline: none; }
+.welcome-panel p { margin-block: 8px; }
+.welcome-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: end; gap: 8px; margin-top: 12px; }
+.welcome-actions button { min-height: 44px; padding: 6px 10px; border-radius: 11px; font-weight: 600; }
+.welcome-actions .tour-text, .tour-count { color: var(--accent-text); }
+.welcome-actions .tour-primary { padding-inline: 14px; color: white; background: var(--accent-primary); }
+.welcome-actions .tour-primary:hover { background: var(--accent-secondary); }
+
+.welcome-panel[data-position="center"] {
+  background: #fff;
+  padding: clamp(16px, 5vw, 24px);
+}
+.welcome-intro-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(52px, 16vw, 68px);
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #ece7f4;
+}
+.dash .welcome-intro-heading h2 {
+  color: var(--ink);
+  font-weight: 600;
+  font-size: clamp(1.25rem, 5vw, 1.65rem);
+}
+.welcome-intro-heading p { margin: 4px 0 0; color: var(--muted); font-size: .92rem; line-height: 1.35; }
+.welcome-intro-heading .pengyou { width: 100%; margin: 0; }
+.welcome-question { min-width: 0; margin: 14px 0 0; padding: 0; border: 0; }
+.welcome-question legend { margin-bottom: 6px; font-weight: 500; }
+.welcome-options { display: flex; flex-wrap: wrap; gap: 6px; }
+.welcome-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 7px 10px;
+  border: 1px solid #ded7eb;
+  border-radius: 10px;
+  color: var(--ink);
+  cursor: pointer;
+  font-size: .91rem;
+}
+.welcome-option input { margin: 0; accent-color: var(--accent-primary); }
+.welcome-option:has(input:checked) {
+  background: var(--accent-surface);
+  border-color: var(--accent-border);
+  color: var(--accent-text);
+}
+.welcome-option:has(input:focus-visible) { outline: 2px solid var(--accent-primary); outline-offset: 2px; }
+.welcome-option input:focus-visible { outline: none; }
+@media (hover: hover) {
+  .welcome-option:hover { border-color: var(--accent-border); }
+}

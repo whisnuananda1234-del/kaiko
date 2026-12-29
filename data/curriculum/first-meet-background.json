@@ -1,0 +1,136 @@
+{
+  "shortTitle": "Tanya asal dan pekerjaan",
+  "objective": "Tanya asal negara dan pekerjaan, lalu perkenalkan diri dengan identitas latihan.",
+  "outcome": "Latihan selesai. Coba ulangi ungkapannya dalam percakapan singkat.",
+  "venue": "courtyard",
+  "role": "Pelajar Mandarin",
+  "partner": "Teman baru",
+  "scenario": "Dua orang baru kenal. Gunakan asal dan pekerjaan fiktif jika kamu ingin berlatih.",
+  "intro": "Tanya asal dan pekerjaan",
+  "guide": "pingping",
+  "coach": "mingming",
+  "phrases": {
+    "country": [
+      "你是哪国人？",
+      "Nǐ shì nǎ guó rén?",
+      "Kamu orang negara mana?"
+    ],
+    "indonesia": [
+      "我是印度尼西亚人。",
+      "Wǒ shì Yìndùníxīyà rén.",
+      "Saya orang Indonesia."
+    ],
+    "job": [
+      "你做什么工作？",
+      "Nǐ zuò shénme gōngzuò?",
+      "Apa pekerjaanmu?"
+    ],
+    "teacher": [
+      "我是老师。",
+      "Wǒ shì lǎoshī.",
+      "Saya guru."
+    ],
+    "hotel": [
+      "我在酒店工作。",
+      "Wǒ zài jiǔdiàn gōngzuò.",
+      "Saya bekerja di hotel."
+    ]
+  },
+  "cards": {
+    "country": [
+      "country",
+      "book",
+      "Arti: Kamu orang negara mana?"
+    ],
+    "indonesia": [
+      "indonesia",
+      "book",
+      "Arti: Saya orang Indonesia."
+    ],
+    "job": [
+      "job",
+      "book",
+      "Arti: Apa pekerjaanmu?"
+    ],
+    "teacher": [
+      "teacher",
+      "book",
+      "Arti: Saya guru."
+    ],
+    "hotel": [
+      "hotel",
+      "book",
+      "Arti: Saya bekerja di hotel."
+    ]
+  },
+  "activities": [
+    {
+      "key": "discover-1",
+      "type": "explore",
+      "title": "Tanya dan sebut asal negara",
+      "prompt": "Tanya dan sebut asal negara",
+      "cards": [
+        "country",
+        "indonesia"
+      ]
+    },
+    {
+      "key": "practice-2",
+      "type": "choice",
+      "title": "Tanyakan asal negara teman baru",
+      "prompt": "Tanyakan asal negara teman baru",
+      "options": [
+        "job",
+        "country",
+        "hotel"
+      ],
+      "answer": 1,
+      "hint": "哪国人 menanyakan asal negara.",
+      "support": "pinyin",
+      "feedback": "你是哪国人？ · Kamu orang negara mana?"
+    },
+    {
+      "key": "discover-3",
+      "type": "explore",
+      "title": "Tanya dan sebut pekerjaan",
+      "prompt": "Tanya dan sebut pekerjaan",
+      "cards": [
+        "job",
+        "teacher",
+        "hotel"
+      ]
+    },
+    {
+      "key": "practice-4",
+      "type": "choice",
+      "title": "Katakan bahwa kamu bekerja di hotel",
+      "prompt": "Katakan bahwa kamu bekerja di hotel",
+      "options": [
+        "hotel",
+        "indonesia",
+        "teacher"
+      ],
+      "answer": 0,
+      "hint": "在酒店工作 berarti bekerja di hotel.",
+      "line": "job",
+      "support": "pinyin",
+      "feedback": "我在酒店工作。 · Saya bekerja di hotel."
+    },
+    {
+      "key": "practice-5",
+      "type": "choice",
+      "title": "Katakan bahwa kamu berasal dari Indonesia",
+      "prompt": "Katakan bahwa kamu berasal dari Indonesia",
+      "options": [
+        "teacher",
+        "hotel",
+        "indonesia"
+      ],
+      "answer": 2,
+      "hint": "印度尼西亚人 berarti orang Indonesia.",
+      "line": "country",
+      "support": "pinyin",
+      "feedback": "我是印度尼西亚人。 · Saya orang Indonesia."
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "shortTitle": "Alergi dan pertanyaan obat",
+  "objective": "Sampaikan alergi fiktif dan minta petugas menjelaskan aturan obat.",
+  "outcome": "Latihan selesai. Coba gunakan kembali ungkapan ini dalam situasi yang serupa.",
+  "venue": "street",
+  "role": "Pelajar yang berlatih percakapan",
+  "partner": "Petugas kesehatan",
+  "scenario": "Latihan menanyakan instruksi kepada petugas. Jawaban tidak memuat dosis atau petunjuk pengobatan. Sampaikan alergi fiktif dan minta petugas menjelaskan aturan obat.",
+  "intro": "Alergi dan pertanyaan obat",
+  "guide": "pingping",
+  "coach": "qingqing",
+  "phrases": {
+    "phrase-1": [
+      "我对青霉素过敏。",
+      "Wǒ duì qīngméisù guòmǐn.",
+      "Saya alergi terhadap penisilin."
+    ],
+    "phrase-2": [
+      "请问，这个药怎么吃？",
+      "Qǐngwèn, zhège yào zěnme chī?",
+      "Permisi, bagaimana cara minum obat ini?"
+    ],
+    "phrase-3": [
+      "这个药是饭前吃还是饭后吃？",
+      "Zhège yào shì fànqián chī háishi fànhòu chī?",
+      "Obat ini diminum sebelum atau sesudah makan?"
+    ]
+  },
+  "cards": {
+    "phrase-1": [
+      "phrase-1",
+      "book",
+      "Arti: Saya alergi terhadap penisilin."
+    ],
+    "phrase-2": [
+      "phrase-2",
+      "book",
+      "Arti: Permisi, bagaimana cara minum obat ini?"
+    ],
+    "phrase-3": [
+      "phrase-3",
+      "book",
+      "Arti: Obat ini diminum sebelum atau sesudah makan?"
+    ]
+  },
+  "activities": [
+    {
+      "key": "expressions",
+      "type": "explore",
+      "title": "Ungkapan kunci",
+      "prompt": "Kenali tiga ungkapan",
+      "cards": [
+        "phrase-1",
+        "phrase-2",
+        "phrase-3"
+      ],
+      "detail": "Latihan menanyakan instruksi kepada petugas. Jawaban tidak memuat dosis atau petunjuk pengobatan."
+    },
+    {
+      "key": "practice-1",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Sampaikan bahwa kamu alergi terhadap penisilin dalam skenario latihan.",
+      "options": [
+        "phrase-2",
+        "phrase-3",
+        "phrase-1"
+      ],
+      "answer": 2,
+      "support": "full",
+      "hint": "Cari ungkapan yang artinya: Saya alergi terhadap penisilin.",
+      "feedback": "我对青霉素过敏。 · Saya alergi terhadap penisilin."
+    },
+    {
+      "key": "practice-2",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Pilih ungkapan untuk pesan ini: Permisi, bagaimana cara minum obat ini?",
+      "options": [
+        "phrase-2",
+        "phrase-1",
+        "phrase-3"
+      ],
+      "answer": 0,
+      "support": "pinyin",
+      "hint": "Cari ungkapan yang artinya: Permisi, bagaimana cara minum obat ini?",
+      "feedback": "请问，这个药怎么吃？ · Permisi, bagaimana cara minum obat ini?"
+    },
+    {
+      "key": "practice-3",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Pilih ungkapan untuk pesan ini: Obat ini diminum sebelum atau sesudah makan?",
+      "options": [
+        "phrase-3",
+        "phrase-1",
+        "phrase-2"
+      ],
+      "answer": 0,
+      "support": "pinyin",
+      "hint": "Cari ungkapan yang artinya: Obat ini diminum sebelum atau sesudah makan?",
+      "feedback": "这个药是饭前吃还是饭后吃？ · Obat ini diminum sebelum atau sesudah makan?"
+    }
+  ]
+}

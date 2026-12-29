@@ -1,0 +1,105 @@
+{
+  "shortTitle": "Transfer dan kendala kartu",
+  "objective": "Sebutkan kebutuhan transfer dan jelaskan kendala kartu atau aplikasi.",
+  "outcome": "Latihan selesai. Coba gunakan kembali ungkapan ini dalam situasi yang serupa.",
+  "venue": "street",
+  "role": "Pelajar yang berlatih percakapan",
+  "partner": "Petugas bank",
+  "scenario": "Sebutkan kebutuhan transfer dan jelaskan kendala kartu atau aplikasi.",
+  "intro": "Transfer dan kendala kartu",
+  "guide": "pingping",
+  "coach": "qingqing",
+  "phrases": {
+    "phrase-1": [
+      "我的银行卡用不了。",
+      "Wǒ de yínhángkǎ yòng bu liǎo.",
+      "Kartu bank saya tidak bisa digunakan."
+    ],
+    "phrase-2": [
+      "我想转一笔钱。",
+      "Wǒ xiǎng zhuǎn yì bǐ qián.",
+      "Saya ingin melakukan transfer."
+    ],
+    "phrase-3": [
+      "我的支付应用打不开。",
+      "Wǒ de zhīfù yìngyòng dǎ bu kāi.",
+      "Aplikasi pembayaran saya tidak bisa dibuka."
+    ]
+  },
+  "cards": {
+    "phrase-1": [
+      "phrase-1",
+      "book",
+      "Arti: Kartu bank saya tidak bisa digunakan."
+    ],
+    "phrase-2": [
+      "phrase-2",
+      "book",
+      "Arti: Saya ingin melakukan transfer."
+    ],
+    "phrase-3": [
+      "phrase-3",
+      "book",
+      "Arti: Aplikasi pembayaran saya tidak bisa dibuka."
+    ]
+  },
+  "activities": [
+    {
+      "key": "expressions",
+      "type": "explore",
+      "title": "Ungkapan kunci",
+      "prompt": "Kenali tiga ungkapan",
+      "cards": [
+        "phrase-1",
+        "phrase-2",
+        "phrase-3"
+      ],
+      "detail": "Sebutkan kebutuhan transfer dan jelaskan kendala kartu atau aplikasi."
+    },
+    {
+      "key": "practice-1",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Katakan bahwa kartu bankmu tidak bisa digunakan.",
+      "options": [
+        "phrase-1",
+        "phrase-3",
+        "phrase-2"
+      ],
+      "answer": 0,
+      "support": "full",
+      "hint": "Cari ungkapan yang artinya: Kartu bank saya tidak bisa digunakan.",
+      "feedback": "我的银行卡用不了。 · Kartu bank saya tidak bisa digunakan."
+    },
+    {
+      "key": "practice-2",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Pilih ungkapan untuk pesan ini: Saya ingin melakukan transfer.",
+      "options": [
+        "phrase-1",
+        "phrase-2",
+        "phrase-3"
+      ],
+      "answer": 1,
+      "support": "pinyin",
+      "hint": "Cari ungkapan yang artinya: Saya ingin melakukan transfer.",
+      "feedback": "我想转一笔钱。 · Saya ingin melakukan transfer."
+    },
+    {
+      "key": "practice-3",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Pilih ungkapan untuk pesan ini: Aplikasi pembayaran saya tidak bisa dibuka.",
+      "options": [
+        "phrase-2",
+        "phrase-3",
+        "phrase-1"
+      ],
+      "answer": 1,
+      "support": "pinyin",
+      "hint": "Cari ungkapan yang artinya: Aplikasi pembayaran saya tidak bisa dibuka.",
+      "feedback": "我的支付应用打不开。 · Aplikasi pembayaran saya tidak bisa dibuka."
+    }
+  ]
+}

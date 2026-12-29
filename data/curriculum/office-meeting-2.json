@@ -1,0 +1,105 @@
+{
+  "shortTitle": "Tutup rapat dan tindak lanjut",
+  "objective": "Ringkas keputusan, sepakati penanggung jawab dan konfirmasi tenggat.",
+  "outcome": "Latihan selesai. Coba gunakan kembali ungkapan ini dalam situasi yang serupa.",
+  "venue": "hotel-desk",
+  "role": "Pelajar yang berlatih percakapan",
+  "partner": "Rekan kerja",
+  "scenario": "Ringkas keputusan, sepakati penanggung jawab dan konfirmasi tenggat.",
+  "intro": "Tutup rapat dan tindak lanjut",
+  "guide": "qingqing",
+  "coach": "mingming",
+  "phrases": {
+    "phrase-1": [
+      "我会在周五之前发会议纪要。",
+      "Wǒ huì zài zhōuwǔ zhīqián fā huìyì jìyào.",
+      "Saya akan kirim catatan rapat sebelum Jumat."
+    ],
+    "phrase-2": [
+      "我们先确认一下谁负责。",
+      "Wǒmen xiān quèrèn yíxià shéi fùzé.",
+      "Mari konfirmasi dulu siapa yang bertanggung jawab."
+    ],
+    "phrase-3": [
+      "我们下周再同步进度。",
+      "Wǒmen xià zhōu zài tóngbù jìndù.",
+      "Kita cek perkembangan bersama lagi minggu depan."
+    ]
+  },
+  "cards": {
+    "phrase-1": [
+      "phrase-1",
+      "book",
+      "Arti: Saya akan kirim catatan rapat sebelum Jumat."
+    ],
+    "phrase-2": [
+      "phrase-2",
+      "book",
+      "Arti: Mari konfirmasi dulu siapa yang bertanggung jawab."
+    ],
+    "phrase-3": [
+      "phrase-3",
+      "book",
+      "Arti: Kita cek perkembangan bersama lagi minggu depan."
+    ]
+  },
+  "activities": [
+    {
+      "key": "expressions",
+      "type": "explore",
+      "title": "Ungkapan kunci",
+      "prompt": "Kenali tiga ungkapan",
+      "cards": [
+        "phrase-1",
+        "phrase-2",
+        "phrase-3"
+      ],
+      "detail": "Ringkas keputusan, sepakati penanggung jawab dan konfirmasi tenggat."
+    },
+    {
+      "key": "practice-1",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Katakan bahwa kamu akan mengirim catatan rapat sebelum Jumat.",
+      "options": [
+        "phrase-3",
+        "phrase-2",
+        "phrase-1"
+      ],
+      "answer": 2,
+      "support": "full",
+      "hint": "Cari ungkapan yang artinya: Saya akan kirim catatan rapat sebelum Jumat.",
+      "feedback": "我会在周五之前发会议纪要。 · Saya akan kirim catatan rapat sebelum Jumat."
+    },
+    {
+      "key": "practice-2",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Pilih ungkapan untuk pesan ini: Mari konfirmasi dulu siapa yang bertanggung jawab.",
+      "options": [
+        "phrase-1",
+        "phrase-3",
+        "phrase-2"
+      ],
+      "answer": 2,
+      "support": "pinyin",
+      "hint": "Cari ungkapan yang artinya: Mari konfirmasi dulu siapa yang bertanggung jawab.",
+      "feedback": "我们先确认一下谁负责。 · Mari konfirmasi dulu siapa yang bertanggung jawab."
+    },
+    {
+      "key": "practice-3",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Pilih ungkapan untuk pesan ini: Kita cek perkembangan bersama lagi minggu depan.",
+      "options": [
+        "phrase-1",
+        "phrase-2",
+        "phrase-3"
+      ],
+      "answer": 2,
+      "support": "pinyin",
+      "hint": "Cari ungkapan yang artinya: Kita cek perkembangan bersama lagi minggu depan.",
+      "feedback": "我们下周再同步进度。 · Kita cek perkembangan bersama lagi minggu depan."
+    }
+  ]
+}

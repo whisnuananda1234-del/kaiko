@@ -1,0 +1,105 @@
+{
+  "shortTitle": "Jawab tujuan dan durasi",
+  "objective": "Jawab pertanyaan imigrasi singkat menggunakan informasi perjalanan fiktif.",
+  "outcome": "Latihan selesai. Coba gunakan kembali ungkapan ini dalam situasi yang serupa.",
+  "venue": "transit",
+  "role": "Pelajar yang berlatih percakapan",
+  "partner": "Petugas imigrasi",
+  "scenario": "Gunakan data perjalanan fiktif. Dalam situasi nyata, jawab berdasarkan informasi yang benar. Jawab pertanyaan imigrasi singkat menggunakan informasi perjalanan fiktif.",
+  "intro": "Jawab tujuan dan durasi",
+  "guide": "pingping",
+  "coach": "qingqing",
+  "phrases": {
+    "phrase-1": [
+      "我是来旅游的。",
+      "Wǒ shì lái lǚyóu de.",
+      "Saya datang untuk berwisata."
+    ],
+    "phrase-2": [
+      "我打算住五天。",
+      "Wǒ dǎsuàn zhù wǔ tiān.",
+      "Saya berencana tinggal lima hari."
+    ],
+    "phrase-3": [
+      "这是我的护照。",
+      "Zhè shì wǒ de hùzhào.",
+      "Ini paspor saya."
+    ]
+  },
+  "cards": {
+    "phrase-1": [
+      "phrase-1",
+      "book",
+      "Arti: Saya datang untuk berwisata."
+    ],
+    "phrase-2": [
+      "phrase-2",
+      "book",
+      "Arti: Saya berencana tinggal lima hari."
+    ],
+    "phrase-3": [
+      "phrase-3",
+      "book",
+      "Arti: Ini paspor saya."
+    ]
+  },
+  "activities": [
+    {
+      "key": "expressions",
+      "type": "explore",
+      "title": "Ungkapan kunci",
+      "prompt": "Kenali tiga ungkapan",
+      "cards": [
+        "phrase-1",
+        "phrase-2",
+        "phrase-3"
+      ],
+      "detail": "Gunakan data perjalanan fiktif. Dalam situasi nyata, jawab berdasarkan informasi yang benar."
+    },
+    {
+      "key": "practice-1",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Katakan bahwa tujuan kunjunganmu wisata.",
+      "options": [
+        "phrase-2",
+        "phrase-1",
+        "phrase-3"
+      ],
+      "answer": 1,
+      "support": "full",
+      "hint": "Cari ungkapan yang artinya: Saya datang untuk berwisata.",
+      "feedback": "我是来旅游的。 · Saya datang untuk berwisata."
+    },
+    {
+      "key": "practice-2",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Pilih ungkapan untuk pesan ini: Saya berencana tinggal lima hari.",
+      "options": [
+        "phrase-3",
+        "phrase-1",
+        "phrase-2"
+      ],
+      "answer": 2,
+      "support": "pinyin",
+      "hint": "Cari ungkapan yang artinya: Saya berencana tinggal lima hari.",
+      "feedback": "我打算住五天。 · Saya berencana tinggal lima hari."
+    },
+    {
+      "key": "practice-3",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Pilih ungkapan untuk pesan ini: Ini paspor saya.",
+      "options": [
+        "phrase-3",
+        "phrase-2",
+        "phrase-1"
+      ],
+      "answer": 0,
+      "support": "pinyin",
+      "hint": "Cari ungkapan yang artinya: Ini paspor saya.",
+      "feedback": "这是我的护照。 · Ini paspor saya."
+    }
+  ]
+}

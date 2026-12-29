@@ -1,0 +1,105 @@
+{
+  "shortTitle": "Kesukaan sehari-hari",
+  "objective": "Sebutkan hobi dan tanyakan hobi teman.",
+  "outcome": "Latihan selesai. Coba gunakan kembali ungkapan ini dalam situasi yang serupa.",
+  "venue": "park",
+  "role": "Pelajar yang berlatih percakapan",
+  "partner": "Teman baru",
+  "scenario": "Sebutkan hobi dan tanyakan hobi teman.",
+  "intro": "Kesukaan sehari-hari",
+  "guide": "mingming",
+  "coach": "pingping",
+  "phrases": {
+    "phrase-1": [
+      "你喜欢做什么？",
+      "Nǐ xǐhuan zuò shénme?",
+      "Kamu suka melakukan apa?"
+    ],
+    "phrase-2": [
+      "我喜欢打游戏。",
+      "Wǒ xǐhuan dǎ yóuxì.",
+      "Aku suka main gim."
+    ],
+    "phrase-3": [
+      "我喜欢旅行，也喜欢运动。",
+      "Wǒ xǐhuan lǚxíng, yě xǐhuan yùndòng.",
+      "Aku suka jalan-jalan dan juga olahraga."
+    ]
+  },
+  "cards": {
+    "phrase-1": [
+      "phrase-1",
+      "book",
+      "Arti: Kamu suka melakukan apa?"
+    ],
+    "phrase-2": [
+      "phrase-2",
+      "book",
+      "Arti: Aku suka main gim."
+    ],
+    "phrase-3": [
+      "phrase-3",
+      "book",
+      "Arti: Aku suka jalan-jalan dan juga olahraga."
+    ]
+  },
+  "activities": [
+    {
+      "key": "expressions",
+      "type": "explore",
+      "title": "Ungkapan kunci",
+      "prompt": "Kenali tiga ungkapan",
+      "cards": [
+        "phrase-1",
+        "phrase-2",
+        "phrase-3"
+      ],
+      "detail": "Sebutkan hobi dan tanyakan hobi teman."
+    },
+    {
+      "key": "practice-1",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Tanyakan apa yang temanmu sukai.",
+      "options": [
+        "phrase-2",
+        "phrase-1",
+        "phrase-3"
+      ],
+      "answer": 1,
+      "support": "full",
+      "hint": "Cari ungkapan yang artinya: Kamu suka melakukan apa?",
+      "feedback": "你喜欢做什么？ · Kamu suka melakukan apa?"
+    },
+    {
+      "key": "practice-2",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Pilih ungkapan untuk pesan ini: Aku suka main gim.",
+      "options": [
+        "phrase-3",
+        "phrase-1",
+        "phrase-2"
+      ],
+      "answer": 2,
+      "support": "pinyin",
+      "hint": "Cari ungkapan yang artinya: Aku suka main gim.",
+      "feedback": "我喜欢打游戏。 · Aku suka main gim."
+    },
+    {
+      "key": "practice-3",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Pilih ungkapan untuk pesan ini: Aku suka jalan-jalan dan juga olahraga.",
+      "options": [
+        "phrase-3",
+        "phrase-2",
+        "phrase-1"
+      ],
+      "answer": 0,
+      "support": "pinyin",
+      "hint": "Cari ungkapan yang artinya: Aku suka jalan-jalan dan juga olahraga.",
+      "feedback": "我喜欢旅行，也喜欢运动。 · Aku suka jalan-jalan dan juga olahraga."
+    }
+  ]
+}

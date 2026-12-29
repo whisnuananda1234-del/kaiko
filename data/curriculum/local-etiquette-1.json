@@ -1,0 +1,105 @@
+{
+  "shortTitle": "Memberi hadiah",
+  "objective": "Tawarkan hadiah dan tanyakan dulu apakah ada hadiah yang kurang cocok.",
+  "outcome": "Latihan selesai. Coba gunakan kembali ungkapan ini dalam situasi yang serupa.",
+  "venue": "courtyard",
+  "role": "Pelajar yang berlatih percakapan",
+  "partner": "Tuan rumah",
+  "scenario": "Preferensi hadiah bisa berbeda menurut keluarga dan daerah. Dalam latihan ini, tanyakan dulu hadiah yang cocok. Tawarkan hadiah dan tanyakan dulu apakah ada hadiah yang kurang cocok.",
+  "intro": "Memberi hadiah",
+  "guide": "mingming",
+  "coach": "qingqing",
+  "phrases": {
+    "phrase-1": [
+      "这是给您的小礼物。",
+      "Zhè shì gěi nín de xiǎo lǐwù.",
+      "Ini hadiah kecil untuk Anda."
+    ],
+    "phrase-2": [
+      "有什么礼物不太合适吗？",
+      "Yǒu shénme lǐwù bú tài héshì ma?",
+      "Ada hadiah yang kurang cocok?"
+    ],
+    "phrase-3": [
+      "谢谢您的心意。",
+      "Xièxie nín de xīnyì.",
+      "Terima kasih atas perhatian Anda."
+    ]
+  },
+  "cards": {
+    "phrase-1": [
+      "phrase-1",
+      "book",
+      "Arti: Ini hadiah kecil untuk Anda."
+    ],
+    "phrase-2": [
+      "phrase-2",
+      "book",
+      "Arti: Ada hadiah yang kurang cocok?"
+    ],
+    "phrase-3": [
+      "phrase-3",
+      "book",
+      "Arti: Terima kasih atas perhatian Anda."
+    ]
+  },
+  "activities": [
+    {
+      "key": "expressions",
+      "type": "explore",
+      "title": "Ungkapan kunci",
+      "prompt": "Kenali tiga ungkapan",
+      "cards": [
+        "phrase-1",
+        "phrase-2",
+        "phrase-3"
+      ],
+      "detail": "Preferensi hadiah bisa berbeda menurut keluarga dan daerah. Dalam latihan ini, tanyakan dulu hadiah yang cocok."
+    },
+    {
+      "key": "practice-1",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Kamu membawa oleh-oleh kecil. Tawarkan dengan sopan.",
+      "options": [
+        "phrase-2",
+        "phrase-3",
+        "phrase-1"
+      ],
+      "answer": 2,
+      "support": "full",
+      "hint": "Cari ungkapan yang artinya: Ini hadiah kecil untuk Anda.",
+      "feedback": "这是给您的小礼物。 · Ini hadiah kecil untuk Anda."
+    },
+    {
+      "key": "practice-2",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Pilih ungkapan untuk pesan ini: Ada hadiah yang kurang cocok?",
+      "options": [
+        "phrase-2",
+        "phrase-1",
+        "phrase-3"
+      ],
+      "answer": 0,
+      "support": "pinyin",
+      "hint": "Cari ungkapan yang artinya: Ada hadiah yang kurang cocok?",
+      "feedback": "有什么礼物不太合适吗？ · Ada hadiah yang kurang cocok?"
+    },
+    {
+      "key": "practice-3",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Pilih ungkapan untuk pesan ini: Terima kasih atas perhatian Anda.",
+      "options": [
+        "phrase-3",
+        "phrase-1",
+        "phrase-2"
+      ],
+      "answer": 0,
+      "support": "pinyin",
+      "hint": "Cari ungkapan yang artinya: Terima kasih atas perhatian Anda.",
+      "feedback": "谢谢您的心意。 · Terima kasih atas perhatian Anda."
+    }
+  ]
+}

@@ -70,8 +70,10 @@ export function Profile({
   signedIn,
   streakCount,
   close,
+  onTour,
 }: {
   close: () => void;
+  onTour: () => void;
   xp: number;
   completed: number;
   total: number;
@@ -113,6 +115,10 @@ export function Profile({
         {streak ? "Choose a practice" : "View journey"}
         <ChevronRight size={18} />
       </a>
+      {!streak && <>
+        <div><Link className="text-link" href="/account/progress">Progres Belajar</Link></div>
+        <div><button className="text-link" onClick={onTour} type="button">Ulangi panduan</button></div>
+      </>}
       {signedIn && <div><Link className="text-link" href="/account">Manage account</Link></div>}
       <Link className="text-link" href="/characters">
         Meet the Pengyou

@@ -1,0 +1,148 @@
+{
+  "shortTitle": "Kenali menu sarapan",
+  "objective": "Kenali empat menu dan pesan satu porsi dengan ungkapan sederhana.",
+  "outcome": "Kamu sudah bisa mengenali menu dan memesan satu item sarapan.",
+  "venue": "cafe-counter",
+  "role": "Pelanggan kedai sarapan",
+  "partner": "Penjual sarapan",
+  "scenario": "Kamu melihat menu latihan lalu memesan satu item di kedai.",
+  "intro": "Kenali menu sarapan",
+  "guide": "qingqing",
+  "coach": "mingming",
+  "phrases": {
+    "bao": [
+      "包子",
+      "bāozi",
+      "bakpao"
+    ],
+    "doujiang": [
+      "豆浆",
+      "dòujiāng",
+      "susu kedelai"
+    ],
+    "zhou": [
+      "粥",
+      "zhōu",
+      "bubur"
+    ],
+    "youtiao": [
+      "油条",
+      "yóutiáo",
+      "cakwe"
+    ],
+    "orderBao": [
+      "我要一个包子。",
+      "Wǒ yào yí ge bāozi.",
+      "Saya mau satu bakpao."
+    ],
+    "orderSoy": [
+      "我要一杯豆浆。",
+      "Wǒ yào yì bēi dòujiāng.",
+      "Saya mau satu gelas susu kedelai."
+    ],
+    "orderPorridge": [
+      "我要一碗粥。",
+      "Wǒ yào yì wǎn zhōu.",
+      "Saya mau satu mangkuk bubur."
+    ],
+    "askOrder": [
+      "您要点什么？",
+      "Nín yào diǎn shénme?",
+      "Anda mau pesan apa?"
+    ]
+  },
+  "cards": {
+    "bao": [
+      "bao",
+      "menu",
+      "包子 adalah bakpao. Bentuk pesanan latihan: 一个包子."
+    ],
+    "doujiang": [
+      "doujiang",
+      "menu",
+      "豆浆 berarti susu kedelai. Untuk satu gelas, gunakan 一杯豆浆."
+    ],
+    "zhou": [
+      "zhou",
+      "menu",
+      "粥 berarti bubur. Untuk satu mangkuk, gunakan 一碗粥."
+    ],
+    "youtiao": [
+      "youtiao",
+      "menu",
+      "油条 berarti cakwe."
+    ]
+  },
+  "activities": [
+    {
+      "key": "breakfast-food",
+      "type": "explore",
+      "title": "Baca menu sarapan",
+      "prompt": "Baca menu sarapan",
+      "cards": [
+        "bao",
+        "doujiang",
+        "zhou",
+        "youtiao"
+      ]
+    },
+    {
+      "key": "breakfast-porridge",
+      "type": "choice",
+      "title": "Mana yang berarti bubur?",
+      "prompt": "Mana yang berarti bubur?",
+      "options": [
+        "bao",
+        "zhou",
+        "youtiao"
+      ],
+      "answer": 1,
+      "hint": "Cari 粥, dibaca zhōu.",
+      "feedback": "粥 berarti bubur."
+    },
+    {
+      "key": "breakfast-soy",
+      "type": "choice",
+      "title": "Mana yang berarti susu kedelai?",
+      "prompt": "Mana yang berarti susu kedelai?",
+      "options": [
+        "bao",
+        "youtiao",
+        "doujiang"
+      ],
+      "answer": 2,
+      "hint": "Cari pasangan huruf 豆 dan 浆.",
+      "feedback": "豆浆 berarti susu kedelai."
+    },
+    {
+      "key": "breakfast-order-bao",
+      "type": "choice",
+      "title": "Pesan satu bakpao",
+      "prompt": "Pesan satu bakpao",
+      "options": [
+        "orderBao",
+        "orderPorridge",
+        "orderSoy"
+      ],
+      "answer": 0,
+      "hint": "Untuk bakpao, cari 一个包子.",
+      "feedback": "我要一个包子 berarti saya mau satu bakpao.",
+      "line": "askOrder"
+    },
+    {
+      "key": "breakfast-order-soy",
+      "type": "choice",
+      "title": "Sekarang pesan satu gelas susu kedelai",
+      "prompt": "Sekarang pesan satu gelas susu kedelai",
+      "options": [
+        "orderPorridge",
+        "orderSoy",
+        "orderBao"
+      ],
+      "answer": 1,
+      "hint": "杯 dipakai untuk satu gelas minuman.",
+      "feedback": "我要一杯豆浆 berarti saya mau satu gelas susu kedelai.",
+      "line": "askOrder"
+    }
+  ]
+}

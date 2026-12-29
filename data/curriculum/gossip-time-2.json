@@ -1,0 +1,105 @@
+{
+  "shortTitle": "Ceritakan kejadian fiktif",
+  "objective": "Bedakan apa yang dilihat, didengar dan belum diketahui.",
+  "outcome": "Latihan selesai. Coba gunakan kembali ungkapan ini dalam situasi yang serupa.",
+  "venue": "park",
+  "role": "Pelajar yang berlatih percakapan",
+  "partner": "Teman ngobrol",
+  "scenario": "Bedakan apa yang dilihat, didengar dan belum diketahui.",
+  "intro": "Ceritakan kejadian fiktif",
+  "guide": "qingqing",
+  "coach": "mingming",
+  "phrases": {
+    "phrase-1": [
+      "我听说了，不过还不确定。",
+      "Wǒ tīngshuō le, búguò hái bù quèdìng.",
+      "Aku dengar, tapi belum yakin."
+    ],
+    "phrase-2": [
+      "这件事是我亲眼看到的。",
+      "Zhè jiàn shì shì wǒ qīnyǎn kàndào de.",
+      "Kejadian ini aku lihat sendiri."
+    ],
+    "phrase-3": [
+      "我们先别转发吧。",
+      "Wǒmen xiān bié zhuǎnfā ba.",
+      "Sebaiknya jangan kita teruskan dulu."
+    ]
+  },
+  "cards": {
+    "phrase-1": [
+      "phrase-1",
+      "book",
+      "Arti: Aku dengar, tapi belum yakin."
+    ],
+    "phrase-2": [
+      "phrase-2",
+      "book",
+      "Arti: Kejadian ini aku lihat sendiri."
+    ],
+    "phrase-3": [
+      "phrase-3",
+      "book",
+      "Arti: Sebaiknya jangan kita teruskan dulu."
+    ]
+  },
+  "activities": [
+    {
+      "key": "expressions",
+      "type": "explore",
+      "title": "Ungkapan kunci",
+      "prompt": "Kenali tiga ungkapan",
+      "cards": [
+        "phrase-1",
+        "phrase-2",
+        "phrase-3"
+      ],
+      "detail": "Bedakan apa yang dilihat, didengar dan belum diketahui."
+    },
+    {
+      "key": "practice-1",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Katakan bahwa kamu mendengar kabar itu, tetapi belum yakin.",
+      "options": [
+        "phrase-1",
+        "phrase-3",
+        "phrase-2"
+      ],
+      "answer": 0,
+      "support": "full",
+      "hint": "Cari ungkapan yang artinya: Aku dengar, tapi belum yakin.",
+      "feedback": "我听说了，不过还不确定。 · Aku dengar, tapi belum yakin."
+    },
+    {
+      "key": "practice-2",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Pilih ungkapan untuk pesan ini: Kejadian ini aku lihat sendiri.",
+      "options": [
+        "phrase-1",
+        "phrase-2",
+        "phrase-3"
+      ],
+      "answer": 1,
+      "support": "pinyin",
+      "hint": "Cari ungkapan yang artinya: Kejadian ini aku lihat sendiri.",
+      "feedback": "这件事是我亲眼看到的。 · Kejadian ini aku lihat sendiri."
+    },
+    {
+      "key": "practice-3",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Pilih ungkapan untuk pesan ini: Sebaiknya jangan kita teruskan dulu.",
+      "options": [
+        "phrase-2",
+        "phrase-3",
+        "phrase-1"
+      ],
+      "answer": 1,
+      "support": "pinyin",
+      "hint": "Cari ungkapan yang artinya: Sebaiknya jangan kita teruskan dulu.",
+      "feedback": "我们先别转发吧。 · Sebaiknya jangan kita teruskan dulu."
+    }
+  ]
+}

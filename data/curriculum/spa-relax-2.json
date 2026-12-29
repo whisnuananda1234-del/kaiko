@@ -1,0 +1,105 @@
+{
+  "shortTitle": "Sampaikan kenyamanan",
+  "objective": "Minta tekanan lebih lembut atau lebih kuat serta minta berhenti jika tidak nyaman.",
+  "outcome": "Latihan selesai. Coba gunakan kembali ungkapan ini dalam situasi yang serupa.",
+  "venue": "hotel-desk",
+  "role": "Pelajar yang berlatih percakapan",
+  "partner": "Terapis",
+  "scenario": "Minta tekanan lebih lembut atau lebih kuat serta minta berhenti jika tidak nyaman.",
+  "intro": "Sampaikan kenyamanan",
+  "guide": "mingming",
+  "coach": "qingqing",
+  "phrases": {
+    "phrase-1": [
+      "可以轻一点吗？",
+      "Kěyǐ qīng yìdiǎn ma?",
+      "Bisa lebih lembut sedikit?"
+    ],
+    "phrase-2": [
+      "请稍微用力一点。",
+      "Qǐng shāowēi yònglì yìdiǎn.",
+      "Tolong sedikit lebih kuat."
+    ],
+    "phrase-3": [
+      "我有点不舒服，可以先停一下吗？",
+      "Wǒ yǒudiǎn bù shūfu, kěyǐ xiān tíng yíxià ma?",
+      "Saya agak tidak nyaman, boleh berhenti dulu?"
+    ]
+  },
+  "cards": {
+    "phrase-1": [
+      "phrase-1",
+      "book",
+      "Arti: Bisa lebih lembut sedikit?"
+    ],
+    "phrase-2": [
+      "phrase-2",
+      "book",
+      "Arti: Tolong sedikit lebih kuat."
+    ],
+    "phrase-3": [
+      "phrase-3",
+      "book",
+      "Arti: Saya agak tidak nyaman, boleh berhenti dulu?"
+    ]
+  },
+  "activities": [
+    {
+      "key": "expressions",
+      "type": "explore",
+      "title": "Ungkapan kunci",
+      "prompt": "Kenali tiga ungkapan",
+      "cards": [
+        "phrase-1",
+        "phrase-2",
+        "phrase-3"
+      ],
+      "detail": "Minta tekanan lebih lembut atau lebih kuat serta minta berhenti jika tidak nyaman."
+    },
+    {
+      "key": "practice-1",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Minta pijat yang lebih lembut.",
+      "options": [
+        "phrase-2",
+        "phrase-3",
+        "phrase-1"
+      ],
+      "answer": 2,
+      "support": "full",
+      "hint": "Cari ungkapan yang artinya: Bisa lebih lembut sedikit?",
+      "feedback": "可以轻一点吗？ · Bisa lebih lembut sedikit?"
+    },
+    {
+      "key": "practice-2",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Pilih ungkapan untuk pesan ini: Tolong sedikit lebih kuat.",
+      "options": [
+        "phrase-2",
+        "phrase-1",
+        "phrase-3"
+      ],
+      "answer": 0,
+      "support": "pinyin",
+      "hint": "Cari ungkapan yang artinya: Tolong sedikit lebih kuat.",
+      "feedback": "请稍微用力一点。 · Tolong sedikit lebih kuat."
+    },
+    {
+      "key": "practice-3",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Pilih ungkapan untuk pesan ini: Saya agak tidak nyaman, boleh berhenti dulu?",
+      "options": [
+        "phrase-3",
+        "phrase-1",
+        "phrase-2"
+      ],
+      "answer": 0,
+      "support": "pinyin",
+      "hint": "Cari ungkapan yang artinya: Saya agak tidak nyaman, boleh berhenti dulu?",
+      "feedback": "我有点不舒服，可以先停一下吗？ · Saya agak tidak nyaman, boleh berhenti dulu?"
+    }
+  ]
+}

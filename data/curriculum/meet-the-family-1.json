@@ -1,0 +1,105 @@
+{
+  "shortTitle": "Panggilan keluarga",
+  "objective": "Bedakan kakak laki-laki dan kakek dari pihak ayah atau ibu.",
+  "outcome": "Latihan selesai. Coba gunakan kembali ungkapan ini dalam situasi yang serupa.",
+  "venue": "courtyard",
+  "role": "Pelajar yang berlatih percakapan",
+  "partner": "Keluarga pasangan",
+  "scenario": "Panggilan keluarga bisa berbeda menurut daerah. Kartu ini memakai contoh yang umum dalam Mandarin standar. Bedakan kakak laki-laki dan kakek dari pihak ayah atau ibu.",
+  "intro": "Panggilan keluarga",
+  "guide": "mingming",
+  "coach": "pingping",
+  "phrases": {
+    "phrase-1": [
+      "这是我外公。",
+      "Zhè shì wǒ wàigōng.",
+      "Ini kakek saya dari pihak ibu."
+    ],
+    "phrase-2": [
+      "这是我爷爷。",
+      "Zhè shì wǒ yéye.",
+      "Ini kakek saya dari pihak ayah."
+    ],
+    "phrase-3": [
+      "这是我哥哥。",
+      "Zhè shì wǒ gēge.",
+      "Ini kakak laki-laki saya."
+    ]
+  },
+  "cards": {
+    "phrase-1": [
+      "phrase-1",
+      "book",
+      "Arti: Ini kakek saya dari pihak ibu."
+    ],
+    "phrase-2": [
+      "phrase-2",
+      "book",
+      "Arti: Ini kakek saya dari pihak ayah."
+    ],
+    "phrase-3": [
+      "phrase-3",
+      "book",
+      "Arti: Ini kakak laki-laki saya."
+    ]
+  },
+  "activities": [
+    {
+      "key": "expressions",
+      "type": "explore",
+      "title": "Ungkapan kunci",
+      "prompt": "Kenali tiga ungkapan",
+      "cards": [
+        "phrase-1",
+        "phrase-2",
+        "phrase-3"
+      ],
+      "detail": "Panggilan keluarga bisa berbeda menurut daerah. Kartu ini memakai contoh yang umum dalam Mandarin standar."
+    },
+    {
+      "key": "practice-1",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Sebutkan kakek dari pihak ibu.",
+      "options": [
+        "phrase-1",
+        "phrase-3",
+        "phrase-2"
+      ],
+      "answer": 0,
+      "support": "full",
+      "hint": "Cari ungkapan yang artinya: Ini kakek saya dari pihak ibu.",
+      "feedback": "这是我外公。 · Ini kakek saya dari pihak ibu."
+    },
+    {
+      "key": "practice-2",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Pilih ungkapan untuk pesan ini: Ini kakek saya dari pihak ayah.",
+      "options": [
+        "phrase-1",
+        "phrase-2",
+        "phrase-3"
+      ],
+      "answer": 1,
+      "support": "pinyin",
+      "hint": "Cari ungkapan yang artinya: Ini kakek saya dari pihak ayah.",
+      "feedback": "这是我爷爷。 · Ini kakek saya dari pihak ayah."
+    },
+    {
+      "key": "practice-3",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Pilih ungkapan untuk pesan ini: Ini kakak laki-laki saya.",
+      "options": [
+        "phrase-2",
+        "phrase-3",
+        "phrase-1"
+      ],
+      "answer": 1,
+      "support": "pinyin",
+      "hint": "Cari ungkapan yang artinya: Ini kakak laki-laki saya.",
+      "feedback": "这是我哥哥。 · Ini kakak laki-laki saya."
+    }
+  ]
+}

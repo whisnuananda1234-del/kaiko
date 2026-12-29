@@ -1,0 +1,282 @@
+{
+  "shortTitle": "Angka 1–100",
+  "objective": "Baca angka 1–100 dengan menggabungkan satuan, puluhan, dan seratus.",
+  "outcome": "Kamu sudah bisa membentuk angka sampai seratus.",
+  "venue": "courtyard",
+  "role": "Pelajar Mandarin",
+  "partner": "Teman belajar",
+  "scenario": "Baca nomor kartu latihan dan temukan pola penyusunnya.",
+  "intro": "Angka 1–100",
+  "guide": "qingqing",
+  "coach": "mingming",
+  "phrases": {
+    "one": [
+      "一",
+      "yī",
+      "satu"
+    ],
+    "two": [
+      "二",
+      "èr",
+      "dua"
+    ],
+    "three": [
+      "三",
+      "sān",
+      "tiga"
+    ],
+    "four": [
+      "四",
+      "sì",
+      "empat"
+    ],
+    "five": [
+      "五",
+      "wǔ",
+      "lima"
+    ],
+    "six": [
+      "六",
+      "liù",
+      "enam"
+    ],
+    "seven": [
+      "七",
+      "qī",
+      "tujuh"
+    ],
+    "eight": [
+      "八",
+      "bā",
+      "delapan"
+    ],
+    "nine": [
+      "九",
+      "jiǔ",
+      "sembilan"
+    ],
+    "ten": [
+      "十",
+      "shí",
+      "sepuluh"
+    ],
+    "eleven": [
+      "十一",
+      "shí yī",
+      "sebelas"
+    ],
+    "nineteen": [
+      "十九",
+      "shí jiǔ",
+      "sembilan belas"
+    ],
+    "twenty": [
+      "二十",
+      "èr shí",
+      "dua puluh"
+    ],
+    "twentyFour": [
+      "二十四",
+      "èr shí sì",
+      "dua puluh empat"
+    ],
+    "fortyTwo": [
+      "四十二",
+      "sì shí èr",
+      "empat puluh dua"
+    ],
+    "sixtySeven": [
+      "六十七",
+      "liù shí qī",
+      "enam puluh tujuh"
+    ],
+    "ninetyNine": [
+      "九十九",
+      "jiǔ shí jiǔ",
+      "sembilan puluh sembilan"
+    ],
+    "hundred": [
+      "一百",
+      "yì bǎi",
+      "seratus"
+    ]
+  },
+  "cards": {
+    "one": [
+      "one",
+      "book",
+      "一 adalah 1."
+    ],
+    "two": [
+      "two",
+      "book",
+      "二 adalah 2."
+    ],
+    "three": [
+      "three",
+      "book",
+      "三 adalah 3."
+    ],
+    "four": [
+      "four",
+      "book",
+      "四 adalah 4."
+    ],
+    "five": [
+      "five",
+      "book",
+      "五 adalah 5."
+    ],
+    "six": [
+      "six",
+      "book",
+      "六 adalah 6."
+    ],
+    "seven": [
+      "seven",
+      "book",
+      "七 adalah 7."
+    ],
+    "eight": [
+      "eight",
+      "book",
+      "八 adalah 8."
+    ],
+    "nine": [
+      "nine",
+      "book",
+      "九 adalah 9."
+    ],
+    "ten": [
+      "ten",
+      "book",
+      "十 adalah 10."
+    ],
+    "eleven": [
+      "eleven",
+      "book",
+      "Untuk 11–19, mulai dengan 十, lalu tambahkan satuan."
+    ],
+    "nineteen": [
+      "nineteen",
+      "book",
+      "19 adalah 十 + 九."
+    ],
+    "twenty": [
+      "twenty",
+      "book",
+      "20 adalah 二 + 十. Untuk kelipatan 10, letakkan jumlah puluhan sebelum 十."
+    ],
+    "twentyFour": [
+      "twentyFour",
+      "book",
+      "24 adalah 二 + 十 + 四. Setelah puluhan, tambahkan satuan."
+    ],
+    "ninetyNine": [
+      "ninetyNine",
+      "book",
+      "99 adalah 九 + 十 + 九."
+    ],
+    "hundred": [
+      "hundred",
+      "book",
+      "100 dibaca 一百. Di depan 百, 一 diucapkan yì."
+    ]
+  },
+  "activities": [
+    {
+      "key": "numbers-one-five",
+      "type": "explore",
+      "title": "Kenali angka 1–5",
+      "prompt": "Kenali angka 1–5",
+      "cards": [
+        "one",
+        "two",
+        "three",
+        "four",
+        "five"
+      ],
+      "detail": "Buka setiap kartu dan cari hubungan antara angka, Hanzi, dan pinyin."
+    },
+    {
+      "key": "numbers-six-nine",
+      "type": "explore",
+      "title": "Kenali angka 6–9",
+      "prompt": "Kenali angka 6–9",
+      "cards": [
+        "six",
+        "seven",
+        "eight",
+        "nine"
+      ],
+      "detail": "Setelah mengenal satuan, kamu bisa menyusun bilangan lain."
+    },
+    {
+      "key": "numbers-teens",
+      "type": "explore",
+      "title": "Bentuk angka 10–19",
+      "prompt": "Bentuk angka 10–19",
+      "cards": [
+        "ten",
+        "eleven",
+        "nineteen"
+      ],
+      "detail": "Mulai dengan 十, lalu tambahkan satuan jika ada."
+    },
+    {
+      "key": "numbers-nineteen",
+      "type": "choice",
+      "title": "Pilih angka 19",
+      "prompt": "Pilih angka 19",
+      "options": [
+        "ten",
+        "nineteen",
+        "ninetyNine"
+      ],
+      "answer": 1,
+      "hint": "Untuk belasan, mulai dengan 十.",
+      "feedback": "19 dibaca shí jiǔ."
+    },
+    {
+      "key": "numbers-tens",
+      "type": "explore",
+      "title": "Bentuk puluhan sampai 100",
+      "prompt": "Bentuk puluhan sampai 100",
+      "cards": [
+        "twenty",
+        "twentyFour",
+        "ninetyNine",
+        "hundred"
+      ],
+      "detail": "Untuk 20–99, baca jumlah puluhan + 十 + satuan. Abaikan satuan jika nilainya nol."
+    },
+    {
+      "key": "numbers-sixty-seven",
+      "type": "choice",
+      "title": "Pilih angka 67",
+      "prompt": "Pilih angka 67",
+      "options": [
+        "fortyTwo",
+        "sixtySeven",
+        "twentyFour"
+      ],
+      "answer": 1,
+      "hint": "Cari 六 untuk enam puluhan dan 七 untuk satuannya.",
+      "feedback": "六十七 berarti enam puluh tujuh."
+    },
+    {
+      "key": "numbers-hundred",
+      "type": "choice",
+      "title": "Pilih angka 100",
+      "prompt": "Pilih angka 100",
+      "options": [
+        "ten",
+        "ninetyNine",
+        "hundred"
+      ],
+      "answer": 2,
+      "hint": "Cari 百, penanda ratusan.",
+      "feedback": "一百 berarti seratus."
+    }
+  ]
+}

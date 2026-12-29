@@ -1,0 +1,105 @@
+{
+  "shortTitle": "Sampaikan ide dan tanggapan",
+  "objective": "Ajukan pendapat, beri alasan dan tanggapi dengan bahasa diplomatis.",
+  "outcome": "Latihan selesai. Coba gunakan kembali ungkapan ini dalam situasi yang serupa.",
+  "venue": "hotel-desk",
+  "role": "Pelajar yang berlatih percakapan",
+  "partner": "Rekan kerja",
+  "scenario": "Ajukan pendapat, beri alasan dan tanggapi dengan bahasa diplomatis.",
+  "intro": "Sampaikan ide dan tanggapan",
+  "guide": "qingqing",
+  "coach": "mingming",
+  "phrases": {
+    "phrase-1": [
+      "我建议先做一个小规模的试点。",
+      "Wǒ jiànyì xiān zuò yí ge xiǎo guīmó de shìdiǎn.",
+      "Saya usul mulai dengan uji coba skala kecil."
+    ],
+    "phrase-2": [
+      "这个方向我同意，但时间需要再确认。",
+      "Zhège fāngxiàng wǒ tóngyì, dàn shíjiān xūyào zài quèrèn.",
+      "Saya setuju dengan arahnya, tetapi waktunya perlu dikonfirmasi lagi."
+    ],
+    "phrase-3": [
+      "因为预算有限，我们可以分两步做。",
+      "Yīnwèi yùsuàn yǒuxiàn, wǒmen kěyǐ fēn liǎng bù zuò.",
+      "Karena anggarannya terbatas, kita bisa kerjakan dalam dua langkah."
+    ]
+  },
+  "cards": {
+    "phrase-1": [
+      "phrase-1",
+      "book",
+      "Arti: Saya usul mulai dengan uji coba skala kecil."
+    ],
+    "phrase-2": [
+      "phrase-2",
+      "book",
+      "Arti: Saya setuju dengan arahnya, tetapi waktunya perlu dikonfirmasi lagi."
+    ],
+    "phrase-3": [
+      "phrase-3",
+      "book",
+      "Arti: Karena anggarannya terbatas, kita bisa kerjakan dalam dua langkah."
+    ]
+  },
+  "activities": [
+    {
+      "key": "expressions",
+      "type": "explore",
+      "title": "Ungkapan kunci",
+      "prompt": "Kenali tiga ungkapan",
+      "cards": [
+        "phrase-1",
+        "phrase-2",
+        "phrase-3"
+      ],
+      "detail": "Ajukan pendapat, beri alasan dan tanggapi dengan bahasa diplomatis."
+    },
+    {
+      "key": "practice-1",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Usulkan untuk mulai dari uji coba skala kecil.",
+      "options": [
+        "phrase-1",
+        "phrase-3",
+        "phrase-2"
+      ],
+      "answer": 0,
+      "support": "full",
+      "hint": "Cari ungkapan yang artinya: Saya usul mulai dengan uji coba skala kecil.",
+      "feedback": "我建议先做一个小规模的试点。 · Saya usul mulai dengan uji coba skala kecil."
+    },
+    {
+      "key": "practice-2",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Pilih ungkapan untuk pesan ini: Saya setuju dengan arahnya, tetapi waktunya perlu dikonfirmasi lagi.",
+      "options": [
+        "phrase-1",
+        "phrase-2",
+        "phrase-3"
+      ],
+      "answer": 1,
+      "support": "pinyin",
+      "hint": "Cari ungkapan yang artinya: Saya setuju dengan arahnya, tetapi waktunya perlu dikonfirmasi lagi.",
+      "feedback": "这个方向我同意，但时间需要再确认。 · Saya setuju dengan arahnya, tetapi waktunya perlu dikonfirmasi lagi."
+    },
+    {
+      "key": "practice-3",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Pilih ungkapan untuk pesan ini: Karena anggarannya terbatas, kita bisa kerjakan dalam dua langkah.",
+      "options": [
+        "phrase-2",
+        "phrase-3",
+        "phrase-1"
+      ],
+      "answer": 1,
+      "support": "pinyin",
+      "hint": "Cari ungkapan yang artinya: Karena anggarannya terbatas, kita bisa kerjakan dalam dua langkah.",
+      "feedback": "因为预算有限，我们可以分两步做。 · Karena anggarannya terbatas, kita bisa kerjakan dalam dua langkah."
+    }
+  ]
+}

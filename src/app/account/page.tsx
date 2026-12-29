@@ -32,6 +32,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
   return (
     <AccountFrame title="Your San You Hao profile" companion={pengyou} pose="happy">
       <div className="account-links">
+        <Link href="/account/progress">Progres Belajar</Link>
         <Link href="/account/history">Learning history</Link>
         <Link href="/">Dashboard</Link>
         <form action={logout}><button>Sign out</button></form>

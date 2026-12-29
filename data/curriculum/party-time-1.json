@@ -1,0 +1,105 @@
+{
+  "shortTitle": "Buka obrolan",
+  "objective": "Mulai basa-basi yang wajar saat bertemu tamu pesta.",
+  "outcome": "Latihan selesai. Coba gunakan kembali ungkapan ini dalam situasi yang serupa.",
+  "venue": "courtyard",
+  "role": "Pelajar yang berlatih percakapan",
+  "partner": "Tamu pesta",
+  "scenario": "Mulai basa-basi yang wajar saat bertemu tamu pesta.",
+  "intro": "Buka obrolan",
+  "guide": "mingming",
+  "coach": "qingqing",
+  "phrases": {
+    "phrase-1": [
+      "你是怎么认识主人的？",
+      "Nǐ shì zěnme rènshi zhǔrén de?",
+      "Kamu kenal tuan rumah dari mana?"
+    ],
+    "phrase-2": [
+      "你也喜欢这首歌吗？",
+      "Nǐ yě xǐhuan zhè shǒu gē ma?",
+      "Kamu juga suka lagu ini?"
+    ],
+    "phrase-3": [
+      "很高兴今天见到你。",
+      "Hěn gāoxìng jīntiān jiàndào nǐ.",
+      "Senang bertemu denganmu hari ini."
+    ]
+  },
+  "cards": {
+    "phrase-1": [
+      "phrase-1",
+      "book",
+      "Arti: Kamu kenal tuan rumah dari mana?"
+    ],
+    "phrase-2": [
+      "phrase-2",
+      "book",
+      "Arti: Kamu juga suka lagu ini?"
+    ],
+    "phrase-3": [
+      "phrase-3",
+      "book",
+      "Arti: Senang bertemu denganmu hari ini."
+    ]
+  },
+  "activities": [
+    {
+      "key": "expressions",
+      "type": "explore",
+      "title": "Ungkapan kunci",
+      "prompt": "Kenali tiga ungkapan",
+      "cards": [
+        "phrase-1",
+        "phrase-2",
+        "phrase-3"
+      ],
+      "detail": "Mulai basa-basi yang wajar saat bertemu tamu pesta."
+    },
+    {
+      "key": "practice-1",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Tanyakan bagaimana temanmu kenal tuan rumah.",
+      "options": [
+        "phrase-2",
+        "phrase-3",
+        "phrase-1"
+      ],
+      "answer": 2,
+      "support": "full",
+      "hint": "Cari ungkapan yang artinya: Kamu kenal tuan rumah dari mana?",
+      "feedback": "你是怎么认识主人的？ · Kamu kenal tuan rumah dari mana?"
+    },
+    {
+      "key": "practice-2",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Pilih ungkapan untuk pesan ini: Kamu juga suka lagu ini?",
+      "options": [
+        "phrase-2",
+        "phrase-1",
+        "phrase-3"
+      ],
+      "answer": 0,
+      "support": "pinyin",
+      "hint": "Cari ungkapan yang artinya: Kamu juga suka lagu ini?",
+      "feedback": "你也喜欢这首歌吗？ · Kamu juga suka lagu ini?"
+    },
+    {
+      "key": "practice-3",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Pilih ungkapan untuk pesan ini: Senang bertemu denganmu hari ini.",
+      "options": [
+        "phrase-3",
+        "phrase-1",
+        "phrase-2"
+      ],
+      "answer": 0,
+      "support": "pinyin",
+      "hint": "Cari ungkapan yang artinya: Senang bertemu denganmu hari ini.",
+      "feedback": "很高兴今天见到你。 · Senang bertemu denganmu hari ini."
+    }
+  ]
+}

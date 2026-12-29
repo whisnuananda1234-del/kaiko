@@ -1,0 +1,105 @@
+{
+  "shortTitle": "Gate dan perubahan jadwal",
+  "objective": "Cari gate atau lounge dan tanyakan jam baru jika penerbangan tertunda.",
+  "outcome": "Latihan selesai. Coba gunakan kembali ungkapan ini dalam situasi yang serupa.",
+  "venue": "transit",
+  "role": "Pelajar yang berlatih percakapan",
+  "partner": "Petugas bandara",
+  "scenario": "Cari gate atau lounge dan tanyakan jam baru jika penerbangan tertunda.",
+  "intro": "Gate dan perubahan jadwal",
+  "guide": "qingqing",
+  "coach": "pingping",
+  "phrases": {
+    "phrase-1": [
+      "请问，登机口在哪儿？",
+      "Qǐngwèn, dēngjīkǒu zài nǎr?",
+      "Permisi, gate keberangkatan ada di mana?"
+    ],
+    "phrase-2": [
+      "航班延误了，现在几点登机？",
+      "Hángbān yánwù le, xiànzài jǐ diǎn dēngjī?",
+      "Penerbangannya tertunda. Sekarang boarding jam berapa?"
+    ],
+    "phrase-3": [
+      "请问，休息室怎么走？",
+      "Qǐngwèn, xiūxishì zěnme zǒu?",
+      "Permisi, bagaimana menuju lounge?"
+    ]
+  },
+  "cards": {
+    "phrase-1": [
+      "phrase-1",
+      "book",
+      "Arti: Permisi, gate keberangkatan ada di mana?"
+    ],
+    "phrase-2": [
+      "phrase-2",
+      "book",
+      "Arti: Penerbangannya tertunda. Sekarang boarding jam berapa?"
+    ],
+    "phrase-3": [
+      "phrase-3",
+      "book",
+      "Arti: Permisi, bagaimana menuju lounge?"
+    ]
+  },
+  "activities": [
+    {
+      "key": "expressions",
+      "type": "explore",
+      "title": "Ungkapan kunci",
+      "prompt": "Kenali tiga ungkapan",
+      "cards": [
+        "phrase-1",
+        "phrase-2",
+        "phrase-3"
+      ],
+      "detail": "Cari gate atau lounge dan tanyakan jam baru jika penerbangan tertunda."
+    },
+    {
+      "key": "practice-1",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Tanya letak gate keberangkatan.",
+      "options": [
+        "phrase-1",
+        "phrase-3",
+        "phrase-2"
+      ],
+      "answer": 0,
+      "support": "full",
+      "hint": "Cari ungkapan yang artinya: Permisi, gate keberangkatan ada di mana?",
+      "feedback": "请问，登机口在哪儿？ · Permisi, gate keberangkatan ada di mana?"
+    },
+    {
+      "key": "practice-2",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Pilih ungkapan untuk pesan ini: Penerbangannya tertunda. Sekarang boarding jam berapa?",
+      "options": [
+        "phrase-1",
+        "phrase-2",
+        "phrase-3"
+      ],
+      "answer": 1,
+      "support": "pinyin",
+      "hint": "Cari ungkapan yang artinya: Penerbangannya tertunda. Sekarang boarding jam berapa?",
+      "feedback": "航班延误了，现在几点登机？ · Penerbangannya tertunda. Sekarang boarding jam berapa?"
+    },
+    {
+      "key": "practice-3",
+      "type": "choice",
+      "title": "Coba ungkapkan",
+      "prompt": "Pilih ungkapan untuk pesan ini: Permisi, bagaimana menuju lounge?",
+      "options": [
+        "phrase-2",
+        "phrase-3",
+        "phrase-1"
+      ],
+      "answer": 1,
+      "support": "pinyin",
+      "hint": "Cari ungkapan yang artinya: Permisi, bagaimana menuju lounge?",
+      "feedback": "请问，休息室怎么走？ · Permisi, bagaimana menuju lounge?"
+    }
+  ]
+}

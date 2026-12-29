@@ -25,4 +25,4 @@ Practice, scripted café chat, lesson screens, and account surfaces use the same
 
 ## Next task
 
-Progres Belajar in the profile is the next implementation task. Use actual learning records for the metrics. Show explicit empty states for learners with no activity and derive each metric from the records available to that learner.
+The profile links to Progres Belajar. The overview uses the existing guest or cloud lesson records. Topic percentages cover currently accessible lessons and XP reflects completed structured lessons. Signed-in profiles can also show recorded vocabulary, streak and weekly activity. First-run onboarding on Home includes optional questions and a skippable menu tour. Replay it from the dashboard profile. The handoff tracks remaining closed-beta work.
