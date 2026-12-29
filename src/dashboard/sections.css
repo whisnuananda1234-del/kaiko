@@ -1,5 +1,5 @@
 .section-page {
-  font-family: "Outfit Variable", var(--font-ui);
+  font-family: var(--font-ui);
   font-weight: 400;
 }
 .section-catalog, .section-stages, .section-modules {

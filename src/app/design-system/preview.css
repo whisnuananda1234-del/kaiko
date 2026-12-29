@@ -17,7 +17,7 @@
   padding-top: 8px;
 }
 .version {
-  font-weight: 700;
+  font-weight: 550;
   font-size: 0.82rem;
   color: var(--muted);
 }
@@ -55,7 +55,7 @@
 .guide h2 span {
   font-size: 13px;
   letter-spacing: 0.04em;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--accent-text);
   border-right: 1px solid var(--line);
   padding-right: 12px;
@@ -111,7 +111,7 @@
 }
 .stage-picker legend {
   padding-inline: 8px;
-  font-weight: 850;
+  font-weight: 600;
 }
 .stage-picker p {
   color: var(--muted);
@@ -135,7 +135,7 @@
 }
 .patterns h3,
 .placement h3 {
-  font-weight: 750;
+  font-weight: 550;
   margin-bottom: 6px;
 }
 .practice .choices,
@@ -165,7 +165,7 @@
   font-family: var(--font-title);
   font-size: 32px;
   margin: 12px 0;
-  font-weight: 850;
+  font-weight: 600;
 }
 .scale {
   align-items: end;
@@ -181,7 +181,7 @@
 .guide footer {
   margin-top: 40px;
   color: var(--accent-text);
-  font-weight: 700;
+  font-weight: 550;
 }
 @media (min-width: 420px) {
   .notice {

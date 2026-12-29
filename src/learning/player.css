@@ -1,10 +1,10 @@
 .player {
-  background: var(--surface);
+  background: var(--paper);
   min-height: 100dvh;
   padding: 0 clamp(16px, 5vw, 40px);
   display: flex;
   flex-direction: column;
-  font-weight: 700;
+  font-weight: 400;
 }
 .player header,
 .player main {
@@ -34,7 +34,7 @@
   top: 0;
   z-index: 2;
   min-height: 64px;
-  background: white;
+  background: var(--paper);
   gap: 14px;
   color: var(--muted);
   font-size: 14px;
@@ -42,7 +42,7 @@
 }
 .player header b {
   color: var(--accent-text);
-  font-weight: 900;
+  font-weight: 600;
 }
 .player header a,
 .step-bar button {
@@ -84,7 +84,7 @@
   line-height: 1.25;
 }
 .step-bar strong {
-  font-weight: 900;
+  font-weight: 600;
   margin-right: auto;
 }
 .step-bar small {
@@ -97,7 +97,7 @@
 .player footer {
   position: sticky;
   bottom: 0;
-  background: white;
+  background: var(--paper);
   padding: 12px 0 max(24px, env(safe-area-inset-bottom));
 }
 .lesson-primary,
@@ -105,7 +105,7 @@
 .player .ask {
   justify-content: center;
   gap: 10px;
-  font-weight: 900;
+  font-weight: 600;
 }
 .lesson-primary {
   width: 100%;
@@ -160,14 +160,14 @@
 .player h1 {
   font-size: clamp(21px, 5.45vw, 26px);
   line-height: 1.16;
-  letter-spacing: -0.025em;
-  font-weight: 850;
+  letter-spacing: -0.012em;
+  font-weight: 600;
   text-wrap: balance;
 }
 .study-meta {
   gap: 6px;
   color: #595877;
-  font-weight: 850;
+  font-weight: 600;
   font-size: 14px;
 }
 .study-meta svg {
@@ -183,18 +183,18 @@
   letter-spacing: 0;
 }
 .mandarin strong {
-  font-weight: 700;
+  font-weight: 550;
   font-size: clamp(28px, 7.6vw, 38px);
 }
 .mandarin [lang="zh-Latn"] {
   color: var(--accent-text);
-  font-weight: 800;
+  font-weight: 600;
   font-size: 20px;
 }
 .mandarin [lang="id"] {
   font-size: 18px;
   color: #545470;
-  font-weight: 750;
+  font-weight: 550;
 }
 .guide-note {
   width: 100%;
@@ -215,7 +215,7 @@
 .guide-note b {
   display: block;
   color: var(--accent-text);
-  font-weight: 950;
+  font-weight: 600;
   font-size: 14px;
   margin-bottom: 3px;
 }
@@ -254,7 +254,7 @@
 .pair-grid button,
 .sentence-tray button,
 .pieces button {
-  font-weight: 850;
+  font-weight: 600;
   font-size: 17px;
   border: 2px solid var(--line);
   border-radius: 15px;
@@ -334,11 +334,11 @@
 .match-count {
   text-align: center;
   padding: 12px;
-  font-weight: 900;
+  font-weight: 600;
   color: var(--accent-text);
 }
 .target {
-  font-weight: 800;
+  font-weight: 600;
   font-size: 19px;
 }
 .sentence-tray,
@@ -377,12 +377,12 @@
   color: var(--accent-text);
   padding: 14px 0;
   font-size: 14px;
-  font-weight: 850;
+  font-weight: 600;
 }
 .result-grid b {
   display: block;
   font-size: 26px;
-  font-weight: 1000;
+  font-weight: 600;
 }
 
 .visit-layout,
@@ -542,7 +542,7 @@
 .listen-line > span:first-child {
   font-size: 14px;
   color: var(--accent-text);
-  font-weight: 950;
+  font-weight: 600;
   display: flex;
   gap: 6px;
   align-items: center;
@@ -616,7 +616,7 @@
   border-color: var(--accent-border);
 }
 .illustrated-options button > b {
-  font-weight: 850;
+  font-weight: 600;
 }
 .illustrated-options small {
   color: var(--muted);
@@ -693,7 +693,7 @@
   color: var(--muted);
   font-size: 14px;
   min-height: 44px;
-  font-weight: 850;
+  font-weight: 600;
 }
 .assists button {
   padding: 0 6px;
@@ -733,7 +733,7 @@
 }
 .voice-companion b {
   color: var(--accent-text);
-  font-weight: 850;
+  font-weight: 600;
 }
 .speak-lab .mic-start,
 .speak-lab .mic-stop {
@@ -785,7 +785,7 @@
   justify-content: space-between;
   font-size: 0.87rem;
   font-variant-numeric: tabular-nums;
-  font-weight: 800;
+  font-weight: 600;
 }
 .recording-clock i {
   background: currentColor;
@@ -1083,14 +1083,14 @@
   min-width: 0;
 }
 .session-mode {
-  font-weight: 900;
+  font-weight: 600;
   white-space: nowrap;
 }
 .session-mode button,
 .speed {
   min-height: 42px;
   color: var(--accent-text);
-  font-weight: 900;
+  font-weight: 600;
 }
 .session-box {
   position: absolute;
@@ -1104,7 +1104,7 @@
   color: var(--ink);
   padding: 18px;
   white-space: normal;
-  font-weight: 700;
+  font-weight: 550;
   line-height: 1.4;
 }
 .session-box p {
@@ -1167,7 +1167,7 @@
   line-height: 1.4;
 }
 .turn-response b {
-  font-weight: 900;
+  font-weight: 600;
 }
 .transcript {
   padding: 12px 14px;
@@ -1207,7 +1207,7 @@
 .assessment dd {
   color: var(--accent-text);
   font-size: 1.15rem;
-  font-weight: 850;
+  font-weight: 600;
 }
 .assessment p span {
   display: inline-block;
@@ -1218,14 +1218,14 @@
 }
 .partner-name {
   color: var(--muted);
-  font-weight: 700;
+  font-weight: 550;
 }
 .stage-finish {
   display: flex;
   align-items: center;
   gap: 7px;
   color: var(--accent-text);
-  font-weight: 850;
+  font-weight: 600;
 }
 .module-gate > .pengyou {
   width: 132px;

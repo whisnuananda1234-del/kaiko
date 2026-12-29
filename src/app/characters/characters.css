@@ -48,7 +48,7 @@
 .chapter h2,
 .profile h2,
 .people dt {
-  font-weight: 850;
+  font-weight: 600;
   line-height: 1.25;
 }
 .chapter h1 {
@@ -100,7 +100,7 @@
 .companion-index button[aria-pressed="true"] {
   background: var(--accent-primary);
   color: white;
-  font-weight: 700;
+  font-weight: 550;
   border-color: var(--accent-pressed);
 }
 .companion-index button:hover {
@@ -323,7 +323,7 @@
   justify-content: center;
   gap: 10px;
   color: var(--muted);
-  font-weight: 750;
+  font-weight: 550;
 }
 .pose-choice select {
   min-height: 44px;

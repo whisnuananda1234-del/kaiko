@@ -102,7 +102,7 @@ export default function DesignSystem() {
           <Heading number="04">Type & space</Heading>
           <div className="patterns">
             <div>
-              <h3>Nunito</h3>
+              <h3>Outfit</h3>
               <p className="sample">
                 Aa <span lang="zh-Hans">你好</span>{" "}
                 <span lang="zh-Latn">Nǐ hǎo</span>

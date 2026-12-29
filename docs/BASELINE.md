@@ -19,6 +19,8 @@ These implemented routes are the visual reference for future screens. Use Outfit
 - Use stable lesson and activity identifiers to preserve existing guest and cloud progress. Resto reuses the original lesson activities and progress keys. Completing a stage unlocks the next. Revisiting completed stages in Mock uses temporary progress. Supabase handles accounts, revisioned saves, guest import and learning history. Payment and premium entitlements remain future work. See the [curriculum](CURRICULUM.md), [Resto player](LEARNING_MODULE.md) and [database guide](DATABASE.md).
 - Mock is the default learning mode. Live AI uses server-only credentials, configurable models and separate OpenAI and Azure Speech adapters. Account-level limits use durable reservations. Transcription and pronunciation assessment remain separate. Lexical tone scores require independent validation. Use approved BAMA materials for future retrieval. See the [AI architecture](AI_ARCHITECTURE.md).
 
+Practice, scripted café chat, lesson screens, and account surfaces use the same Outfit family and light surfaces. The lesson player retains the existing stage accent colors and original learning visuals. The [handoff guide](HANDOFF.md) explains setup, verification and the path to closed beta.
+
 ## Next task
 
 Progres Belajar in the profile is the next implementation task. Use actual learning records for the metrics. Show explicit empty states for learners with no activity and derive each metric from the records available to that learner.

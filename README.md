@@ -56,6 +56,7 @@ Shared UI lives in src/components. The following directories separate content, p
 
 ## Project documents
 
+- [Mac setup and closed-beta handoff](docs/HANDOFF.md)
 - [Closed-beta baseline](docs/BASELINE.md)
 - [Contributor guidance](AGENTS.md)
 - [Product requirements](docs/PRODUCT_REQUIREMENTS.md)

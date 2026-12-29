@@ -10,6 +10,8 @@ import {
   House,
   Map,
   Dumbbell,
+  Headphones,
+  Mic,
   MessagesSquare,
   ChevronRight,
   ChevronDown,
@@ -34,6 +36,8 @@ import { BrandName, brandName } from "@/components/BrandName";
 import { SectionCatalog } from "./SectionCatalog";
 import { sections, sectionHref } from "@/content/sections";
 import "./dashboard.css";
+
+const practiceMotifs = { vocabulary: BookOpen, listening: Headphones, speaking: Mic, chat: MessagesSquare };
 
 const pages = [
   ["home", "Home", House],
@@ -165,7 +169,7 @@ export function Dashboard({ modules, learnerName, accountState, streakData }: {
     </button>
   );
   return (
-    <div className="dash">
+    <div className="dash" data-page={page}>
       <header className="bar">
         <div className="bound">
           <a className="wordmark" href="#home" aria-label={brandName + " home"}>
@@ -264,29 +268,33 @@ export function Dashboard({ modules, learnerName, accountState, streakData }: {
               </div>
             )}
             <div className="drills">
-              {skills.map(({ name, id, detail }) => (
-                <button
-                  key={id}
-                  className={"drill " + id}
-                  onClick={() => {
-                    if (id === "chat") location.hash = "chat";
-                    else open(id);
-                  }}
-                >
-                  <SkillArt id={id} />
-                  <strong>{name}</strong>
-                  <span>
-                    {stats.finished.includes(id) ? "Completed" : detail}
-                  </span>
-                  <i>
-                    {stats.finished.includes(id) ? (
-                      <RotateCcw size={16} />
-                    ) : (
-                      <ArrowRight size={18} strokeWidth={3} />
-                    )}
-                  </i>
-                </button>
-              ))}
+              {skills.map(({ name, id, detail }) => {
+                const Motif = practiceMotifs[id];
+                return (
+                  <button
+                    key={id}
+                    className={"drill " + id}
+                    onClick={() => {
+                      if (id === "chat") location.hash = "chat";
+                      else open(id);
+                    }}
+                  >
+                    {page === "practice" && <Motif className="practice-motif" strokeWidth={1.5} aria-hidden="true" />}
+                    <SkillArt id={id} />
+                    <strong>{name}</strong>
+                    <span>
+                      {stats.finished.includes(id) ? "Completed" : detail}
+                    </span>
+                    <i>
+                      {stats.finished.includes(id) ? (
+                        <RotateCcw size={16} />
+                      ) : (
+                        <ArrowRight size={18} strokeWidth={3} />
+                      )}
+                    </i>
+                  </button>
+                );
+              })}
             </div>
           </section>
         )}

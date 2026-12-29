@@ -24,7 +24,7 @@ Keep actions, counts, labels and Mandarin text in HTML. Dashboard activity names
 
 ## Type and language
 
-Use locally bundled Outfit Variable for dashboard and section pages, including the San You Hao wordmark. Use 400 for descriptions, 500 for card headings, 600 for page titles and primary actions, and 740 for the wordmark. Keep tracking close to the natural spacing of the face. Retain Nunito for the lesson player and as a fallback for extended Latin characters.
+Use locally bundled Outfit Variable across the app, including the San You Hao wordmark. Use 400 for descriptions, 500 for card headings, 600 for page titles and primary actions, and 740 for the wordmark. Keep tracking close to the natural spacing of the face. Use Nunito as a fallback for glyphs outside Outfit’s coverage. Keep practice cards lightly tinted with fading activity motifs, and compose chat and account views with light panels and the shared purple accent.
 
 Set Simplified Chinese in Microsoft YaHei, PingFang SC or Noto Sans CJK SC with a system fallback. Keep Hanzi, pinyin, Indonesian and English distinct. Use zh-Hans, zh-Latn, id and en language tags as appropriate. Check tone marks in phrases such as Nín hǎo and Wǒ yǒu yùdìng.
 
